@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guillaume Dorce · Polynux Développement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fa;
+  --surface:#ffffff;
+  --ink:#10131a;
+  --ink-2:#4b5262;
+  --line:#dde0ea;
+  --blue:#2238ff;
+  --blue-ink:#1626c4;
+  --hot:#ff5a36;
+  --g:clamp(16px,4vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,sans-serif;font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+header.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--g)}
+.brand{font-weight:800;text-decoration:none;font-size:1.05rem}
+.brand span{color:var(--ink-2);font-weight:500}
+nav.main{display:flex;gap:clamp(14px,2.4vw,32px);align-items:center;font-weight:600;font-size:.98rem}
+nav.main a{text-decoration:none}
+nav.main a:hover{color:var(--blue)}
+.lang{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.82rem;color:var(--ink-2)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--blue)}
+
+/* hero */
+.hero{padding:clamp(40px,9vh,110px) var(--g) clamp(48px,8vh,96px);position:relative}
+.fix{margin:0;font-family:Anybody;font-weight:800;font-size:clamp(3.2rem,11.5vw,10.5rem);line-height:.9;letter-spacing:-.03em;color:var(--ink);max-width:14ch;cursor:default}
+.fix .w{display:inline-block;white-space:nowrap}
+.fix .ch{display:inline-block;font-variation-settings:"wdth" var(--wd,100);transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg));transition:transform .9s cubic-bezier(.16,1,.3,1),font-variation-settings .9s cubic-bezier(.16,1,.3,1),color .5s;will-change:transform}
+.fix .ch.k{color:var(--hot)}
+.fix .dot{color:var(--blue)}
+.under{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;margin-top:clamp(28px,5vw,56px)}
+.under p{margin:0;font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.45;max-width:36ch;color:var(--ink)}
+.under p b{font-weight:700}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-start}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-weight:700;padding:.95em 1.4em;border-radius:12px;text-decoration:none;transition:background .2s,transform .2s;box-shadow:0 10px 24px -12px rgba(34,56,255,.7)}
+.btn:hover{background:var(--blue-ink);transform:translateY(-1px)}
+.ghost{font-weight:700;text-decoration:none;padding:.95em .4em;border-bottom:2px solid var(--ink)}
+.ghost:hover{color:var(--blue);border-color:var(--blue)}
+.who{margin-top:clamp(28px,4vw,44px);display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--ink-2);font-size:.98rem}
+.who b{color:var(--ink)}
+.hint{position:absolute;right:var(--g);top:clamp(40px,9vh,110px);font-size:.85rem;color:var(--ink-2);max-width:18ch;text-align:right}
+
+/* sections */
+section{padding:clamp(64px,10vw,130px) var(--g)}
+.h2{font-family:Anybody;font-weight:800;font-variation-settings:"wdth" 118;font-size:clamp(2rem,4.6vw,3.8rem);line-height:.98;letter-spacing:-.025em;margin:0 0 .5em;max-width:18ch}
+.lead{max-width:58ch;color:var(--ink-2);margin:0 0 clamp(32px,5vw,56px);font-size:1.1rem}
+
+.services{background:var(--surface);border-radius:28px;margin:0 clamp(8px,1.6vw,24px)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,80px)}
+.svc div{padding:22px 0;border-top:1px solid var(--line)}
+.svc h3{margin:0 0 4px;font-size:1.2rem;font-weight:700}
+.svc p{margin:0;color:var(--ink-2);max-width:48ch}
+.svc .any{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:26px}
+.svc .any p{color:var(--ink);font-size:1.2rem;font-weight:600;max-width:none}
+
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:c;margin-top:8px}
+.chain div{position:relative;padding:20px 18px 0 0;border-top:6px solid var(--blue)}
+.chain div:nth-child(2){border-color:#4a5cff}.chain div:nth-child(3){border-color:#7383ff}.chain div:nth-child(4){border-color:#9ea9ff}.chain div:nth-child(5){border-color:#c6ccff}
+.chain h3{margin:0 0 4px;font-family:Anybody;font-variation-settings:"wdth" 110;font-weight:800;font-size:1.3rem;letter-spacing:-.01em}
+.chain p{margin:0;color:var(--ink-2);font-size:.98rem}
+
+.work .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px clamp(24px,4vw,64px);padding:clamp(24px,3vw,36px) 0;border-top:1px solid var(--line);align-items:baseline}
+.work .row h3{margin:0;font-family:Anybody;font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1;letter-spacing:-.03em;transition:font-variation-settings .5s cubic-bezier(.16,1,.3,1),color .3s}
+.work .row:hover h3{font-variation-settings:"wdth" 150;color:var(--blue)}
+.work .row p{margin:0;color:var(--ink-2)}
+.work .row small{display:block;margin-top:6px;color:var(--ink);font-weight:600;font-size:.9rem}
+.work .sub{margin:clamp(40px,6vw,64px) 0 8px;font-weight:700;color:var(--ink-2)}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,64px)}
+.side div{padding:16px 0;border-top:1px solid var(--line)}
+.side b{font-size:1.08rem}
+.side span{display:block;color:var(--ink-2)}
+
+.contact{background:var(--ink);color:#fff;border-radius:28px;margin:0 clamp(8px,1.6vw,24px) clamp(8px,1.6vw,24px)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+.contact .lead{color:#b9bfcc}
+.mail{font-family:Anybody;font-weight:800;font-variation-settings:"wdth" 100;font-size:clamp(1.7rem,4vw,3.2rem);letter-spacing:-.025em;line-height:1;word-break:break-word}
+.mail a{text-decoration:none;border-bottom:3px solid var(--hot)}
+.mail a:hover{color:#c6ccff}
+form label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px;color:#dfe3ec}
+form input,form textarea{width:100%;font:inherit;background:#1c2130;border:1px solid #333a4d;border-radius:10px;color:#fff;padding:.75em .9em;margin-bottom:16px}
+form input:focus,form textarea:focus{outline:2px solid #8e9bff;outline-offset:1px}
+form textarea{min-height:130px;resize:vertical}
+.robot{display:flex;align-items:center;gap:12px;border:1px solid #333a4d;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:.92rem;color:#dfe3ec}
+.robot input{width:20px;height:20px;margin:0;accent-color:#8e9bff}
+form button{border:0;cursor:pointer;font:inherit}
+footer{padding:24px var(--g) 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-2);font-size:.92rem}
+
+@media (max-width:820px){
+  nav.main a:not(.keep){display:none}
+  .brand span{display:none}
+  .under,.contact .grid,.work .row{grid-template-columns:1fr}
+  .svc,.side{grid-template-columns:1fr}
+  .chain{grid-template-columns:1fr;gap:0}
+  .chain div{border-top:0;border-left:6px solid var(--blue);padding:4px 0 18px 18px}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fix .ch{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top">Guillaume Dorce <span>· Polynux Développement</span></a>
+  <nav class="main" aria-label="Sections">
+    <a href="#services" data-i="n1">Services</a><a href="#travaux" data-i="n2">Réalisations</a><a href="#contact" class="keep" data-i="n3">Contact</a>
+    <div class="lang" role="group" aria-label="Langue"><button type="button" aria-pressed="true" data-lang="fr">FR</button><button type="button" aria-pressed="false" data-lang="en">EN</button></div>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-top:clamp(40px,9vh,110px)">
+  <h1 class="fix" id="fix" data-fr="Votre site, remis d’aplomb." data-en="Your website, set straight again.">Votre site, remis d’aplomb.</h1>
+  <p class="hint" data-i="hint">Passez la souris sur le titre : je le casse, puis je le répare.</p>
+  <div class="under">
+    <p data-i="lede">Je crée, reprends et entretiens les sites des petites entreprises. <b>Et je m’occupe aussi du serveur dessous.</b></p>
+    <div class="act"><a class="btn" href="#contact" data-i="cta">Me parler de votre site</a><a class="ghost" href="#services" data-i="cta2">Ce que je fais</a></div>
+  </div>
+  <div class="who"><span><b>WordPress</b>, <b>PrestaShop</b>, <b data-i="cust">sur mesure</b></span><span data-i="loc">La Canourgue, Lozère · sur place ou à distance</span></div>
+</section>
+
+<section class="services" id="services">
+  <h2 class="h2" data-i="sh">Ce que je fais pour vous</h2>
+  <p class="lead" data-i="sl">Commerces, artisans, associations, PME. Que votre site soit à créer, à réparer ou simplement abandonné depuis trop longtemps.</p>
+  <div class="svc">
+    <div><h3 data-i="s1">Création de site</h3><p data-i="s1p">Site vitrine ou boutique en ligne, sur WordPress, PrestaShop ou en code sur mesure.</p></div>
+    <div><h3 data-i="s2">Reprise d’un site existant</h3><p data-i="s2p">Votre prestataire a disparu ? Je reprends le site, je fais l’état des lieux et je remets tout d’aplomb.</p></div>
+    <div><h3 data-i="s3">Dépannage</h3><p data-i="s3p">Paiement qui bloque, page blanche, formulaire muet : je trouve la cause et je corrige.</p></div>
+    <div><h3 data-i="s4">Maintenance</h3><p data-i="s4p">Mises à jour, sauvegardes, surveillance. Le site reste à jour et sûr sans que vous y pensiez.</p></div>
+    <div><h3 data-i="s5">Hébergement géré</h3><p data-i="s5p">Votre site sur un serveur que j’administre moi-même, avec des sauvegardes chiffrées hors site.</p></div>
+    <div><h3 data-i="s6">Migrations</h3><p data-i="s6p">Nouvelle version de PHP, de PrestaShop ou de WordPress, changement d’hébergeur : sans casse.</p></div>
+    <div><h3 data-i="s7">Développement sur mesure</h3><p data-i="s7p">Module PrestaShop, extension WordPress, application Laravel ou Node quand rien d’existant ne convient.</p></div>
+    <div><h3 data-i="s8">Audit</h3><p data-i="s8p">Sécurité, versions, référencement, mobile, cookies et RGPD : un état des lieux clair, sans jargon.</p></div>
+    <div class="any"><p data-i="any">Un logiciel que je n’ai jamais utilisé ? Pas un problème : je m’y mets.</p></div>
+  </div>
+</section>
+
+<section id="chaine">
+  <h2 class="h2" data-i="ch">Du site jusqu’au serveur</h2>
+  <p class="lead" data-i="cl">La plupart des prestataires s’arrêtent au site. Je m’occupe aussi de tout ce qu’il y a derrière.</p>
+  <div class="chain">
+    <div><h3 data-i="k1">Le site</h3><p data-i="k1p">Création, reprise, correctifs.</p></div>
+    <div><h3 data-i="k2">Les extensions</h3><p data-i="k2p">Modules et plugins à jour, ou faits pour vous.</p></div>
+    <div><h3 data-i="k3">Le serveur</h3><p data-i="k3p">PHP à jour, certificats, pare-feu.</p></div>
+    <div><h3 data-i="k4">Les sauvegardes</h3><p data-i="k4p">Chiffrées, hors site, testées.</p></div>
+    <div><h3 data-i="k5">Le domaine</h3><p data-i="k5p">Nom, e-mails, transferts sans coupure.</p></div>
+  </div>
+</section>
+
+<section class="work" id="travaux">
+  <h2 class="h2" data-i="wh">Réalisations récentes</h2>
+  <div class="row"><h3>AFPS</h3><div><p data-i="w1">Association Former Pour Sauver : site WordPress, transfert du nom de domaine et toute l’identité visuelle (logo, flyers, QR codes).</p><small>WordPress · Infomaniak</small></div></div>
+  <div class="row"><h3>Pinatonphotos</h3><div><p data-i="w2">Photographe : application Laravel sur mesure avec galeries privées pour chaque client, environ 74 Go de photos, hébergement géré et sauvegardes chiffrées.</p><small>Laravel · VPS</small></div></div>
+  <div class="row"><h3>BM-Services</h3><div><p data-i="w3">Quatre ans en agence web à La Canourgue (2022–2026) : thèmes et modules WordPress et PrestaShop, outils internes, serveurs d’hébergement.</p><small data-i="w3s">Salarié</small></div></div>
+  <p class="sub" data-i="ps">Projets personnels</p>
+  <div class="side">
+    <div><b>staging</b><span data-i="q1">Outil en Go : une copie de recette jetable par client.</span></div>
+    <div><b>tarteauxmyrtilles</b><span data-i="q2">Gestionnaire de cookies léger et conforme au RGPD.</span></div>
+    <div><b>platypus-launcher</b><span data-i="q3">Lanceur de jeux Linux en Go, extensions Steam, Epic, GOG.</span></div>
+    <div><b>Homelab</b><span data-i="q4">Cluster Proxmox, OPNsense, Pi-hole, sauvegardes Borg.</span></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="grid">
+    <div>
+      <h2 class="h2" data-i="cth">Parlons de votre site</h2>
+      <p class="lead" data-i="ctl">Décrivez votre site et ce qui coince. Je vous réponds avec une première idée de ce qu’il faut faire.</p>
+      <p class="mail"><a href="mailto:contact@polynux.dev">contact@polynux.dev</a></p>
+    </div>
+    <form onsubmit="event.preventDefault()">
+      <label for="n" data-i="fN">Votre nom</label><input id="n" autocomplete="name">
+      <label for="e" data-i="fE">Votre e-mail</label><input id="e" type="email" autocomplete="email">
+      <label for="m" data-i="fM">Votre site, votre besoin</label><textarea id="m"></textarea>
+      <label class="robot"><input type="checkbox"><span data-i="rb">Je ne suis pas un robot (vérification sans cookie)</span></label>
+      <button class="btn" data-i="send">Envoyer le message</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><span>Polynux Développement · Guillaume Dorce · La Canourgue (48)</span><span><a href="https://github.com/polynux">GitHub</a> · <a href="#">CV (PDF)</a></span></footer>
+
+<script>
+/* the headline arrives out of true and is set straight; hovering knocks it out again */
+const fix=document.getElementById('fix');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let chars=[];
+function setText(t){
+  fix.innerHTML='';chars=[];
+  t.split(' ').forEach((w,wi,arr)=>{const ws=document.createElement('span');ws.className='w';
+    [...w].forEach(c=>{const s=document.createElement('span');s.className='ch'+(c==='.'?' dot':'');s.textContent=c;ws.appendChild(s);chars.push(s)});
+    fix.appendChild(ws);if(wi<arr.length-1)fix.appendChild(document.createTextNode(' '))});
+  fix.setAttribute('aria-label',t);
+}
+function knock(s,amt){
+  s.style.setProperty('--wd',(100+(Math.random()*2-1)*50*amt).toFixed(0));
+  s.style.setProperty('--dy',((Math.random()*2-1)*.18*amt).toFixed(3)+'em');
+  s.style.setProperty('--dx',((Math.random()*2-1)*.05*amt).toFixed(3)+'em');
+  s.style.setProperty('--r',((Math.random()*2-1)*14*amt).toFixed(1)+'deg');
+  s.classList.toggle('k',amt>.4&&Math.random()<.35);
+}
+function settle(s){['--wd','--dy','--dx','--r'].forEach(p=>s.style.removeProperty(p));s.classList.remove('k')}
+function intro(){
+  if(reduce)return;
+  chars.forEach(s=>{s.style.transition='none';knock(s,1)});
+  fix.offsetWidth;
+  chars.forEach((s,i)=>{s.style.transition='';setTimeout(()=>settle(s),350+i*35)});
+}
+setText(fix.textContent);intro();
+if(!reduce){
+  fix.addEventListener('pointermove',e=>{
+    chars.forEach(s=>{const b=s.getBoundingClientRect(),d=Math.hypot(e.clientX-(b.left+b.width/2),e.clientY-(b.top+b.height/2));
+      if(d<140){knock(s,Math.max(.25,1-d/140))}else settle(s)})});
+  fix.addEventListener('pointerleave',()=>chars.forEach((s,i)=>setTimeout(()=>settle(s),i*18)));
+}
+/* FR / EN */
+const EN={n1:"Services",n2:"Work",n3:"Contact",hint:"Hover the title: I break it, then I fix it.",
+lede:"I build, take over and maintain websites for small businesses. <b>And I look after the server underneath too.</b>",cta:"Tell me about your site",cta2:"What I do",cust:"custom code",loc:"La Canourgue, Lozère, France · on site or remote",
+sh:"What I do for you",sl:"Shops, craftspeople, non-profits, small companies. Whether your site needs building, fixing, or has simply been left alone too long.",
+s1:"New website",s1p:"A showcase site or an online shop, on WordPress, PrestaShop or custom code.",s2:"Taking over a site",s2p:"Your developer vanished? I take the site over, check its state and set it straight.",
+s3:"Fixes",s3p:"Checkout stuck, blank page, contact form that never sends: I find the cause and fix it.",s4:"Maintenance",s4p:"Updates, backups, monitoring. The site stays current and safe without you thinking about it.",
+s5:"Managed hosting",s5p:"Your site on a server I run myself, with encrypted off-site backups.",s6:"Migrations",s6p:"A new PHP, PrestaShop or WordPress version, a new host: without breakage.",
+s7:"Custom development",s7p:"PrestaShop module, WordPress plugin, Laravel or Node app when nothing off the shelf fits.",s8:"Audit",s8p:"Security, versions, search, mobile, cookies and GDPR: a clear report, no jargon.",
+any:"Software I’ve never used? Not a problem: I’ll learn it.",ch:"From the site down to the server",cl:"Most providers stop at the website. I also look after everything behind it.",
+k1:"The site",k1p:"New builds, takeovers, fixes.",k2:"Extensions",k2p:"Modules and plugins kept current, or built for you.",k3:"The server",k3p:"Current PHP, certificates, firewall.",k4:"Backups",k4p:"Encrypted, off-site, tested.",k5:"The domain",k5p:"Name, email, transfers with no downtime.",
+wh:"Recent work",w1:"First-aid training non-profit: WordPress site, domain name transfer and the whole visual identity (logo, flyers, QR codes).",w2:"Photographer: custom Laravel app with private galleries for each client, about 74 GB of photos, managed hosting and encrypted backups.",w3:"Four years at a web agency in La Canourgue (2022–2026): WordPress and PrestaShop themes and modules, internal tools, hosting servers.",w3s:"Employee",
+ps:"Personal projects",q1:"Go tool: a throwaway staging copy per client.",q2:"Lightweight, GDPR-friendly cookie manager.",q3:"Linux game launcher in Go, with Steam, Epic and GOG plugins.",q4:"Proxmox cluster, OPNsense, Pi-hole, Borg backups.",
+cth:"Let’s talk about your site",ctl:"Describe your site and what’s wrong. I’ll reply with a first idea of what needs doing.",fN:"Your name",fE:"Your email",fM:"Your site, what you need",rb:"I’m not a robot (cookie-free check)",send:"Send message"};
+const FR={};document.querySelectorAll('[data-i]').forEach(n=>FR[n.dataset.i]=n.innerHTML);
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const en=b.dataset.lang==='en';document.documentElement.lang=en?'en':'fr';
+  document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('[data-i]').forEach(n=>{const k=n.dataset.i;n.innerHTML=(en?EN:FR)[k]??FR[k]});
+  setText(fix.dataset[en?'en':'fr']);intro()}));
+</script>
+</body>
+</html>
