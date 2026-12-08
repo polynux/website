@@ -57,6 +57,8 @@ h1{margin:0;font-family:"Red Hat Display";font-weight:900;font-size:clamp(2.6rem
 .map text{font-family:"Red Hat Display";font-weight:700;font-size:19px;fill:var(--ink)}
 .map text.sm{font-family:"Red Hat Text";font-weight:500;font-size:15px;fill:var(--ink-2)}
 .map text.big{font-weight:900;font-size:24px}
+.map text.bt{fill:#fff;font-weight:900;font-size:16px}
+.map text.em{font-style:italic;fill:var(--ink)}
 .map .trk.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .map g.hl .trk{opacity:.18;transition:opacity .25s}
@@ -66,6 +68,7 @@ h1{margin:0;font-family:"Red Hat Display";font-weight:900;font-size:clamp(2.6rem
 .legend button:hover,.legend button:focus-visible{background:var(--soft)}
 .legend button:focus-visible{outline:3px solid var(--c)}
 .mapv{display:none}
+.legend .chg{flex-basis:100%;margin:2px 0 0;color:var(--ink-2);max-width:72ch}
 
 section{padding:clamp(64px,10vw,124px) var(--g)}
 h2{margin:0 0 .45em;font-family:"Red Hat Display";font-weight:900;font-size:clamp(2rem,4.4vw,3.6rem);line-height:.98;letter-spacing:-.03em;max-width:20ch}
@@ -152,12 +155,13 @@ footer{padding:24px var(--g) 36px;display:flex;justify-content:space-between;fle
       <button type="button" data-k="c"><span class="bul c">C</span><span data-i="lc">Création d’un site</span></button>
       <button type="button" data-k="r"><span class="bul r">R</span><span data-i="lr">Reprise ou dépannage</span></button>
       <button type="button" data-k="e"><span class="bul e">E</span><span data-i="le">Entretien et hébergement</span></button>
+      <p class="chg" data-i="chg">Que vous partiez d’un nouveau projet ou d’un site existant, vous changez à « Votre site » pour la ligne E : votre site est ensuite entretenu.</p>
     </div>
     <ol class="mapv">
       <li><div class="in"><span class="bul c">C</span><span class="bul r">R</span></div><b data-i="v0">Votre point de départ</b><span data-i="v0s">Un nouveau site, ou un site existant à reprendre.</span></li>
       <li><b data-i="v1">Votre site</b><span data-i="v1s">WordPress, PrestaShop ou sur mesure.</span></li>
       <li><b data-i="v2">Extensions</b><span data-i="v2s">À jour, ou développées pour vous.</span></li>
-      <li><b data-i="v3">Serveur</b><span data-i="v3s">Hébergement géré, PHP à jour.</span></li>
+      <li><b data-i="v3">Serveur</b><span data-i="v3s">Hébergeur choisi et configuré.</span></li>
       <li><b data-i="v4">Sauvegardes</b><span data-i="v4s">Chiffrées, hors site, testées.</span></li>
       <li><b data-i="v5">Domaine</b><span data-i="v5s">Nom, e-mails, certificats.</span></li>
     </ol>
@@ -173,7 +177,7 @@ footer{padding:24px var(--g) 36px;display:flex;justify-content:space-between;fle
     <div class="ln r"><div class="hd"><span class="bul r">R</span><h3 data-i="lr2">Reprise et dépannage</h3><p data-i="lrp">Un site existant, abandonné ou en panne.</p></div>
       <ol><li><b data-i="r1">État des lieux</b><span data-i="r1s">Audit sécurité, versions, SEO, RGPD.</span></li><li><b data-i="r2">Correctifs</b><span data-i="r2s">Paiement, formulaires, erreurs.</span></li><li><b data-i="r3">Migrations</b><span data-i="r3s">PHP, PrestaShop, WordPress, hébergeur.</span></li><li><b data-i="r4">Remise en route</b><span data-i="r4s">Un site stable et documenté.</span></li></ol></div>
     <div class="ln e"><div class="hd"><span class="bul e">E</span><h3 data-i="le2">Entretien</h3><p data-i="lep">Le terminus commun : un site dont quelqu’un s’occupe.</p></div>
-      <ol><li><b data-i="e1">Mises à jour</b><span data-i="e1s">CMS, thèmes, extensions.</span></li><li><b data-i="e2">Sauvegardes</b><span data-i="e2s">Chiffrées, hors site.</span></li><li><b data-i="e3">Hébergement géré</b><span data-i="e3s">Un serveur que j’administre.</span></li><li><b data-i="e4">Évolutions</b><span data-i="e4s">Petites demandes au fil de l’eau.</span></li></ol></div>
+      <ol><li><b data-i="e1">Mises à jour</b><span data-i="e1s">CMS, thèmes, extensions.</span></li><li><b data-i="e2">Sauvegardes</b><span data-i="e2s">Chiffrées, hors site.</span></li><li><b data-i="e3">Hébergement</b><span data-i="e3s">Hébergeur, domaine, DNS réglés.</span></li><li><b data-i="e4">Évolutions</b><span data-i="e4s">Petites demandes au fil de l’eau.</span></li></ol></div>
   </div>
   <p class="any" data-i="any">Un logiciel que je n’ai jamais utilisé ? Je m’y mets.</p>
 </section>
@@ -209,32 +213,35 @@ footer{padding:24px var(--g) 36px;display:flex;justify-content:space-between;fle
 <script>
 /* line map: Création and Reprise join the Entretien trunk at "Votre site", which runs to the server */
 const NS='http://www.w3.org/2000/svg',svg=document.getElementById('netmap');
-const LBL={fr:{c:"Nouveau projet",r:"Site existant",s:["Votre site","Extensions","Serveur","Sauvegardes","Domaine"],ss:["WordPress, PrestaShop, sur mesure","modules, thèmes","hébergement géré","chiffrées, hors site","e-mails, certificats"],end:"En ligne et entretenu"},
- en:{c:"New project",r:"Existing site",s:["Your site","Extensions","Server","Backups","Domain"],ss:["WordPress, PrestaShop, custom","modules, themes","managed hosting","encrypted, off-site","email, certificates"],end:"Live and looked after"}};
+const LBL={fr:{c:"Nouveau projet",r:"Site existant",s:["Votre site","Extensions","Serveur","Sauvegardes","Domaine"],ss:["WordPress, PrestaShop, sur mesure","modules, thèmes","hébergeur configuré","chiffrées, hors site","e-mails, certificats"],end:"En ligne et entretenu",chg:"Correspondance : C et R continuent sur la ligne E"},
+ en:{c:"New project",r:"Existing site",s:["Your site","Extensions","Server","Backups","Domain"],ss:["WordPress, PrestaShop, custom","modules, themes","host set up for you","encrypted, off-site","email, certificates"],end:"Live and looked after",chg:"Change here: C and R continue on line E"}};
 function el(t,a,p){const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);(p||svg).appendChild(n);return n}
 function draw(L,animate){
   svg.querySelectorAll(':scope > :not(title)').forEach(n=>n.remove());
   const g=el('g',{id:'tracks'});
   const X=[300,490,680,870,1060],Y=150;
   const paths=[
-    ['c','M40,40 H170 Q200,40 221,61 L278,118 Q300,140 300,150'],
-    ['r','M40,260 H170 Q200,260 221,239 L278,182 Q300,160 300,150'],
-    ['e','M300,150 H1240']];
+    ['c','M40,40 H150 Q180,40 201,61 L246,106 Q268,128 296,128'],
+    ['r','M40,260 H150 Q180,260 201,239 L246,194 Q268,172 296,172'],
+    ['e','M304,150 H1240']];
   paths.forEach(([k,d])=>{const p=el('path',{d,class:'trk'+(animate?' draw':''),'data-k':k,stroke:`var(--${k})`},g);
-    const len=p.getTotalLength();p.style.setProperty('--len',len);if(animate)p.style.animationDelay=(k==='e'?.55:0)+'s'});
-  // origin terminals
+    const len=p.getTotalLength();p.style.setProperty('--len',len);if(animate)p.style.animationDelay=(k==='e'?.7:0)+'s'});
+  // origin terminals, each with its line bullet
   el('circle',{cx:40,cy:40,r:13,class:'ix'});el('circle',{cx:40,cy:260,r:13,class:'ix'});
-  el('text',{x:66,y:22,class:'big'}).textContent=L.c;
-  el('text',{x:66,y:295,class:'big'}).textContent=L.r;
+  const bullet=(x,y,k)=>{el('circle',{cx:x,cy:y,r:15,fill:`var(--${k})`});const t=el('text',{x,y:y+6,'text-anchor':'middle',class:'bt'});t.textContent=k.toUpperCase()};
+  bullet(82,14,'c');el('text',{x:106,y:22,class:'big'}).textContent=L.c;
+  bullet(82,288,'r');el('text',{x:106,y:296,class:'big'}).textContent=L.r;
   // stations
-  X.forEach((x,i)=>{el('circle',{cx:x,cy:Y,r:i===0?18:12,class:i===0?'ix':'st'});
+  el('rect',{x:280,y:110,width:40,height:80,rx:20,class:'ix'});
+  X.forEach((x,i)=>{if(i>0)el('circle',{cx:x,cy:Y,r:12,class:'st'});
     const up=i%2===0;
-    if(i===0){el('text',{x:x+30,y:Y-50,'text-anchor':'start'}).textContent=L.s[i];el('text',{x:x+30,y:Y-28,'text-anchor':'start',class:'sm'}).textContent=L.ss[i];return}
+    if(i===0){el('text',{x:x+40,y:Y-50,'text-anchor':'start'}).textContent=L.s[i];el('text',{x:x+40,y:Y-28,'text-anchor':'start',class:'sm'}).textContent=L.ss[i];return}
     el('text',{x,y:up?Y-58:Y+50,'text-anchor':'middle'}).textContent=L.s[i];
     el('text',{x,y:up?Y-36:Y+72,'text-anchor':'middle',class:'sm'}).textContent=L.ss[i];
   });
   el('circle',{cx:1240,cy:Y,r:20,class:'ix','stroke-width':8});
   el('text',{x:1262,y:Y+60,'text-anchor':'end',class:'big'}).textContent=L.end;
+  bullet(1240,Y-46,'e');
 }
 draw(LBL.fr,!matchMedia('(prefers-reduced-motion: reduce)').matches);
 document.querySelectorAll('#legend button').forEach(b=>{
@@ -242,11 +249,11 @@ document.querySelectorAll('#legend button').forEach(b=>{
   const off=()=>document.getElementById('tracks').classList.remove('hl');
   b.addEventListener('mouseenter',on);b.addEventListener('focus',on);b.addEventListener('mouseleave',off);b.addEventListener('blur',off)});
 const EN={n1:"Services",n2:"Work",n3:"Contact",h1:"One person, from the website down to the server.",lede:"I build, take over and maintain websites for small businesses. Wherever you start, you end up in the same place: a site that works, and someone looking after it.",cta:"Tell me about your site",
-lc:"Building a new site",lr:"Takeover or repair",le:"Maintenance and hosting",v0:"Where you start",v0s:"A new site, or an existing one to take over.",v1:"Your site",v1s:"WordPress, PrestaShop or custom.",v2:"Extensions",v2s:"Kept current, or built for you.",v3:"Server",v3s:"Managed hosting, current PHP.",v4:"Backups",v4s:"Encrypted, off-site, tested.",v5:"Domain",v5s:"Name, email, certificates.",
+chg:"Whether you start from a new project or an existing site, you change at “Your site” onto line E: from then on, your site is looked after.",lc:"Building a new site",lr:"Takeover or repair",le:"Maintenance and hosting",v0:"Where you start",v0s:"A new site, or an existing one to take over.",v1:"Your site",v1s:"WordPress, PrestaShop or custom.",v2:"Extensions",v2s:"Kept current, or built for you.",v3:"Server",v3s:"Host chosen and configured.",v4:"Backups",v4s:"Encrypted, off-site, tested.",v5:"Domain",v5s:"Name, email, certificates.",
 sh:"Three lines, one driver",sl:"For shops, craftspeople, non-profits and small companies, in Lozère or remotely.",
 lc2:"New build",lcp:"A new site, designed around your business.",c1:"Showcase site",c1s:"Present, reassure, get found.",c2:"Online shop",c2s:"PrestaShop or WooCommerce.",c3:"Custom",c3s:"Modules, plugins, applications.",c4:"Going live",c4s:"Domain, hosting, email.",
 lr2:"Takeover and repair",lrp:"An existing site, abandoned or broken.",r1:"Assessment",r1s:"Security, versions, SEO, GDPR audit.",r2:"Fixes",r2s:"Checkout, forms, errors.",r3:"Migrations",r3s:"PHP, PrestaShop, WordPress, host.",r4:"Back on track",r4s:"A stable, documented site.",
-le2:"Maintenance",lep:"The shared terminus: a site someone looks after.",e1:"Updates",e1s:"CMS, themes, plugins.",e2:"Backups",e2s:"Encrypted, off-site.",e3:"Managed hosting",e3s:"A server I run myself.",e4:"Improvements",e4s:"Small requests as they come.",
+le2:"Maintenance",lep:"The shared terminus: a site someone looks after.",e1:"Updates",e1s:"CMS, themes, plugins.",e2:"Backups",e2s:"Encrypted, off-site.",e3:"Hosting",e3s:"Host, domain, DNS configured.",e4:"Improvements",e4s:"Small requests as they come.",
 any:"Software I’ve never used? I’ll learn it.",wh:"Work",w1s:"First-aid training non-profit",w1:"WordPress site, domain name transfer, and the whole visual identity: logo, flyers, QR codes.",w2s:"Professional photographer",w2:"Custom private galleries in Laravel, about 74 GB of photos, managed hosting and encrypted backups.",w3s:"Web agency, 2022–2026",w3:"Four years of WordPress and PrestaShop themes and modules, internal tools and hosting servers.",
 q1:"Throwaway staging copies, in Go.",q2:"GDPR-compliant cookies.",q3:"Linux game launcher, in Go.",q4:"Proxmox, OPNsense, Borg.",term:"Terminus",cth:"Let’s talk about your site",ctl:"Describe your site and what’s wrong. I’ll reply with a first idea of what needs doing.",fN:"Your name",fE:"Your email",fM:"Your site, what you need",rb:"I’m not a robot (no cookies)",send:"Send message"};
 const FR={};document.querySelectorAll('[data-i]').forEach(n=>FR[n.dataset.i]=n.innerHTML);

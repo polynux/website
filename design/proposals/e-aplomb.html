@@ -41,7 +41,8 @@ nav.main a:hover{color:var(--blue)}
 .hero{padding:clamp(40px,9vh,110px) var(--g) clamp(48px,8vh,96px);position:relative}
 .fix{margin:0;font-family:Anybody;font-weight:800;font-size:clamp(3.2rem,11.5vw,10.5rem);line-height:.9;letter-spacing:-.03em;color:var(--ink);max-width:14ch;cursor:default}
 .fix .w{display:inline-block;white-space:nowrap}
-.fix .ch{display:inline-block;font-variation-settings:"wdth" var(--wd,100);transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg));transition:transform .9s cubic-bezier(.16,1,.3,1),font-variation-settings .9s cubic-bezier(.16,1,.3,1),color .5s;will-change:transform}
+.fix .ch{display:inline-block;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg)) scaleX(var(--sx,1));transition:transform .7s cubic-bezier(.16,1,.3,1),color .4s;will-change:transform}
+.fix .ch.b{transition:transform .22s cubic-bezier(.3,1.4,.5,1),color .15s}
 .fix .ch.k{color:var(--hot)}
 .fix .dot{color:var(--blue)}
 .under{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;margin-top:clamp(28px,5vw,56px)}
@@ -141,7 +142,7 @@ footer{padding:24px var(--g) 36px;display:flex;justify-content:space-between;gap
     <div><h3 data-i="s2">Reprise d’un site existant</h3><p data-i="s2p">Votre prestataire a disparu ? Je reprends le site, je fais l’état des lieux et je remets tout d’aplomb.</p></div>
     <div><h3 data-i="s3">Dépannage</h3><p data-i="s3p">Paiement qui bloque, page blanche, formulaire muet : je trouve la cause et je corrige.</p></div>
     <div><h3 data-i="s4">Maintenance</h3><p data-i="s4p">Mises à jour, sauvegardes, surveillance. Le site reste à jour et sûr sans que vous y pensiez.</p></div>
-    <div><h3 data-i="s5">Hébergement géré</h3><p data-i="s5p">Votre site sur un serveur que j’administre moi-même, avec des sauvegardes chiffrées hors site.</p></div>
+    <div><h3 data-i="s5">Mise en place de l’hébergement</h3><p data-i="s5p">Je choisis l’hébergeur avec vous et je règle tout : compte, serveur, nom de domaine, DNS, e-mails.</p></div>
     <div><h3 data-i="s6">Migrations</h3><p data-i="s6p">Nouvelle version de PHP, de PrestaShop ou de WordPress, changement d’hébergeur : sans casse.</p></div>
     <div><h3 data-i="s7">Développement sur mesure</h3><p data-i="s7p">Module PrestaShop, extension WordPress, application Laravel ou Node quand rien d’existant ne convient.</p></div>
     <div><h3 data-i="s8">Audit</h3><p data-i="s8p">Sécurité, versions, référencement, mobile, cookies et RGPD : un état des lieux clair, sans jargon.</p></div>
@@ -155,7 +156,7 @@ footer{padding:24px var(--g) 36px;display:flex;justify-content:space-between;gap
   <div class="chain">
     <div><h3 data-i="k1">Le site</h3><p data-i="k1p">Création, reprise, correctifs.</p></div>
     <div><h3 data-i="k2">Les extensions</h3><p data-i="k2p">Modules et plugins à jour, ou faits pour vous.</p></div>
-    <div><h3 data-i="k3">Le serveur</h3><p data-i="k3p">PHP à jour, certificats, pare-feu.</p></div>
+    <div><h3 data-i="k3">Le serveur</h3><p data-i="k3p">Hébergeur choisi et configuré, PHP à jour.</p></div>
     <div><h3 data-i="k4">Les sauvegardes</h3><p data-i="k4p">Chiffrées, hors site, testées.</p></div>
     <div><h3 data-i="k5">Le domaine</h3><p data-i="k5p">Nom, e-mails, transferts sans coupure.</p></div>
   </div>
@@ -207,25 +208,31 @@ function setText(t){
   fix.setAttribute('aria-label',t);
 }
 function knock(s,amt){
-  s.style.setProperty('--wd',(100+(Math.random()*2-1)*50*amt).toFixed(0));
-  s.style.setProperty('--dy',((Math.random()*2-1)*.18*amt).toFixed(3)+'em');
-  s.style.setProperty('--dx',((Math.random()*2-1)*.05*amt).toFixed(3)+'em');
-  s.style.setProperty('--r',((Math.random()*2-1)*14*amt).toFixed(1)+'deg');
-  s.classList.toggle('k',amt>.4&&Math.random()<.35);
+  s.style.setProperty('--sx',(1+(Math.random()*2-1)*.35*amt).toFixed(2));
+  s.style.setProperty('--dy',((Math.random()*2-1)*.16*amt).toFixed(3)+'em');
+  s.style.setProperty('--dx',((Math.random()*2-1)*.04*amt).toFixed(3)+'em');
+  s.style.setProperty('--r',((Math.random()*2-1)*16*amt).toFixed(1)+'deg');
+  s.classList.toggle('k',amt>.5&&Math.random()<.4);
 }
-function settle(s){['--wd','--dy','--dx','--r'].forEach(p=>s.style.removeProperty(p));s.classList.remove('k')}
+function settle(s){['--sx','--dy','--dx','--r'].forEach(p=>s.style.removeProperty(p));s.classList.remove('k','b');s._broken=false}
+/* letter centres measured at rest: transforms never reflow, so these stay valid while letters move */
+let centres=[];
+function measure(){centres=chars.map(s=>{const b=s.getBoundingClientRect();return [b.left+b.width/2+scrollX,b.top+b.height/2+scrollY]})}
 function intro(){
   if(reduce)return;
   chars.forEach(s=>{s.style.transition='none';knock(s,1)});
   fix.offsetWidth;
   chars.forEach((s,i)=>{s.style.transition='';setTimeout(()=>settle(s),350+i*35)});
 }
-setText(fix.textContent);intro();
+setText(fix.textContent);measure();intro();
+addEventListener('resize',measure);document.fonts&&document.fonts.ready.then(measure);
 if(!reduce){
-  fix.addEventListener('pointermove',e=>{
-    chars.forEach(s=>{const b=s.getBoundingClientRect(),d=Math.hypot(e.clientX-(b.left+b.width/2),e.clientY-(b.top+b.height/2));
-      if(d<140){knock(s,Math.max(.25,1-d/140))}else settle(s)})});
-  fix.addEventListener('pointerleave',()=>chars.forEach((s,i)=>setTimeout(()=>settle(s),i*18)));
+  const R=120;let raf=0,px=0,py=0;
+  const tick=()=>{raf=0;chars.forEach((s,i)=>{const [cx,cy]=centres[i],d=Math.hypot(px-cx,py-cy);
+    if(d<R){clearTimeout(s._t);s._t=0;if(!s._broken){s._broken=true;s.classList.add('b');knock(s,Math.max(.35,1-d/R))}}
+    else if(s._broken&&!s._t){s._t=setTimeout(()=>{s._t=0;settle(s)},260)}})};
+  fix.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.pageX;py=e.pageY;if(!raf)raf=requestAnimationFrame(tick)});
+  fix.addEventListener('pointerleave',()=>chars.forEach((s,i)=>{clearTimeout(s._t);s._t=setTimeout(()=>{s._t=0;settle(s)},120+i*14)}));
 }
 /* FR / EN */
 const EN={n1:"Services",n2:"Work",n3:"Contact",hint:"Hover the title: I break it, then I fix it.",
@@ -233,10 +240,10 @@ lede:"I build, take over and maintain websites for small businesses. <b>And I lo
 sh:"What I do for you",sl:"Shops, craftspeople, non-profits, small companies. Whether your site needs building, fixing, or has simply been left alone too long.",
 s1:"New website",s1p:"A showcase site or an online shop, on WordPress, PrestaShop or custom code.",s2:"Taking over a site",s2p:"Your developer vanished? I take the site over, check its state and set it straight.",
 s3:"Fixes",s3p:"Checkout stuck, blank page, contact form that never sends: I find the cause and fix it.",s4:"Maintenance",s4p:"Updates, backups, monitoring. The site stays current and safe without you thinking about it.",
-s5:"Managed hosting",s5p:"Your site on a server I run myself, with encrypted off-site backups.",s6:"Migrations",s6p:"A new PHP, PrestaShop or WordPress version, a new host: without breakage.",
+s5:"Hosting setup",s5p:"I pick the host with you and configure everything: account, server, domain name, DNS, email.",s6:"Migrations",s6p:"A new PHP, PrestaShop or WordPress version, a new host: without breakage.",
 s7:"Custom development",s7p:"PrestaShop module, WordPress plugin, Laravel or Node app when nothing off the shelf fits.",s8:"Audit",s8p:"Security, versions, search, mobile, cookies and GDPR: a clear report, no jargon.",
 any:"Software I’ve never used? Not a problem: I’ll learn it.",ch:"From the site down to the server",cl:"Most providers stop at the website. I also look after everything behind it.",
-k1:"The site",k1p:"New builds, takeovers, fixes.",k2:"Extensions",k2p:"Modules and plugins kept current, or built for you.",k3:"The server",k3p:"Current PHP, certificates, firewall.",k4:"Backups",k4p:"Encrypted, off-site, tested.",k5:"The domain",k5p:"Name, email, transfers with no downtime.",
+k1:"The site",k1p:"New builds, takeovers, fixes.",k2:"Extensions",k2p:"Modules and plugins kept current, or built for you.",k3:"The server",k3p:"Host chosen and configured, current PHP.",k4:"Backups",k4p:"Encrypted, off-site, tested.",k5:"The domain",k5p:"Name, email, transfers with no downtime.",
 wh:"Recent work",w1:"First-aid training non-profit: WordPress site, domain name transfer and the whole visual identity (logo, flyers, QR codes).",w2:"Photographer: custom Laravel app with private galleries for each client, about 74 GB of photos, managed hosting and encrypted backups.",w3:"Four years at a web agency in La Canourgue (2022–2026): WordPress and PrestaShop themes and modules, internal tools, hosting servers.",w3s:"Employee",
 ps:"Personal projects",q1:"Go tool: a throwaway staging copy per client.",q2:"Lightweight, GDPR-friendly cookie manager.",q3:"Linux game launcher in Go, with Steam, Epic and GOG plugins.",q4:"Proxmox cluster, OPNsense, Pi-hole, Borg backups.",
 cth:"Let’s talk about your site",ctl:"Describe your site and what’s wrong. I’ll reply with a first idea of what needs doing.",fN:"Your name",fE:"Your email",fM:"Your site, what you need",rb:"I’m not a robot (cookie-free check)",send:"Send message"};
@@ -244,7 +251,7 @@ const FR={};document.querySelectorAll('[data-i]').forEach(n=>FR[n.dataset.i]=n.i
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const en=b.dataset.lang==='en';document.documentElement.lang=en?'en':'fr';
   document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x===b));
   document.querySelectorAll('[data-i]').forEach(n=>{const k=n.dataset.i;n.innerHTML=(en?EN:FR)[k]??FR[k]});
-  setText(fix.dataset[en?'en':'fr']);intro()}));
+  setText(fix.dataset[en?'en':'fr']);measure();intro()}));
 </script>
 </body>
 </html>

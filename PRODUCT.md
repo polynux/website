@@ -21,7 +21,7 @@ Personal and freelance site of Guillaume Dorce, trading as **Polynux Développem
 
 ## Positioning
 
-A freelance developer who **takes over, secures and maintains** the sites of small businesses (WordPress, PrestaShop, custom PHP/JS), and **also runs the servers underneath**: hosting, backups, staging, updates. Engineering background (EPITA), four years building and maintaining client sites at a web agency (BM-Services, 2022–2026), plus a real self-hosted infrastructure of his own. He is not limited to his usual stack: picking up a product or software he has never used is part of the job.
+A freelance developer who **takes over, secures and maintains** the sites of small businesses (WordPress, PrestaShop, custom PHP/JS), and **also handles what sits underneath**: choosing and configuring the hosting, domain and DNS, backups, staging, updates. Engineering background (EPITA), four years building and maintaining client sites at a web agency (BM-Services, 2022–2026), plus a real self-hosted infrastructure of his own. He is not limited to his usual stack: picking up a product or software he has never used is part of the job.
 
 ## Operating Context
 
@@ -31,7 +31,8 @@ A freelance developer who **takes over, secures and maintains** the sites of sma
 
 ## Capabilities and Constraints
 
-- What he does: website creation (vitrine, e-commerce), takeover of existing sites, fixes, maintenance, PHP/CMS upgrades and migrations, managed hosting, custom development (PrestaShop modules, WordPress plugins, Laravel, Node), GDPR/cookie compliance, site audits.
+- What he does: website creation (vitrine, e-commerce), takeover of existing sites, fixes, maintenance, PHP/CMS upgrades and migrations, hosting setup, custom development (PrestaShop modules, WordPress plugins, Laravel, Node), GDPR/cookie compliance, site audits.
+- **Hosting:** he mainly chooses and sets up a hosting provider for the client (account, server settings, domain, DNS, email), rather than hosting sites himself. Self-hosting is the exception (Pinatonphotos). Do not present him as a hosting company.
 - Contact: email **contact@polynux.dev** plus a simple contact form with captcha.
 - **Open decision:** whether to show prices. Do not publish prices until he decides.
 - **Not to mention:** his former personal domain (named in the agent's private notes, not here).
