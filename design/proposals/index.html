@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quatre directions</title>
+<style>
+:root{--bg:#f2f2ef;--ink:#1b1d1f;--ink-2:#5a5f63;--line:#d3d4cf;--accent:#2357c6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17191b;--ink:#ecece8;--ink-2:#a3a7aa;--line:#33363a;--accent:#7fa2f0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:clamp(16px,4vw,56px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 .3em;letter-spacing:-.02em}
+.intro{max-width:70ch;color:var(--ink-2);margin:0 0 48px}
+article{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:40px 0;border-top:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:start}
+.shots img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 8px 24px -12px rgba(0,0,0,.35)}
+h2{margin:0 0 .2em;font-size:1.5rem;letter-spacing:-.01em}
+.tag{display:inline-block;font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:10px}
+dl{margin:14px 0 18px;display:grid;grid-template-columns:7.5em 1fr;gap:6px 12px;font-size:.95rem}
+dt{font-weight:600}
+dd{margin:0;color:var(--ink-2)}
+a.open{display:inline-block;background:var(--ink);color:var(--bg);padding:.6em 1em;border-radius:6px;text-decoration:none;font-weight:600}
+a.open:hover{background:var(--accent)}
+.canon{border-top:1px solid var(--line);padding:32px 0;color:var(--ink-2);max-width:75ch}
+@media (max-width:820px){article{grid-template-columns:1fr}.shots{grid-template-columns:1fr 110px}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Quatre directions pour polynux.dev</h1>
+<p class="intro">Chaque direction est une maquette de la page d’accueil, avec le premier écran et les sections qui suivent. Toutes sont bilingues (bouton FR / EN) et ont le même contenu réel. Elles ne diffèrent que par le monde visuel qui porte le message : « je crée, reprends et entretiens les sites des petites entreprises, et le serveur dessous ».</p>
+
+<article>
+  <div class="shots"><img src="shots/a-carte.webp" alt="Direction A, ordinateur"><img src="shots/a-carte-m.webp" alt="Direction A, mobile"></div>
+  <div>
+    <span class="tag">A · Tirée au sort</span>
+    <h2>La carte de randonnée</h2>
+    <dl>
+      <dt>Idée</dt><dd>Le site est une carte topographique au 1:25 000 : courbes de niveau générées, gorges et rivière, La Canourgue et les clients placés comme des lieux-dits. Les services forment la légende, les projets les itinéraires.</dd>
+      <dt>Signature</dt><dd>Au survol, la carte affiche l’altitude et les coordonnées sous le curseur. Le cartouche orange contient le message et le bouton.</dd>
+      <dt>Pour qui</dt><dd>Très lozérien, local et mémorable, sans cliché de développeur.</dd>
+      <dt>Risque</dt><dd>La métaphore « territoire » dit peu de chose de la maintenance. Le terrain est en SVG : à générer au build pour rester léger.</dd>
+    </dl>
+    <a class="open" href="a-carte.html">Ouvrir la maquette</a>
+  </div>
+</article>
+
+<article>
+  <div class="shots"><img src="shots/b-carnet.webp" alt="Direction B, ordinateur"><img src="shots/b-carnet-m.webp" alt="Direction B, mobile"></div>
+  <div>
+    <span class="tag">B · Mon choix</span>
+    <h2>Le carnet d’entretien</h2>
+    <dl>
+      <dt>Idée</dt><dd>Le site est le carnet d’entretien d’une voiture, appliqué à un site web : papier de sécurité vert, saisies au stylo bleu, tampon violet. L’historique des interventions liste les vrais projets, et la dernière ligne vide dit « Prochaine intervention : la vôtre ? ».</dd>
+      <dt>Signature</dt><dd>Double page agrafée, page « programme d’entretien » (mensuel, annuel…), formulaire en coupon à découper.</dd>
+      <dt>Pour qui</dt><dd>C’est la direction la plus proche de ton positionnement (« je reprends et j’entretiens »). Un commerçant comprend la métaphore tout de suite.</dd>
+      <dt>Risque</dt><dd>C’est l’idée que la plupart des designers auraient eue. La police manuscrite doit rester rare pour ne pas faire amateur.</dd>
+    </dl>
+    <a class="open" href="b-carnet.html">Ouvrir la maquette</a>
+  </div>
+</article>
+
+<article>
+  <div class="shots"><img src="shots/c-annuaire.webp" alt="Direction C, ordinateur"><img src="shots/c-annuaire-m.webp" alt="Direction C, mobile"></div>
+  <div>
+    <span class="tag">C</span>
+    <h2>L’annuaire</h2>
+    <dl>
+      <dt>Idée</dt><dd>Une page d’annuaire professionnel jaune : titre courant, onglets noirs sur la tranche, et ta grande annonce encadrée au milieu des listes. Message : « Avant, on vous trouvait dans l’annuaire. Aujourd’hui, c’est votre site qui fait ce travail. »</dd>
+      <dt>Signature</dt><dd>Le jaune plein écran, impossible à oublier. Les réalisations se lisent comme des annonces, avec des points de conduite.</dd>
+      <dt>Pour qui</dt><dd>Tous les patrons de TPE ont eu une annonce dans l’annuaire : la référence est immédiate, avec de l’humour.</dd>
+      <dt>Risque</dt><dd>C’est la direction la plus criarde. Elle ne doit jamais reprendre la marque d’un annuaire réel.</dd>
+    </dl>
+    <a class="open" href="c-annuaire.html">Ouvrir la maquette</a>
+  </div>
+</article>
+
+<article>
+  <div class="shots"><img src="shots/d-tableau.webp" alt="Direction D, ordinateur"><img src="shots/d-off.webp" alt="Direction D, après coupure générale"></div>
+  <div>
+    <span class="tag">D · La plus interactive</span>
+    <h2>Le tableau électrique</h2>
+    <dl>
+      <dt>Idée</dt><dd>Un site est une installation, et toi tu t’occupes de tout le tableau. Chaque disjoncteur (étiquette Dymo) est un service : une rangée pour le site, une pour le serveur. La case « Réserve » mène au contact.</dd>
+      <dt>Signature</dt><dd>On peut basculer les disjoncteurs. Couper le général éteint tout : « Sans personne pour s’en occuper, c’est ce qui finit par arriver à un site. » (image de droite)</dd>
+      <dt>Pour qui</dt><dd>C’est la meilleure illustration de « du site jusqu’au serveur ». Ludique, et le message passe aussi par le geste.</dd>
+      <dt>Risque</dt><dd>Il faut un objet très soigné pour ne pas faire jouet. Sur mobile, le tableau passe sous le texte.</dd>
+    </dl>
+    <a class="open" href="d-tableau.html">Ouvrir la maquette</a>
+  </div>
+</article>
+
+<p class="canon"><strong>Et sinon, le classique.</strong> Un portfolio de freelance standard : grand titre, présentation, grille de projets, formulaire. Si tu préfères cette voie, donne-moi deux ou trois sites que tu aimes et je l’exécute proprement, sans gadget.</p>
+</div></body>
+</html>

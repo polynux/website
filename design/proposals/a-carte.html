@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guillaume Dorce · Polynux Développement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfbf6;
+  --ink:#1d2620;
+  --ink-2:#4a5249;
+  --contour:#b06a32;
+  --contour-soft:#d9a679;
+  --hydro:#1f6cb0;
+  --hydro-tint:#d6e7f5;
+  --wood:#dcebc9;
+  --road:#e0482b;
+  --cover:#ee7a12;
+  --frame:#1d2620;
+  --gutter:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,sans-serif;font-variation-settings:"wdth" 100;font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:var(--hydro);color:#fff}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--road);outline-offset:3px}
+
+/* ---------- MAP HERO ---------- */
+.map{position:relative;min-height:100svh;overflow:hidden;border:clamp(8px,1.2vw,14px) solid var(--paper)}
+.map::before{ /* graduated neatline, the black/white scale border of a printed map */
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  border:6px solid transparent;
+  border-image:repeating-linear-gradient(90deg,var(--frame) 0 40px,var(--paper) 40px 80px) 6;
+}
+.map::after{content:"";position:absolute;inset:6px;border:1px solid var(--frame);z-index:3;pointer-events:none}
+#terrain{position:absolute;inset:0;width:100%;height:100%;display:block}
+#terrain .c{fill:none;stroke:var(--contour-soft);stroke-width:.7;vector-effect:non-scaling-stroke}
+#terrain .c.m{stroke:var(--contour);stroke-width:1.3}
+#terrain .wood{fill:var(--wood);stroke:none}
+#terrain .river{fill:none;stroke:var(--hydro);stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-linecap:round}
+#terrain .road{fill:none;stroke:var(--road);stroke-width:2;vector-effect:non-scaling-stroke}
+#terrain .road-c{fill:none;stroke:#fff;stroke-width:.8;vector-effect:non-scaling-stroke}
+
+.bar{position:absolute;z-index:4;top:22px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;background:color-mix(in srgb,var(--paper) 88%,transparent)}
+.bar .id{font-weight:700;font-variation-settings:"wdth" 75;font-size:1rem;letter-spacing:.01em;text-decoration:none}
+.bar nav{display:flex;gap:clamp(12px,2vw,28px);font-variation-settings:"wdth" 75;font-size:.95rem}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline}
+.lang{display:flex;border:1px solid var(--ink)}
+.lang button{all:unset;cursor:pointer;padding:2px 8px;font-variation-settings:"wdth" 75;font-size:.85rem;font-weight:600}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.lang button:focus-visible{outline:3px solid var(--road)}
+
+.region{position:absolute;z-index:2;left:var(--gutter);right:var(--gutter);top:22%;pointer-events:none}
+.region h1{margin:0;font-weight:300;font-variation-settings:"wdth" 125;font-size:clamp(2.4rem,7.4vw,6rem);line-height:.95;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);text-shadow:0 0 6px var(--paper),0 0 2px var(--paper)}
+.region .sub{margin:.5em 0 0 .3em;font-style:italic;font-weight:500;font-variation-settings:"wdth" 100;font-size:clamp(1.1rem,2.2vw,1.6rem);color:var(--hydro);letter-spacing:.06em;text-shadow:0 0 5px var(--paper)}
+
+.place{position:absolute;z-index:2;display:flex;align-items:center;gap:6px;font-variation-settings:"wdth" 80;font-weight:600;font-size:.9rem;text-decoration:none;color:var(--ink);text-shadow:0 0 4px var(--paper),0 0 4px var(--paper)}
+.place svg{flex:none}
+.place:hover span{text-decoration:underline}
+.place small{display:block;font-weight:400;font-style:italic;color:var(--ink-2)}
+
+.cartouche{position:absolute;z-index:4;left:var(--gutter);bottom:clamp(24px,5vh,56px);width:min(470px,calc(100% - 2*var(--gutter)));background:var(--paper);border:2px solid var(--frame);box-shadow:0 10px 30px -12px rgba(29,38,32,.35)}
+.cartouche .band{background:var(--cover);color:var(--ink);padding:8px 16px;display:flex;justify-content:space-between;align-items:baseline;font-variation-settings:"wdth" 75;font-weight:700}
+.cartouche .band b{font-size:1.5rem;font-variation-settings:"wdth" 62;letter-spacing:.02em}
+.cartouche .body{padding:18px 18px 16px}
+.cartouche h2{margin:0 0 .4em;font-variation-settings:"wdth" 88;font-weight:700;font-size:clamp(1.3rem,2.1vw,1.65rem);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.cartouche p{margin:0 0 1em;color:var(--ink-2);font-size:1rem}
+.btn{display:inline-flex;align-items:center;gap:.6em;background:var(--ink);color:var(--paper);padding:.8em 1.1em;font-weight:700;font-variation-settings:"wdth" 90;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--hydro)}
+.scale{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:.78rem;font-variation-settings:"wdth" 75;color:var(--ink-2)}
+.scale i{display:block;width:120px;height:6px;border:1px solid var(--ink);background:linear-gradient(90deg,var(--ink) 0 25%,transparent 25% 50%,var(--ink) 50% 75%,transparent 75%)}
+
+#readout{position:fixed;z-index:6;pointer-events:none;padding:3px 7px;background:var(--ink);color:var(--paper);font-size:.75rem;font-variation-settings:"wdth" 75;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .15s;white-space:nowrap}
+
+/* ---------- SECTIONS ---------- */
+section{padding:clamp(64px,10vw,128px) var(--gutter)}
+.wrap{max-width:1180px;margin:0 auto}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.sh h2{margin:0;font-variation-settings:"wdth" 125;font-weight:300;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(1.8rem,4vw,3rem);line-height:1}
+.sh p{margin:0;max-width:56ch;color:var(--ink-2)}
+
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.legend > div{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--contour-soft)}
+.legend > div:nth-child(odd){padding-right:clamp(16px,3vw,40px)}
+.legend > div:nth-child(even){padding-left:clamp(16px,3vw,40px);border-left:1px solid var(--contour-soft)}
+.legend h3{margin:0 0 .25em;font-size:1.15rem;font-variation-settings:"wdth" 88;font-weight:700}
+.legend p{margin:0;color:var(--ink-2);font-size:.98rem;max-width:44ch}
+.legend svg{width:56px;height:40px}
+.legend .note{grid-column:1/-1;border-left:0;padding-left:0;display:block}
+.legend .note p{font-style:italic;color:var(--hydro);font-size:1.1rem;max-width:none}
+
+.routes{background:var(--hydro-tint);position:relative}
+.trail{list-style:none;margin:0;padding:0;position:relative}
+.trail::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;border-left:3px dashed var(--road)}
+.trail li{position:relative;padding:0 0 clamp(28px,4vw,44px) 52px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px clamp(24px,4vw,56px)}
+.trail li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:3px solid var(--road)}
+.trail li.client::before{background:var(--road)}
+.trail h3{margin:0;font-variation-settings:"wdth" 88;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.15}
+.trail h3 small{display:block;font-size:.9rem;font-weight:500;font-style:italic;color:var(--hydro);margin-top:.25em}
+.trail p{margin:0;color:var(--ink-2);max-width:56ch}
+.trail .tags{grid-column:2;font-size:.85rem;font-variation-settings:"wdth" 75;color:var(--ink)}
+.split{margin:clamp(8px,2vw,16px) 0 clamp(28px,4vw,44px) 52px;font-variation-settings:"wdth" 75;font-weight:700;color:var(--ink-2)}
+
+.contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+.contact .mail{font-variation-settings:"wdth" 110;font-weight:300;font-size:clamp(1.6rem,4.2vw,3.2rem);letter-spacing:-.01em;line-height:1.05;word-break:break-word}
+.contact .mail a{text-decoration-thickness:2px}
+.form{border:2px solid var(--ink);padding:clamp(18px,3vw,28px)}
+.form label{display:block;font-variation-settings:"wdth" 80;font-weight:600;font-size:.92rem;margin:0 0 6px}
+.form input,.form textarea{width:100%;font:inherit;padding:.7em .8em;border:1px solid var(--ink-2);background:#fff;color:var(--ink);margin-bottom:16px;border-radius:0}
+.form input:focus,.form textarea:focus{outline:3px solid var(--hydro);outline-offset:0;border-color:var(--hydro)}
+.form textarea{min-height:130px;resize:vertical}
+.captcha{display:flex;align-items:center;gap:12px;border:1px dashed var(--contour);padding:12px;margin-bottom:16px;font-size:.9rem;color:var(--ink-2)}
+.captcha input{width:20px;height:20px;margin:0;accent-color:var(--hydro)}
+footer{padding:28px var(--gutter);border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.88rem;font-variation-settings:"wdth" 80;color:var(--ink-2)}
+
+@media (max-width:760px){
+  .bar nav{display:none}
+  .region{top:17%}
+  .region h1{letter-spacing:.14em}
+  .place.hide-m{display:none}
+  .sh,.contact .grid{grid-template-columns:1fr}
+  .legend{grid-template-columns:1fr}
+  .legend > div:nth-child(even){padding-left:0;border-left:0}
+  .legend > div:nth-child(odd){padding-right:0}
+  .trail li{grid-template-columns:1fr}
+  .trail .tags{grid-column:1}
+  #readout{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="map" id="top">
+  <svg id="terrain" aria-hidden="true"></svg>
+
+  <div class="bar">
+    <a class="id" href="#top">Guillaume Dorce</a>
+    <nav aria-label="Sections">
+      <a href="#legende" data-i="nav1">Ce que je fais</a>
+      <a href="#itineraires" data-i="nav2">Réalisations</a>
+      <a href="#contact" data-i="nav3">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue">
+      <button type="button" aria-pressed="true" data-lang="fr">FR</button>
+      <button type="button" aria-pressed="false" data-lang="en">EN</button>
+    </div>
+  </div>
+
+  <div class="region">
+    <h1>Guillaume<br>Dorce</h1>
+    <p class="sub">Polynux Développement</p>
+  </div>
+
+  <a class="place" href="#contact" style="left:58%;top:63%">
+    <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" fill="#e0482b" stroke="#1d2620" stroke-width="1.5"/></svg>
+    <span>La Canourgue<small data-i="atelier">l’atelier, Lozère</small></span>
+  </a>
+  <a class="place hide-m" href="#afps" style="left:74%;top:38%">
+    <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="#fbfbf6" stroke="#1d2620" stroke-width="2"/></svg>
+    <span>AFPS<small data-i="afpsTag">site associatif</small></span>
+  </a>
+  <a class="place hide-m" href="#pinaton" style="left:84%;top:74%">
+    <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="#fbfbf6" stroke="#1d2620" stroke-width="2"/></svg>
+    <span>Pinatonphotos<small data-i="pinTag">galeries privées</small></span>
+  </a>
+
+  <div class="cartouche">
+    <div class="band"><span data-i="band">Sites web &amp; serveurs</span><b>48</b></div>
+    <div class="body">
+      <h2 data-i="h">Je crée, reprends et entretiens les sites des petites entreprises. Et le serveur dessous.</h2>
+      <p data-i="p">WordPress, PrestaShop ou sur mesure : un seul interlocuteur, du premier écran jusqu’à l’hébergement et aux sauvegardes.</p>
+      <a class="btn" href="#contact" data-i="cta">Me parler de votre site</a>
+      <div class="scale"><i></i><span data-i="scale">1 projet = 1 interlocuteur, de bout en bout</span></div>
+    </div>
+  </div>
+</header>
+<div id="readout" aria-hidden="true"></div>
+
+<main>
+<section id="legende">
+  <div class="wrap">
+    <div class="sh">
+      <h2 data-i="legT">Légende</h2>
+      <p data-i="legP">Ce que je fais pour les commerçants, artisans, associations et PME. Votre site existe déjà et personne ne s’en occupe ? C’est souvent par là qu’on commence.</p>
+    </div>
+    <div class="legend">
+      <div><svg viewBox="0 0 56 40" aria-hidden="true"><rect x="16" y="8" width="24" height="24" fill="#1d2620"/></svg>
+        <div><h3 data-i="s1">Création de site</h3><p data-i="s1p">Site vitrine ou boutique en ligne, sur WordPress, PrestaShop ou en code sur mesure.</p></div></div>
+      <div><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 20h48" stroke="#e0482b" stroke-width="6"/><path d="M4 20h48" stroke="#fff" stroke-width="2"/></svg>
+        <div><h3 data-i="s2">Reprise d’un site existant</h3><p data-i="s2p">Votre prestataire a disparu ? Je reprends le site, je fais l’état des lieux et je remets tout d’aplomb.</p></div></div>
+      <div><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M28 6 46 34H10Z" fill="none" stroke="#1d2620" stroke-width="3"/></svg>
+        <div><h3 data-i="s3">Dépannage et correctifs</h3><p data-i="s3p">Paiement qui bloque, page blanche, formulaire muet : je trouve la cause et je corrige.</p></div></div>
+      <div><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 30c10-14 18-14 24-6s14 8 24-10" fill="none" stroke="#b06a32" stroke-width="3"/><path d="M4 20c10-14 18-14 24-6s14 8 24-10" fill="none" stroke="#d9a679" stroke-width="1.5"/></svg>
+        <div><h3 data-i="s4">Maintenance</h3><p data-i="s4p">Mises à jour, sauvegardes, surveillance : le site reste à jour et sûr, sans que vous ayez à y penser.</p></div></div>
+      <div><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 22c8-8 14 8 24 0s16-8 24 0" fill="none" stroke="#1f6cb0" stroke-width="4"/></svg>
+        <div><h3 data-i="s5">Hébergement géré</h3><p data-i="s5p">Je loge votre site sur un serveur que j’administre moi-même, avec des sauvegardes chiffrées hors site.</p></div></div>
+      <div><svg viewBox="0 0 56 40" aria-hidden="true"><circle cx="28" cy="20" r="12" fill="none" stroke="#1d2620" stroke-width="3"/><circle cx="28" cy="20" r="3" fill="#1d2620"/></svg>
+        <div><h3 data-i="s6">Migrations et mises à niveau</h3><p data-i="s6p">Nouvelle version de PHP, de PrestaShop ou de WordPress, changement d’hébergeur : sans casse.</p></div></div>
+      <div><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M10 10l36 20M46 10 10 30" stroke="#1d2620" stroke-width="3"/></svg>
+        <div><h3 data-i="s7">Développement sur mesure</h3><p data-i="s7p">Module PrestaShop, extension WordPress, application Laravel ou Node quand rien d’existant ne convient.</p></div></div>
+      <div><svg viewBox="0 0 56 40" aria-hidden="true"><rect x="10" y="8" width="36" height="24" fill="#dcebc9" stroke="#1d2620" stroke-width="1.5"/><path d="M16 26 24 16l6 6 4-4 6 8" fill="none" stroke="#1d2620" stroke-width="1.5"/></svg>
+        <div><h3 data-i="s8">Audit</h3><p data-i="s8p">Sécurité, versions, référencement, mobile, cookies et RGPD : un état des lieux clair, en français.</p></div></div>
+      <div class="note"><p data-i="note">Un logiciel que je n’ai jamais utilisé ? Pas un problème : je m’y mets.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="itineraires" class="routes">
+  <div class="wrap">
+    <div class="sh">
+      <h2 data-i="rtT">Itinéraires</h2>
+      <p data-i="rtP">Les derniers projets clients, puis ce que je construis pour moi. Quatre ans d’agence avant cela, chez BM-Services à La Canourgue.</p>
+    </div>
+    <ol class="trail">
+      <li class="client" id="afps"><h3>AFPS<small data-i="p1s">Association Former Pour Sauver</small></h3>
+        <p data-i="p1">Site WordPress de l’association de formation aux premiers secours, transfert du nom de domaine, et toute l’identité visuelle : logo, flyers, QR codes.</p>
+        <div class="tags">WordPress · Infomaniak · Identité visuelle</div></li>
+      <li class="client" id="pinaton"><h3>Pinatonphotos<small data-i="p2s">Photographe professionnel</small></h3>
+        <p data-i="p2">Application Laravel sur mesure : galeries privées protégées pour chaque client, environ 74 Go de photos, hébergement géré et sauvegardes chiffrées.</p>
+        <div class="tags">Laravel · VPS · Sauvegardes chiffrées</div></li>
+    </ol>
+    <p class="split" data-i="perso">Projets personnels</p>
+    <ol class="trail">
+      <li><h3>staging<small data-i="q1s">Outil en Go</small></h3><p data-i="q1">Crée en une commande un environnement de recette jetable par client, pour tester avant de toucher à la production.</p></li>
+      <li><h3>tarteauxmyrtilles<small data-i="q2s">JavaScript</small></h3><p data-i="q2">Gestionnaire de cookies respectueux du RGPD, léger, utilisé sur les sites clients.</p></li>
+      <li><h3>platypus-launcher<small data-i="q3s">Go · Linux</small></h3><p data-i="q3">Lanceur de jeux pour Linux, avec des extensions pour Steam, Epic, GOG et Amazon.</p></li>
+      <li><h3>Homelab<small data-i="q4s">Infrastructure</small></h3><p data-i="q4">Cluster Proxmox, pare-feu OPNsense, DNS Pi-hole, sauvegardes Borg : là où je teste avant de le faire pour vous.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap grid">
+    <div>
+      <div class="sh" style="display:block"><h2 data-i="ctT">Contact</h2></div>
+      <p data-i="ctP" style="color:var(--ink-2);max-width:46ch">Décrivez votre site et ce qui coince. Je vous réponds avec une première idée de ce qu’il faut faire.</p>
+      <p class="mail"><a href="mailto:contact@polynux.dev">contact@<wbr>polynux.dev</a></p>
+    </div>
+    <form class="form" onsubmit="event.preventDefault()">
+      <label for="n" data-i="fN">Votre nom</label><input id="n" autocomplete="name">
+      <label for="e" data-i="fE">Votre e-mail</label><input id="e" type="email" autocomplete="email">
+      <label for="m" data-i="fM">Votre site, votre besoin</label><textarea id="m"></textarea>
+      <label class="captcha"><input type="checkbox"><span data-i="cap">Je ne suis pas un robot (vérification anti-spam, sans cookie)</span></label>
+      <button class="btn" style="border:0;cursor:pointer;font:inherit;font-weight:700" data-i="send">Envoyer le message</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><span>Polynux Développement · Guillaume Dorce · La Canourgue (48)</span><span><a href="https://github.com/polynux">GitHub</a> · <a href="#">CV (PDF)</a></span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+/* --- terrain: value-noise plateau cut by a gorge, contoured like a 1:25 000 sheet --- */
+(function(){
+  const W=200,H=120, svg=document.getElementById('terrain');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+  let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  const G=64,g=[];for(let i=0;i<G*G;i++)g.push(rnd());
+  const sm=t=>t*t*(3-2*t);
+  const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=sm(x-xi),yf=sm(y-yi);
+    const v=(a,b)=>g[((a%G+G)%G)+((b%G+G)%G)*G];
+    return v(xi,yi)*(1-xf)*(1-yf)+v(xi+1,yi)*xf*(1-yf)+v(xi,yi+1)*(1-xf)*yf+v(xi+1,yi+1)*xf*yf};
+  const fbm=(x,y)=>{let a=0,f=1,amp=.55;for(let o=0;o<5;o++){a+=vn(x*f,y*f)*amp;f*=2.05;amp*=.5}return a};
+  const riverY=x=>H*.6+Math.sin(x*.045)*11+Math.sin(x*.012+1.3)*9;
+  const val=new Float64Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let v=fbm(x/26,y/26);
+    v=.25+v*.9;                                   // causse plateau
+    const d=Math.abs(y-riverY(x));
+    v-=.62*(1-sm(Math.min(1,d/16)));               // steep-sided gorge
+    v+=.18*sm(Math.min(1,Math.max(0,(x-120)/80)))*(1-y/H); // rise to the NE
+    val[x+y*W]=v;
+  }
+  window.__alt=(fx,fy)=>{const x=Math.max(0,Math.min(W-1,Math.round(fx*W))),y=Math.max(0,Math.min(H-1,Math.round(fy*H)));return Math.round(380+val[x+y*W]*720)};
+  const min=d3.min(val),max=d3.max(val),step=(max-min)/34;
+  const th=d3.range(min+step,max,step);
+  const cont=d3.contours().size([W,H]).thresholds(th)(val);
+  const path=d3.geoPath();
+  const ns='http://www.w3.org/2000/svg';
+  // woodland tint in mid-slopes
+  const wf=new Float64Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)wf[x+y*W]=fbm(x/38+40,y/38)-.35*(1-sm(Math.min(1,Math.abs(y-riverY(x))/6)));
+  const wood=d3.contours().size([W,H]).smooth(true).thresholds([.6])(wf);
+  wood.forEach(c=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',path(c));p.setAttribute('class','wood');svg.appendChild(p)});
+  cont.forEach((c,i)=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',path(c));p.setAttribute('class','c'+((i%5===4)?' m':''));svg.appendChild(p)});
+  // river
+  let d='';for(let x=-2;x<=W+2;x+=2)d+=(x<0?'M':'L')+x+','+riverY(x).toFixed(2);
+  const r=document.createElementNS(ns,'path');r.setAttribute('d',d);r.setAttribute('class','river');svg.appendChild(r);
+  // departmental road climbing out of the gorge
+  const rd='M116,'+(riverY(116)+1).toFixed(1)+' C122,58 112,48 126,40 S150,30 168,24 S190,16 204,12';
+  ['road','road-c'].forEach(k=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',rd);p.setAttribute('class',k);svg.appendChild(p)});
+
+  // altitude readout under the cursor
+  const ro=document.getElementById('readout'),map=document.querySelector('.map');
+  map.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    const b=svg.getBoundingClientRect(),sc=Math.max(b.width/W,b.height/H),ox=(b.width-W*sc)/2,oy=(b.height-H*sc)/2;
+    const fx=(e.clientX-b.left-ox)/(W*sc),fy=(e.clientY-b.top-oy)/(H*sc);
+    ro.textContent=`alt. ${window.__alt(fx,fy)} m   ${(44.43-fy*.08).toFixed(4)}° N  ${(3.21+fx*.12).toFixed(4)}° E`;
+    ro.style.left=(e.clientX>innerWidth-280?e.clientX-ro.offsetWidth-14:e.clientX+14)+'px';ro.style.top=(e.clientY+14)+'px';ro.style.opacity=1;
+  });
+  map.addEventListener('pointerleave',()=>ro.style.opacity=0);
+})();
+
+/* --- FR / EN --- */
+const EN={nav1:"What I do",nav2:"Work",nav3:"Contact",atelier:"the workshop, Lozère",afpsTag:"non-profit site",pinTag:"private galleries",
+band:"Websites &amp; servers",h:"I build, take over and look after small-business websites. And the server underneath.",
+p:"WordPress, PrestaShop or custom code: one person, from the first screen down to hosting and backups.",cta:"Tell me about your site",scale:"1 project = 1 person, end to end",
+legT:"Legend",legP:"What I do for shops, craftspeople, non-profits and small companies. Your site exists but nobody looks after it? That’s often where we start.",
+s1:"New website",s1p:"A showcase site or an online shop, on WordPress, PrestaShop or custom code.",
+s2:"Taking over an existing site",s2p:"Your developer vanished? I take the site over, check what state it’s in and put it back on its feet.",
+s3:"Fixes",s3p:"Checkout that hangs, blank page, contact form that never sends: I find the cause and fix it.",
+s4:"Maintenance",s4p:"Updates, backups, monitoring: the site stays current and safe without you thinking about it.",
+s5:"Managed hosting",s5p:"Your site lives on a server I run myself, with encrypted off-site backups.",
+s6:"Migrations and upgrades",s6p:"A new PHP, PrestaShop or WordPress version, or a new host: without breaking anything.",
+s7:"Custom development",s7p:"PrestaShop module, WordPress plugin, Laravel or Node app, when nothing off the shelf fits.",
+s8:"Audit",s8p:"Security, versions, search, mobile, cookies and GDPR: a clear report in plain language.",
+note:"Software I’ve never used? Not a problem: I’ll learn it.",
+rtT:"Routes",rtP:"Recent client projects, then what I build for myself. Before that, four years at BM-Services, a web agency in La Canourgue.",
+p1s:"First-aid training non-profit",p1:"WordPress site for a first-aid training association, domain name transfer, and the whole visual identity: logo, flyers, QR codes.",
+p2s:"Professional photographer",p2:"Custom Laravel application: password-protected private galleries for each client, about 74 GB of photos, managed hosting and encrypted backups.",
+perso:"Personal projects",q1s:"Go tool",q1:"Spins up a throwaway staging copy per client in one command, to test before touching production.",
+q2s:"JavaScript",q2:"A lightweight, GDPR-friendly cookie manager used on client sites.",q3s:"Go · Linux",q3:"A game launcher for Linux with plugins for Steam, Epic, GOG and Amazon.",
+q4s:"Infrastructure",q4:"Proxmox cluster, OPNsense firewall, Pi-hole DNS, Borg backups: where I try things before doing them for you.",
+ctT:"Contact",ctP:"Describe your site and what’s wrong with it. I’ll reply with a first idea of what needs doing.",
+fN:"Your name",fE:"Your email",fM:"Your site, what you need",cap:"I’m not a robot (spam check, no cookies)",send:"Send message"};
+const FR={};document.querySelectorAll('[data-i]').forEach(n=>FR[n.dataset.i]=n.innerHTML);
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
+  const en=b.dataset.lang==='en';document.documentElement.lang=en?'en':'fr';
+  document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('[data-i]').forEach(n=>{const k=n.dataset.i;n.innerHTML=(en?EN:FR)[k]??FR[k]});
+}));
+</script>
+</body>
+</html>
