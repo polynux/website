@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable · Polynux Développement</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0c0f14;--ink-2:#4e5661;--ok:#0a8f5a;--ok-ink:#06784b;--hot:#d4382f;--mint:#e6f5ed;--g:clamp(16px,4vw,64px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:"Schibsted Grotesk",sans-serif;font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ok);color:#fff}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ok);outline-offset:3px;border-radius:4px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px var(--g)}
+.brand{font-weight:800;text-decoration:none}
+.brand span{font-weight:500;color:var(--ink-2)}
+.lang{display:flex;border:1px solid #e1e4e2;border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.82rem;color:var(--ink-2)}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,6vh,64px) var(--g) clamp(48px,10vh,120px)}
+.code{margin:0 0 12px;font-weight:800;color:var(--hot);font-variant-numeric:tabular-nums}
+.fix{margin:0;font-weight:900;font-size:clamp(3.2rem,11vw,10rem);line-height:.92;letter-spacing:-.04em;max-width:12ch;cursor:default}
+.fix .w{display:inline-block;white-space:nowrap}
+.fix .ch{display:inline-block;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg)) scaleX(var(--sx,1));transition:transform .7s cubic-bezier(.16,1,.3,1),color .4s;will-change:transform}
+.fix .ch.b{transition:transform .22s cubic-bezier(.3,1.4,.5,1),color .15s}
+.fix .ch.k{color:var(--hot)}
+.fix .dot{color:var(--ok)}
+.sub{margin:clamp(24px,4vw,40px) 0 28px;max-width:46ch;font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--ink-2)}
+.act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.btn{display:inline-flex;background:var(--ok);color:#fff;font-weight:700;padding:.9em 1.35em;border-radius:10px;text-decoration:none}
+.btn:hover{background:var(--ok-ink)}
+.alt{font-weight:700;text-underline-offset:.25em}
+@media (prefers-reduced-motion:reduce){.fix .ch{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="h-combine.html">Guillaume Dorce <span>· Polynux Développement</span></a>
+<div class="lang" role="group" aria-label="Langue"><button type="button" aria-pressed="true" data-lang="fr">FR</button><button type="button" aria-pressed="false" data-lang="en">EN</button></div></header>
+<main>
+  <p class="code" data-i="code">Erreur 404</p>
+  <h1 class="fix" id="fix" data-fr="Cette page est cassée." data-en="This page is broken.">Cette page est cassée.</h1>
+  <p class="sub" data-i="sub">Pas de panique, réparer c’est mon métier. La page que vous cherchez n’existe pas, ou plus. Passez la souris sur le titre si vous voulez la casser encore un peu.</p>
+  <div class="act"><a class="btn" href="h-combine.html" data-i="home">Retour à l’accueil</a><a class="alt" href="mailto:contact@polynux.dev?subject=Lien%20cass%C3%A9" data-i="rep">Signaler le lien cassé</a></div>
+</main>
+<script>
+/* the headline arrives out of true and is set straight; hovering knocks it out again */
+const fix=document.getElementById('fix');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let chars=[];
+function setText(t){
+  fix.innerHTML='';chars=[];
+  t.split(' ').forEach((w,wi,arr)=>{const ws=document.createElement('span');ws.className='w';
+    [...w].forEach(c=>{const s=document.createElement('span');s.className='ch'+(c==='.'?' dot':'');s.textContent=c;ws.appendChild(s);chars.push(s)});
+    fix.appendChild(ws);if(wi<arr.length-1)fix.appendChild(document.createTextNode(' '))});
+  fix.setAttribute('aria-label',t);
+}
+function knock(s,amt){
+  s.style.setProperty('--sx',(1+(Math.random()*2-1)*.35*amt).toFixed(2));
+  s.style.setProperty('--dy',((Math.random()*2-1)*.16*amt).toFixed(3)+'em');
+  s.style.setProperty('--dx',((Math.random()*2-1)*.04*amt).toFixed(3)+'em');
+  s.style.setProperty('--r',((Math.random()*2-1)*16*amt).toFixed(1)+'deg');
+  s.classList.toggle('k',amt>.5&&Math.random()<.4);
+}
+function settle(s){['--sx','--dy','--dx','--r'].forEach(p=>s.style.removeProperty(p));s.classList.remove('k','b');s._broken=false}
+/* letter centres measured at rest: transforms never reflow, so these stay valid while letters move */
+let centres=[];
+function measure(){centres=chars.map(s=>{const b=s.getBoundingClientRect();return [b.left+b.width/2+scrollX,b.top+b.height/2+scrollY]})}
+function intro(){
+  if(reduce)return;
+  chars.forEach(s=>{s.style.transition='none';knock(s,1)});
+  fix.offsetWidth;
+  chars.forEach((s,i)=>{s.style.transition='';setTimeout(()=>settle(s),350+i*35)});
+}
+setText(fix.textContent);measure();intro();
+addEventListener('resize',measure);document.fonts&&document.fonts.ready.then(measure);
+if(!reduce){
+  const R=120;let raf=0,px=0,py=0;
+  const tick=()=>{raf=0;chars.forEach((s,i)=>{const [cx,cy]=centres[i],d=Math.hypot(px-cx,py-cy);
+    if(d<R){clearTimeout(s._t);s._t=0;if(!s._broken){s._broken=true;s.classList.add('b');knock(s,Math.max(.35,1-d/R))}}
+    else if(s._broken&&!s._t){s._t=setTimeout(()=>{s._t=0;settle(s)},260)}})};
+  fix.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.pageX;py=e.pageY;if(!raf)raf=requestAnimationFrame(tick)});
+  fix.addEventListener('pointerleave',()=>chars.forEach((s,i)=>{clearTimeout(s._t);s._t=setTimeout(()=>{s._t=0;settle(s)},120+i*14)}));
+}
+
+const EN={code:"Error 404",sub:"Don’t panic, fixing things is my job. The page you’re looking for doesn’t exist, or not anymore. Hover the title if you’d like to break it a bit more.",home:"Back to the homepage",rep:"Report the broken link"};
+const FR={};document.querySelectorAll('[data-i]').forEach(n=>FR[n.dataset.i]=n.innerHTML);
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{const en=b.dataset.lang==='en';document.documentElement.lang=en?'en':'fr';
+  document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('[data-i]').forEach(n=>{const k=n.dataset.i;n.innerHTML=(en?EN:FR)[k]??FR[k]});
+  setText(fix.dataset[en?'en':'fr']);measure();intro()}));
+</script>
+</body>
+</html>
