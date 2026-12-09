@@ -191,6 +191,7 @@ export const en: Dict = {
       name: "codemode-mcp",
       desc: "An MCP server that lets an AI agent chain, filter and repeat tool calls in a single round trip.",
       tag: "TypeScript",
+      href: "https://github.com/polynux/codemode-mcp",
     },
     {
       name: "platypus-launcher",

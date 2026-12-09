@@ -211,6 +211,7 @@ export const fr = {
       name: "codemode-mcp",
       desc: "Serveur MCP qui permet à un agent IA d’enchaîner, de filtrer et de répéter des appels d’outils en un seul aller-retour.",
       tag: "TypeScript",
+      href: "https://github.com/polynux/codemode-mcp",
     },
     {
       name: "platypus-launcher",
