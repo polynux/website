@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (already in the repo, user keeps it), built as a static site served from Guillaume's own VPS. A small API on the same VPS is acceptable for the contact form and its captcha.
+Astro (already in the repo, user keeps it), built as a static site served from Guillaume's own VPS. A small API on the same VPS is acceptable for the contact form and its captcha. Captcha: Cloudflare Turnstile. Analytics: Plausible (decided 2026-12-09).
 
 ## Users
 
@@ -34,7 +34,7 @@ A freelance developer who **takes over, secures and maintains** the sites of sma
 - What he does: website creation (vitrine, e-commerce), takeover of existing sites, fixes, maintenance, PHP/CMS upgrades and migrations, hosting setup, custom development (PrestaShop modules, WordPress plugins, Laravel, Node), GDPR/cookie compliance, site audits.
 - **Hosting:** he mainly chooses and sets up a hosting provider for the client (account, server settings, domain, DNS, email), rather than hosting sites himself. Self-hosting is the exception (Pinatonphotos). Do not present him as a hosting company.
 - Contact: email **contact@polynux.dev** plus a simple contact form with captcha.
-- **Prices:** show "à partir de" prices somewhere on the site (decided 2026-12-09). Figures come from his prospecting profile (audit 150–300 €, correctifs 60 €/h or 400 €/jour, maintenance 40–120 €/mois); confirm any other figure with him before publishing.
+- **Prices:** show "à partir de" prices somewhere on the site (decided 2026-12-09). Figures come from his prospecting profile (audit 150–300 €, correctifs 60 €/h or 400 €/jour, maintenance 40–120 €/mois); 400 €/jour also applies to subcontracting for agencies. Confirm any other figure with him before publishing.
 - **Not to mention:** his former personal domain (named in the agent's private notes, not here).
 - Domain: polynux.dev.
 
