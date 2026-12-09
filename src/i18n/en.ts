@@ -177,6 +177,12 @@ export const en: Dict = {
   projH: "What I build for myself",
   projects: [
     {
+      name: "disgoroq",
+      desc: "A Discord bot in Go, my AI playground since 2024: text and voice conversation, per-server memory, and a model I train and fine-tune myself.",
+      tag: "Go",
+      href: "https://github.com/polynux/disgoroq",
+    },
+    {
       name: "gsb",
       desc: "Backs up Linux game saves as soon as you quit the game: one Borg repository per game, an off-site copy, monthly archives that are never deleted.",
       tag: "Go",

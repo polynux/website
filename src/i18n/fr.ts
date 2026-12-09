@@ -197,6 +197,12 @@ export const fr = {
   projH: "Ce que je construis pour moi",
   projects: [
     {
+      name: "disgoroq",
+      desc: "Bot Discord en Go, mon terrain d’exploration de l’IA depuis 2024 : conversation en texte et en voix, mémoire par serveur, et un modèle que j’entraîne et affine moi-même.",
+      tag: "Go",
+      href: "https://github.com/polynux/disgoroq",
+    },
+    {
       name: "gsb",
       desc: "Sauvegarde les parties de jeux sous Linux dès qu’on quitte le jeu : un dépôt Borg par jeu, une copie hors site, des archives mensuelles jamais effacées.",
       tag: "Go",
