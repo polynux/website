@@ -7,6 +7,7 @@ interface ImportMetaEnv {
   readonly PUBLIC_LEGAL_PHONE?: string;
   readonly PUBLIC_LEGAL_HOST_NAME?: string;
   readonly PUBLIC_LEGAL_HOST_ADDRESS?: string;
+  readonly PUBLIC_LEGAL_HOST_PHONE?: string;
 }
 
 interface ImportMeta {

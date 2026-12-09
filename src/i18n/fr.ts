@@ -278,6 +278,7 @@ export const fr = {
     address: "Adresse",
     siret: "SIRET",
     phone: "Téléphone",
+    phoneLine: "Téléphone :",
     email: "E-mail",
     vat: "TVA non applicable, art. 293 B du CGI.",
     directorH: "Directeur de la publication",
@@ -287,19 +288,19 @@ export const fr = {
     dataH: "Données personnelles",
     dataContactH: "Formulaire de contact",
     dataContact:
-      "Quand vous m’écrivez, je reçois votre nom, votre adresse e-mail, l’adresse de votre site si vous la donnez, votre message, ainsi que l’adresse IP et le navigateur utilisés pour l’envoi. Ces données servent uniquement à répondre à votre demande et à préparer un éventuel devis. Elles sont enregistrées sur le serveur du site, dans l’Union européenne, et m’arrivent par e-mail via Proton Mail (Proton AG, Suisse, pays reconnu par la Commission européenne comme offrant une protection adéquate). Je les conserve trois ans après notre dernier échange, puis je les supprime.",
+      "Quand vous m’écrivez, je reçois votre nom, votre adresse e-mail, l’adresse de votre site si vous la donnez, votre message, ainsi que l’adresse IP et le navigateur utilisés pour l’envoi. Ces données servent uniquement à répondre à votre demande et à préparer un éventuel devis. Elles sont enregistrées sur le serveur du site, dans l’Union européenne, et m’arrivent par e-mail via Proton Mail (Proton AG, Suisse, pays reconnu par la Commission européenne comme offrant une protection adéquate). Je les conserve trois ans après notre dernier échange, puis je les supprime. Le nom, l’adresse e-mail et le message sont obligatoires : sans eux, je ne peux pas vous répondre. Base légale : la réponse à votre demande et les démarches précontractuelles qui en découlent (article 6.1.b du RGPD).",
     dataCaptchaH: "Protection contre les robots",
     dataCaptcha:
-      "Le formulaire utilise Cloudflare Turnstile (Cloudflare, Inc., États-Unis) pour vérifier qu’il est rempli par une personne. Cloudflare reçoit pour cela des informations techniques sur votre navigateur. Cloudflare adhère au Data Privacy Framework UE–États-Unis.",
+      "Le formulaire utilise Cloudflare Turnstile (Cloudflare, Inc., États-Unis) pour vérifier qu’il est rempli par une personne. Cloudflare reçoit pour cela des informations techniques sur votre navigateur. Cloudflare adhère au Data Privacy Framework UE–États-Unis. Base légale : mon intérêt légitime à protéger le formulaire contre les envois automatiques (article 6.1.f du RGPD).",
     dataStatsH: "Mesure d’audience",
     dataStats:
-      "Le serveur compte les pages vues sans cookie. Votre adresse IP n’est jamais enregistrée : un identifiant anonyme, recalculé chaque jour, sert seulement à compter les visiteurs uniques. Si votre navigateur envoie le signal « Do Not Track » ou « Global Privacy Control », la visite n’est pas comptée. Une instance Plausible hébergée par mes soins, elle aussi sans cookie, peut compléter ces statistiques.",
+      "Le serveur compte les pages vues sans cookie. Pour cette mesure, votre adresse IP n’est jamais enregistrée : un identifiant anonyme, recalculé chaque jour, sert seulement à compter les visiteurs uniques. Si votre navigateur envoie le signal « Do Not Track » ou « Global Privacy Control », la visite n’est pas comptée. Une instance Plausible hébergée par mes soins, elle aussi sans cookie, peut compléter ces statistiques. Base légale : mon intérêt légitime à connaître la fréquentation du site (article 6.1.f du RGPD).",
     dataStorageH: "Cookies et stockage local",
     dataStorage:
       "Le site ne dépose aucun cookie. Votre navigateur garde seulement, de son côté, votre choix de thème sombre et le fait que l’animation d’accueil a déjà été jouée. Rien n’est transmis.",
     rightsH: "Vos droits",
     rights:
-      "Vous pouvez demander l’accès, la rectification ou l’effacement de vos données, ou vous opposer à leur traitement, en écrivant à contact@polynux.dev. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (cnil.fr).",
+      "Vous pouvez demander l’accès, la rectification, l’effacement ou la limitation de vos données, ou vous opposer à leur traitement, en écrivant à contact@polynux.dev. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (cnil.fr).",
     ipH: "Propriété intellectuelle",
     ip: "Les textes et visuels de ce site appartiennent à Guillaume Dorce. Les polices Archivo, Atkinson Hyperlegible et Schibsted Grotesk sont distribuées sous licence SIL Open Font License.",
   },

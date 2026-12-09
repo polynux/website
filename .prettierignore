@@ -1,0 +1,13 @@
+# Generated, vendored or not ours to format
+dist/
+.astro/
+node_modules/
+release/
+release.*/
+pnpm-lock.yaml
+design/
+server/
+public/
+polynux.env*
+*.md
+.impeccable/

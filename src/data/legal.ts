@@ -10,4 +10,5 @@ export const legalIdentity = {
   phone: value(import.meta.env.PUBLIC_LEGAL_PHONE),
   hostName: value(import.meta.env.PUBLIC_LEGAL_HOST_NAME),
   hostAddress: value(import.meta.env.PUBLIC_LEGAL_HOST_ADDRESS),
+  hostPhone: value(import.meta.env.PUBLIC_LEGAL_HOST_PHONE),
 } as const;

@@ -11,6 +11,9 @@ fail() { echo "build : $*" >&2; exit 1; }
 config=${1:-polynux.env}
 [[ -f $config ]] || fail "configuration introuvable : $config (copiez polynux.env.example en polynux.env)"
 config=$(realpath "$config")
+if [[ $(stat -c %a "$config") != [0-7]00 ]]; then
+  echo "attention : $config est lisible par d'autres utilisateurs ; chmod 600 $config" >&2
+fi
 set -a
 # shellcheck source=/dev/null
 source "$config"
@@ -27,14 +30,33 @@ if [[ -n ${PUBLIC_PLAUSIBLE_SRC:-} && -z ${PUBLIC_PLAUSIBLE_DOMAIN:-} ]]; then
   fail "PUBLIC_PLAUSIBLE_SRC est défini mais pas PUBLIC_PLAUSIBLE_DOMAIN"
 fi
 if [[ -n ${PUBLIC_PLAUSIBLE_SRC:-} && -z ${PLAUSIBLE_ORIGIN:-} ]]; then
-  PLAUSIBLE_ORIGIN=$(sed -E 's#^(https?://[^/]+).*#\1#' <<<"$PUBLIC_PLAUSIBLE_SRC")
+  [[ $PUBLIC_PLAUSIBLE_SRC =~ ^(https?://[^/]+)/ ]] || fail "PUBLIC_PLAUSIBLE_SRC doit être une URL complète (https://…/script.js)"
+  PLAUSIBLE_ORIGIN=${BASH_REMATCH[1]}
 fi
 if [[ -n ${SMTP_USER:-} && -z ${SMTP_PASS:-} ]]; then
   fail "SMTP_USER est défini mais pas SMTP_PASS"
 fi
 
+# Server settings only: the deploy and build keys never reach the VPS.
+emit() {
+  local key=$1 value=$2
+  [[ $value != *$'\n'* ]] || fail "$key contient un retour à la ligne"
+  value=${value//\\/\\\\}
+  value=${value//\"/\\\"}
+  printf '%s="%s"\n' "$key" "$value"
+}
+server_env=$(
+  echo "# Généré par scripts/build.sh depuis $(basename "$config"). Ne pas modifier à la main sur le VPS."
+  emit LISTEN_ADDR "${LISTEN_ADDR:-127.0.0.1:8080}"
+  emit DIST_DIR /srv/polynux-site/dist
+  emit DATA_DIR /var/lib/polynux-site
+  for key in TRUST_PROXY TURNSTILE_SECRET SMTP_HOST SMTP_PORT SMTP_USER SMTP_PASS MAIL_FROM MAIL_TO ANALYTICS PLAUSIBLE_ORIGIN; do
+    emit "$key" "${!key:-}"
+  done
+)
+
 echo "==> Dépendances"
-pnpm install --frozen-lockfile
+pnpm install --frozen-lockfile --config.confirmModulesPurge=false
 if [[ ${SKIP_CHECK:-0} != 1 ]]; then
   echo "==> Vérifications"
   pnpm run check
@@ -51,33 +73,22 @@ if grep -rqs 'data-legal-todo' dist; then
 fi
 
 echo "==> Serveur (Go)"
-out=release/polynux-site
-rm -rf release
+stage=$(mktemp -d "$root/release.XXXXXX")
+trap 'rm -rf "$stage"' EXIT
+out=$stage/polynux-site
 mkdir -p "$out"
-(cd server && CGO_ENABLED=0 GOOS=linux GOARCH=${DEPLOY_GOARCH:-amd64} go build -trimpath -ldflags="-s -w" -o "$root/$out/polynux-site" .)
+(cd server && CGO_ENABLED=0 GOOS=linux GOARCH=${DEPLOY_GOARCH:-amd64} go build -trimpath -ldflags="-s -w" -o "$out/polynux-site" .)
 cp -r dist "$out/dist"
 cp deploy/polynux-site.service scripts/install.sh "$out/"
 
-# Server settings only: the deploy and build keys never reach the VPS.
-emit() {
-  local key=$1 value=$2
-  [[ $value != *$'\n'* ]] || fail "$key contient un retour à la ligne"
-  value=${value//\\/\\\\}
-  value=${value//\"/\\\"}
-  printf '%s="%s"\n' "$key" "$value"
-}
 (
   umask 077
-  {
-    echo "# Généré par scripts/build.sh depuis $(basename "$config"). Ne pas modifier à la main sur le VPS."
-    emit LISTEN_ADDR "${LISTEN_ADDR:-127.0.0.1:8080}"
-    emit DIST_DIR /srv/polynux-site/dist
-    emit DATA_DIR /var/lib/polynux-site
-    for key in TRUST_PROXY TURNSTILE_SECRET SMTP_HOST SMTP_PORT SMTP_USER SMTP_PASS MAIL_FROM MAIL_TO ANALYTICS PLAUSIBLE_ORIGIN; do
-      emit "$key" "${!key:-}"
-    done
-  } >"$out/polynux-site.env"
-  tar -C release -czf release/polynux-site.tar.gz polynux-site
+  printf '%s\n' "$server_env" >"$stage/polynux-site/polynux-site.env"
+  tar -C "$stage" -czf "$stage/polynux-site.tar.gz" polynux-site
 )
+# The previous release is replaced only now that the new one is complete.
+rm -rf release
+mv "$stage" release
+trap - EXIT
 
 echo "==> Release : release/polynux-site.tar.gz (contient les secrets du serveur, ne pas la partager)"

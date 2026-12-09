@@ -31,3 +31,4 @@ pnpm-debug.log*
 # Local configuration (secrets) and release archives
 polynux.env
 /release/
+/release.*/

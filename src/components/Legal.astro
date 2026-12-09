@@ -85,6 +85,15 @@ const home = lang === "en" ? "/en/" : "/";
             </span>
           )
         }
+        <br />
+        {t.phoneLine}
+        {
+          id.hostPhone ?? (
+            <span class="todo" data-legal-todo>
+              {t.todo}
+            </span>
+          )
+        }
       </p>
 
       <h2>{t.dataH}</h2>

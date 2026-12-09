@@ -258,6 +258,7 @@ export const en: Dict = {
     address: "Address",
     siret: "SIRET",
     phone: "Phone",
+    phoneLine: "Phone:",
     email: "E-mail",
     vat: "VAT not applicable, art. 293 B of the French General Tax Code.",
     directorH: "Publication director",
@@ -267,19 +268,19 @@ export const en: Dict = {
     dataH: "Personal data",
     dataContactH: "Contact form",
     dataContact:
-      "When you write to me, I receive your name, your e-mail address, your website address if you give it, your message, and the IP address and browser used to send it. This data is used only to answer your request and to prepare a possible quote. It is stored on the site’s server, in the European Union, and reaches me by e-mail through Proton Mail (Proton AG, Switzerland, a country the European Commission recognises as providing adequate protection). I keep it for three years after our last exchange, then delete it.",
+      "When you write to me, I receive your name, your e-mail address, your website address if you give it, your message, and the IP address and browser used to send it. This data is used only to answer your request and to prepare a possible quote. It is stored on the site’s server, in the European Union, and reaches me by e-mail through Proton Mail (Proton AG, Switzerland, a country the European Commission recognises as providing adequate protection). I keep it for three years after our last exchange, then delete it. Your name, e-mail address and message are required: without them I cannot answer you. Legal basis: answering your request and the pre-contractual steps that follow from it (GDPR article 6(1)(b)).",
     dataCaptchaH: "Protection against robots",
     dataCaptcha:
-      "The form uses Cloudflare Turnstile (Cloudflare, Inc., United States) to check that a person is filling it in. To do so, Cloudflare receives technical information about your browser. Cloudflare takes part in the EU–US Data Privacy Framework.",
+      "The form uses Cloudflare Turnstile (Cloudflare, Inc., United States) to check that a person is filling it in. To do so, Cloudflare receives technical information about your browser. Cloudflare takes part in the EU–US Data Privacy Framework. Legal basis: my legitimate interest in protecting the form against automated submissions (GDPR article 6(1)(f)).",
     dataStatsH: "Audience measurement",
     dataStats:
-      "The server counts page views without cookies. Your IP address is never recorded: an anonymous identifier, recomputed every day, is only used to count unique visitors. If your browser sends a “Do Not Track” or “Global Privacy Control” signal, the visit is not counted. A self-hosted Plausible instance, also cookie-free, may complement these statistics.",
+      "The server counts page views without cookies. For this measurement, your IP address is never recorded: an anonymous identifier, recomputed every day, is only used to count unique visitors. If your browser sends a “Do Not Track” or “Global Privacy Control” signal, the visit is not counted. A self-hosted Plausible instance, also cookie-free, may complement these statistics. Legal basis: my legitimate interest in knowing how the site is used (GDPR article 6(1)(f)).",
     dataStorageH: "Cookies and local storage",
     dataStorage:
       "The site sets no cookies. Your browser only keeps, on its side, your dark theme choice and whether the welcome animation has already played. Nothing is sent.",
     rightsH: "Your rights",
     rights:
-      "You can ask to access, correct or erase your data, or object to its processing, by writing to contact@polynux.dev. If you believe your rights are not respected, you can complain to the CNIL, the French data protection authority (cnil.fr).",
+      "You can ask to access, correct, erase or restrict your data, or object to its processing, by writing to contact@polynux.dev. If you believe your rights are not respected, you can complain to the CNIL, the French data protection authority (cnil.fr).",
     ipH: "Intellectual property",
     ip: "The texts and visuals of this site belong to Guillaume Dorce. The Archivo, Atkinson Hyperlegible and Schibsted Grotesk fonts are distributed under the SIL Open Font License.",
   },

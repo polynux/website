@@ -56,10 +56,12 @@ et efface le dossier. `install.sh` peut aussi se lancer à la main sur le VPS :
 tar xzf polynux-site.tar.gz && sudo ./polynux-site/install.sh
 ```
 
-Il installe le binaire dans `/usr/local/bin`, remplace `/srv/polynux-site/dist`
-d'un seul coup (copie à côté puis échange, jamais de site à moitié copié),
-installe l'unité et `/etc/polynux-site.env`, redémarre le service et vérifie
-qu'il répond. systemd crée lui-même `/var/lib/polynux-site` (`StateDirectory`),
+Chaque version du site est copiée dans `/srv/polynux-site/releases/<date>`, et
+`/srv/polynux-site/dist` est un lien symbolique basculé d'un seul coup vers la
+nouvelle. Le script installe aussi le binaire, l'unité et `/etc/polynux-site.env`,
+redémarre le service et vérifie qu'il répond. Sinon, il remet la version
+précédente (site, binaire et configuration) et s'arrête en erreur. Les trois
+versions les plus récentes sont gardées. systemd crée lui-même `/var/lib/polynux-site` (`StateDirectory`),
 où sont rangés les messages du formulaire et les statistiques.
 
 ```sh
