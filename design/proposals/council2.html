@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polynux Développement — Je reprends votre site. Et tout ce qui est dessous.</title>
+<meta name="description" content="Polynux Développement, Guillaume Dorce : reprise, sécurisation et entretien de sites WordPress, PrestaShop ou sur mesure. Hébergement, domaine, e-mails, sauvegardes. Une seule personne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F6F4; --surface:#FFFFFF; --ink:#12202B; --ink-2:#4A5561;
+  --green:#0B6656; --green-dark:#08493E; --line:#C7D2CC; --amber:#8A4B00;
+  --b1:#FFFFFF; --b2:#E7EEEA; --b3:#D3DFDA; --b4:#2A4048; --b5:#12202B;
+  --btn-bg:#0B6656; --btn-ink:#FFFFFF;
+  --radius:14px; --max:1120px;
+  --fd:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fb:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#0F1A20; --surface:#17252D; --ink:#EEF4F1; --ink-2:#B5C2BC;
+  --green:#4FC3A1; --green-dark:#63CFAE; --line:#2A3C42; --amber:#F2C48A;
+  --b1:#17252D; --b2:#1E2F38; --b3:#26393F; --b4:#33505C; --b5:#0A1216;
+  --btn-bg:#4FC3A1; --btn-ink:#0F1A20;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:1.125rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--green);color:var(--btn-ink)}
+h1,h2,h3,.band-name,.wordmark a,.contact-mail a,.new-h,.wordart,.matrix dt{
+  font-family:var(--fd);font-stretch:112%;font-weight:800;letter-spacing:-0.01em;line-height:1.1;
+}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin:0 0 .8rem;max-width:24ch}
+h3{font-size:1.2rem;margin:2rem 0 .6rem}
+p{margin:0 0 1rem;max-width:70ch}
+a{color:var(--green);text-underline-offset:.15em}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--ink);color:var(--surface);padding:.75rem 1.25rem;border-radius:8px;z-index:60;min-height:48px;display:flex;align-items:center;font-weight:700}
+.skip:focus{top:1rem}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1rem}
+@media(min-width:900px){.wrap{padding:0 2rem}}
+/* header */
+.site-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.site-header .wrap{display:flex;align-items:center;gap:.75rem;min-height:64px}
+.wordmark{margin:0;font-size:1.02rem}
+.wordmark a{color:var(--ink);text-decoration:none}
+.nav-links{margin-left:auto;display:flex;gap:.25rem;align-items:center}
+.nav-links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:1rem;padding:.75rem .7rem;min-height:48px;display:inline-flex;align-items:center;border-radius:8px}
+.nav-links a:hover{text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:759px){.nav-links a:not(.keep){display:none}}
+.lang{display:flex;gap:.15rem;align-items:center}
+.lang button{font:inherit;font-size:.95rem;min-height:48px;min-width:48px;padding:.5rem .7rem;border:2px solid transparent;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;font-weight:700}
+.lang button[aria-pressed="true"]{border-color:var(--green);color:var(--green)}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+.theme-btn:hover{border-color:var(--green)}
+html[data-theme="dark"] .icon-moon{display:none}
+html:not([data-theme="dark"]) .icon-sun{display:none}
+/* hero */
+.hero{padding:2.5rem 0 1rem}
+.hero-grid{display:grid;gap:2rem}
+@media(min-width:960px){.hero{padding:3.5rem 0 1.5rem}.hero-grid{grid-template-columns:5fr 7fr;align-items:start}}
+.hero-grid > *{min-width:0}
+@media(max-width:480px){.nav-links a.keep{display:none}.site-header .wrap{gap:.4rem}.wordmark{font-size:.95rem}}
+.hero h1{font-size:clamp(2rem,5.2vw,3rem);margin:0 0 1rem;max-width:20ch}
+.hero .sub{font-size:1.2rem;color:var(--ink-2);max-width:38ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:1.05rem;text-decoration:none;cursor:pointer;background:var(--btn-bg);color:var(--btn-ink);border:2px solid var(--btn-bg);border-radius:12px;padding:.85rem 1.5rem;min-height:48px}
+html:not([data-theme="dark"]) .btn:hover{background:var(--green-dark);border-color:var(--green-dark)}
+.btn-sec{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;background:transparent;color:var(--green);border:2px solid var(--green);border-radius:12px;padding:.7rem 1.2rem;min-height:48px;text-decoration:none}
+.btn-sec:hover{background:var(--green);color:var(--btn-ink)}
+html[data-theme="dark"] .btn-sec:hover{background:var(--green);color:#0F1A20}
+.hero-price{margin-top:1.1rem;font-weight:700;font-variant-numeric:tabular-nums}
+.hero-note{color:var(--ink-2)}
+/* cross-section */
+.coupe{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem}
+.coupe-title{font-size:1.15rem;margin:0 0 .9rem}
+.bands{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.band{margin:0}
+.band[data-n="1"]{background:var(--b1)}
+.band[data-n="2"]{background:var(--b2)}
+.band[data-n="3"]{background:var(--b3)}
+.band[data-n="4"]{background:var(--b4);color:#fff}
+.band[data-n="5"]{background:var(--b5);color:#fff}
+html[data-theme="dark"] .band{color:var(--ink)}
+.band + .band{border-top:1px solid var(--line)}
+html[data-theme="dark"] .band[data-open="true"]{box-shadow:inset 3px 0 0 var(--green)}
+.band-head{display:flex;align-items:center;gap:.7rem;width:100%;background:transparent;border:0;color:inherit;font:inherit;text-align:left;padding:1rem 1.1rem;min-height:56px;cursor:pointer}
+.band-name{font-size:1.08rem;margin:0}
+.band-depth{font-size:.95rem;opacity:.75;font-variant-numeric:tabular-nums}
+.tag{margin-left:auto;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;font-size:.88rem;border-radius:999px;padding:.32rem .8rem;white-space:nowrap}
+.band-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 220ms ease-out,visibility 220ms}
+.band[data-open="true"] .band-panel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows 220ms ease-out,visibility 0s}
+.band-inner{overflow:hidden;min-height:0}
+.band-inner p{margin:0;padding:0 1.1rem .45rem;font-size:1rem;max-width:60ch}
+.band-inner p:last-child{padding-bottom:1rem}
+.band-price{font-weight:700;font-variant-numeric:tabular-nums}
+.coupe-end{margin:1rem 0 0;font-weight:700}
+@media (hover:hover) and (pointer:fine){
+  .band{transition:transform 160ms ease-out,opacity 160ms ease-out}
+  .bands:has(.band-head:hover) .band:not(:has(.band-head:hover)){opacity:.75}
+  .band:has(.band-head:hover){transform:translateY(-3px)}
+}
+/* sections */
+section.block{padding:2.2rem 0 .5rem}
+.doors{display:grid;gap:.75rem;margin:1.4rem 0 0}
+@media(min-width:760px){.doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.door{font:inherit;cursor:pointer;min-height:64px;border-radius:12px;padding:.9rem 1.1rem;background:var(--surface);color:var(--ink);border:2px solid var(--ink);text-align:left}
+.door-title{display:block;font-weight:700;font-size:1.1rem}
+.door-price{display:block;font-weight:400;font-size:1rem;margin-top:.2rem;font-variant-numeric:tabular-nums}
+.door-amber{border-color:var(--amber);color:var(--amber)}
+.door[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.door-amber[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--surface)}
+html[data-theme="dark"] .door-amber[aria-pressed="true"]{color:#0F1A20}
+.answer{margin-top:1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;max-width:70ch}
+.answer p{margin:0 0 .6rem}
+.answer a{font-weight:700}
+.agency-line{margin-top:1rem;color:var(--ink-2)}
+/* repair */
+#h-broken .w{display:inline-block;white-space:nowrap}
+#h-broken .ch{display:inline-block;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg));transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.repair-cap{color:var(--ink-2);max-width:70ch}
+.frame{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);height:clamp(420px,55vh,480px);touch-action:pan-y;background:var(--surface)}
+@media(max-width:640px){.frame{height:640px}.pane{padding:3.2rem .9rem 1rem}.wordart{font-size:1.55rem}.oldnav span{font-size:.85rem;padding:4px 8px}}
+.pane{position:absolute;inset:0;padding:3.4rem 1.25rem 1.25rem;overflow:hidden}
+.old{background:#000080;color:#FFFF66;font-family:"Comic Sans MS","Chalkboard SE",cursive}
+.oldnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.oldnav span{background:#C0C0C0;color:#000;border:2px outset #FFFFFF;padding:5px 10px;font-family:Georgia,serif;font-size:.95rem}
+.wordart{margin:0 0 12px;font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.1;font-style:italic;color:#FFFFFF;text-shadow:2px 2px 0 #FF00CC,4px 4px 0 #00CCCC;transform:rotate(-1.5deg);max-width:20ch}
+.mq{margin:0 0 12px;color:#00FF66;font-weight:700}
+.olde{margin:0 0 8px;font-size:1.02rem;color:#FFFFFF;max-width:60ch}
+.newbadge{display:inline-block;background:#CC0000;color:#FFFFFF;font-weight:700;font-size:.85rem;padding:1px 7px;margin-right:6px}
+.counter{display:inline-block;background:#000000;color:#00FF66;padding:4px 10px;border:2px inset #888888;margin:6px 0;font-size:1rem}
+.ieline{color:#FFFFFF}.dateline{color:#DDDDDD;font-size:.9rem}
+.new{background:var(--surface);color:var(--ink);clip-path:inset(0 0 0 var(--x));font-family:var(--fb)}
+.new-h{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:0 0 .8rem;max-width:20ch}
+.new-s{color:var(--ink-2);max-width:40ch}
+.faux{pointer-events:none}
+.fhandle{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--ink);z-index:3}
+.fknob{position:absolute;top:50%;left:var(--x);transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--surface);display:flex;align-items:center;justify-content:center;z-index:3}
+.fchip{position:absolute;top:.9rem;font-weight:700;font-size:.9rem;padding:.35rem .8rem;border-radius:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);z-index:2}
+.fchip.left{left:.9rem}.fchip.right{right:.9rem}
+.frange{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;z-index:4;touch-action:pan-y}
+.frame:focus-within .fknob{outline:3px solid var(--green);outline-offset:3px}
+.repair-btns{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
+table.plain{width:100%;border-collapse:collapse;margin-top:1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table.plain th,table.plain td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--line);font-size:1rem;vertical-align:top}
+table.plain thead th{font-family:var(--fd);font-weight:800}
+table.plain tbody tr:last-child th,table.plain tbody tr:last-child td{border-bottom:0}
+/* services + work */
+.ruled{list-style:none;margin:1.4rem 0 0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.ruled li{padding:.95rem 1.2rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;max-width:none}
+.ruled li:last-child{border-bottom:0}
+.tva{color:var(--ink-2);font-size:1rem;margin-top:1rem}
+.learn{margin-top:1rem;font-weight:700}
+.wrow{display:grid;gap:.6rem;margin-top:1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem}
+@media(min-width:760px){.wrow{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem}}
+.wrow h3{margin:0 0 .5rem;font-size:1.25rem}
+.wtags{display:flex;gap:.4rem;flex-wrap:wrap;margin:0}
+.wtags span{font-size:.85rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:.2rem .7rem;color:var(--ink-2)}
+.wrow p:last-child{margin-bottom:0}
+/* fiche */
+.lede{color:var(--ink-2);font-size:1.15rem;max-width:60ch}
+.matrix{margin:1.4rem 0 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:0}
+.matrix > div{padding:1rem 1.2rem;border-bottom:1px solid var(--line)}
+.matrix > div:last-child{border-bottom:0}
+.matrix dt{font-size:1.1rem;margin-bottom:.25rem}
+.matrix dd{margin:0;color:var(--ink-2);font-size:1rem;max-width:64ch}
+.pchips{list-style:none;margin:1.2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.pchips a{display:inline-flex;gap:.5rem;align-items:baseline;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.55rem 1rem;min-height:48px;text-decoration:none;color:var(--ink);font-size:.98rem}
+.pchips a:hover{border-color:var(--green)}
+.pchips b{font-weight:700}
+.pchips span{color:var(--ink-2)}
+.btnrow{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.4rem}
+.fiche-close{margin-top:1.2rem;font-weight:700}
+/* contact */
+.mini{margin:0 0 1rem;padding-left:1.4rem}
+.mini li{margin-bottom:.2rem}
+.contact-mail{font-family:var(--fd);font-weight:800;font-size:clamp(1.5rem,5vw,2.4rem);margin:1rem 0;max-width:none}
+.contact-mail a{color:var(--ink);text-decoration-color:var(--green);word-break:break-all}
+form.contact-form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;margin-top:1rem;max-width:70ch}
+.field{margin-bottom:1rem}
+.field label{display:block;font-weight:700;margin-bottom:.35rem}
+.field input,.field textarea{font:inherit;width:100%;border:2px solid var(--line);border-radius:9px;padding:.7rem .9rem;background:var(--surface);color:var(--ink);min-height:48px}
+html:not([data-theme="dark"]) .field input,html:not([data-theme="dark"]) .field textarea{background:#fff}
+.field textarea{min-height:140px;resize:vertical}
+.say{margin:0 0 1rem}
+.say p{font-weight:700;margin:0 0 .5rem}
+.say-btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.say-btn{font:inherit;font-size:.95rem;font-weight:700;min-height:48px;padding:.55rem 1rem;border-radius:999px;border:2px solid var(--green);background:transparent;color:var(--green);cursor:pointer}
+.say-btn:hover{background:var(--green);color:var(--btn-ink)}
+.captcha{display:flex;gap:.75rem;align-items:flex-start;border:2px solid var(--line);border-radius:9px;padding:.8rem 1rem;margin-bottom:1.25rem;background:var(--bg)}
+.captcha input{width:1.5rem;height:1.5rem;min-width:1.5rem;margin-top:.2rem;accent-color:var(--green)}
+.form-ok{background:var(--green);color:var(--btn-ink);border-radius:9px;padding:.9rem 1.1rem;font-weight:700}
+/* footer */
+footer.site-footer{margin-top:4rem;border-top:1px solid var(--line);background:var(--surface)}
+footer.site-footer .wrap{padding-top:1.5rem;padding-bottom:2rem}
+.footer-line{margin:0 0 .4rem;color:var(--ink-2)}
+details.measure{margin-top:1rem;border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.2rem;max-width:70ch}
+details.measure summary{font-weight:700;cursor:pointer;min-height:48px;display:flex;align-items:center}
+details.measure dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1rem;margin:1rem 0}
+details.measure dt{color:var(--ink-2)}
+details.measure dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+/* spine */
+@media(min-width:960px){
+  .wrap{position:relative}
+  .wrap::before{content:"";position:absolute;left:-26px;top:0;bottom:0;width:1px;background:var(--line)}
+  main section{position:relative}
+  main section::before{content:"";position:absolute;left:-29px;top:16px;width:6px;height:6px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  #h-broken .ch{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="wordmark"><a href="#haut" data-i18n="wordmark">Polynux Développement</a></p>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#situations" data-i18n="navSit">Situations</a>
+      <a href="#realisations" data-i18n="navWork">Réalisations</a>
+      <a href="#fiche" data-i18n="navSheet">Fiche technique</a>
+      <a href="#contact" class="keep" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" id="btn-fr" aria-pressed="true" lang="fr">FR</button>
+      <button type="button" id="btn-en" aria-pressed="false" lang="en">EN</button>
+    </div>
+    <button type="button" class="theme-btn" id="theme" aria-pressed="false" data-i18n-aria="themeDark" aria-label="Activer le thème sombre">
+      <svg class="icon-moon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 13.5A7 7 0 0 1 6.5 3.5a7 7 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4 16 16M16 4l-1.6 1.6M5.6 14.4 4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+<div class="wrap">
+
+  <section class="hero" id="haut" aria-labelledby="h1">
+    <div class="hero-grid">
+      <div>
+        <h1 id="h1" data-i18n="h1">Je reprends votre site. Et tout ce qui est dessous.</h1>
+        <p class="sub" data-i18n="sub">Je le sécurise et je l’entretiens&nbsp;: WordPress, PrestaShop ou sur mesure, avec l’hébergement, le nom de domaine, les e-mails et les sauvegardes. Une seule personne, de bout en bout.</p>
+        <p><a class="btn" href="#contact" data-i18n="cta">Me parler de votre site</a></p>
+        <p class="hero-price" data-i18n="heroPrice">Audit dès 150&nbsp;€ · Dépannage 60&nbsp;€/h · Entretien dès 40&nbsp;€/mois</p>
+        <p class="hero-note" data-i18n="heroNote">Votre ancien prestataire a disparu&nbsp;? Je reprends.</p>
+      </div>
+      <div>
+        <div class="coupe">
+          <h2 class="coupe-title" id="h-coupe" data-i18n="coupeTitle">Votre site, vu en coupe</h2>
+          <div class="bands" id="bands" role="group" data-i18n-aria="bandsLabel" aria-label="Les cinq couches de votre site">
+            <div class="band" data-n="1" data-open="true">
+              <button type="button" class="band-head" id="bb1" aria-expanded="true" aria-controls="bp1">
+                <span class="band-name" data-i18n="b1n">La page</span><span class="band-depth" aria-hidden="true">1/5</span><span class="tag" data-i18n="tag">Je m’en occupe</span>
+              </button>
+              <div class="band-panel" id="bp1" role="region" aria-labelledby="bb1"><div class="band-inner">
+                <p data-i18n="b1a">Ce qui casse le plus souvent ici&nbsp;: la boutique ne vend plus, le formulaire ne répond plus.</p>
+                <p data-i18n="b1b">Ce que je fais&nbsp;: je remets la page en ordre, textes, images, boutique, formulaires.</p>
+                <p class="band-price" data-i18n="b1c">Audit dès 150&nbsp;€.</p>
+              </div></div>
+            </div>
+            <div class="band" data-n="2" data-open="false">
+              <button type="button" class="band-head" id="bb2" aria-expanded="false" aria-controls="bp2">
+                <span class="band-name" data-i18n="b2n">Le code</span><span class="band-depth" aria-hidden="true">2/5</span><span class="tag" data-i18n="tag">Je m’en occupe</span>
+              </button>
+              <div class="band-panel" id="bp2" role="region" aria-labelledby="bb2"><div class="band-inner">
+                <p data-i18n="b2a">Ce qui casse le plus souvent ici&nbsp;: un logiciel jamais mis à jour, une extension qui bloque tout.</p>
+                <p data-i18n="b2b">Ce que je fais&nbsp;: je mets à jour, je répare, je remplace ce qui coince, testé avant.</p>
+                <p class="band-price" data-i18n="b2c">Dépannage 60&nbsp;€/h.</p>
+              </div></div>
+            </div>
+            <div class="band" data-n="3" data-open="false">
+              <button type="button" class="band-head" id="bb3" aria-expanded="false" aria-controls="bp3">
+                <span class="band-name" data-i18n="b3n">L’hébergement</span><span class="band-depth" aria-hidden="true">3/5</span><span class="tag" data-i18n="tag">Je m’en occupe</span>
+              </button>
+              <div class="band-panel" id="bp3" role="region" aria-labelledby="bb3"><div class="band-inner">
+                <p data-i18n="b3a">Ce qui casse le plus souvent ici&nbsp;: un hébergement trop vieux, trop lent, abandonné.</p>
+                <p data-i18n="b3b">Ce que je fais&nbsp;: je choisis l’hébergeur avec vous et je configure tout.</p>
+                <p class="band-price" data-i18n="b3c">Mise en place avec vous, sur devis.</p>
+              </div></div>
+            </div>
+            <div class="band" data-n="4" data-open="false">
+              <button type="button" class="band-head" id="bb4" aria-expanded="false" aria-controls="bp4">
+                <span class="band-name" data-i18n="b4n">Le domaine et les e-mails</span><span class="band-depth" aria-hidden="true">4/5</span><span class="tag" data-i18n="tag">Je m’en occupe</span>
+              </button>
+              <div class="band-panel" id="bp4" role="region" aria-labelledby="bb4"><div class="band-inner">
+                <p data-i18n="b4a">Ce qui casse le plus souvent ici&nbsp;: le domaine expire, les e-mails n’arrivent plus.</p>
+                <p data-i18n="b4b">Ce que je fais&nbsp;: je garde le domaine, le certificat et les e-mails en ordre.</p>
+                <p class="band-price" data-i18n="b4c">Sur devis.</p>
+              </div></div>
+            </div>
+            <div class="band" data-n="5" data-open="false">
+              <button type="button" class="band-head" id="bb5" aria-expanded="false" aria-controls="bp5">
+                <span class="band-name" data-i18n="b5n">Les sauvegardes</span><span class="band-depth" aria-hidden="true">5/5</span><span class="tag" data-i18n="tag">Je m’en occupe</span>
+              </button>
+              <div class="band-panel" id="bp5" role="region" aria-labelledby="bb5"><div class="band-inner">
+                <p data-i18n="b5a">Ce qui casse le plus souvent ici&nbsp;: pas de sauvegarde, ou jamais testée.</p>
+                <p data-i18n="b5b">Ce que je fais&nbsp;: des sauvegardes chiffrées hors site, vérifiées.</p>
+                <p class="band-price" data-i18n="b5c">Entretien dès 40&nbsp;€/mois.</p>
+              </div></div>
+            </div>
+          </div>
+          <p class="coupe-end" data-i18n="coupeEnd">Cinq couches. Une seule personne.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="situations" aria-labelledby="h-situ">
+    <h2 id="h-situ" data-i18n="sitH">Où en est votre site&nbsp;?</h2>
+    <div class="doors" role="group" data-i18n-aria="doorsLabel" aria-label="Votre situation">
+      <button type="button" class="door door-amber" data-door="casse" aria-pressed="false"><span class="door-title" data-i18n="d1t">Il est cassé</span><span class="door-price" data-i18n="d1p">Dépannage 60&nbsp;€/h</span></button>
+      <button type="button" class="door" data-door="abandonne" aria-pressed="false"><span class="door-title" data-i18n="d2t">Il est abandonné</span><span class="door-price" data-i18n="d2p">Audit dès 150&nbsp;€, puis entretien dès 40&nbsp;€/mois</span></button>
+      <button type="button" class="door" data-door="nexiste" aria-pressed="false"><span class="door-title" data-i18n="d3t">Il n’existe pas encore</span><span class="door-price" data-i18n="d3p">Sur devis, 400&nbsp;€/jour</span></button>
+    </div>
+    <div class="answer" id="door-answer" aria-live="polite"><p data-i18n="doorIdle">Choisissez votre situation&nbsp;: je vous dis ce que je fais et combien ça coûte pour commencer.</p></div>
+    <p class="agency-line"><span data-i18n="agencyQ">Vous êtes une agence ou un recruteur&nbsp;?</span> <a href="#fiche" data-i18n="agencyLink">Voir la fiche technique</a></p>
+  </section>
+
+  <section class="block" id="reparation" aria-labelledby="h-broken">
+    <h2 id="h-broken">Cette page était cassée.</h2>
+    <p class="repair-cap" data-i18n="repCap">Reconstitution, pas une capture&nbsp;: ce site, s’il n’avait jamais été entretenu.</p>
+    <div class="frame" id="frame" style="--x:100%">
+      <div class="pane old" aria-hidden="true">
+        <div class="oldnav"><span data-i18n="o_n1">Accueil</span><span data-i18n="o_n2">Mes services</span><span data-i18n="o_n3">Mes réalisations</span><span data-i18n="o_n4">Contact</span><span data-i18n="o_n5">Livre d’or</span></div>
+        <p class="wordart" data-i18n="o_title">Je reprends votre site&nbsp;!!!</p>
+        <p class="mq" data-i18n="o_mq">Bienvenue sur le site de Guillaume&nbsp;!! Bonne visite</p>
+        <p class="olde" data-i18n="o_mail">Création, reprise et maintenance de sites internet. Écrivez-moi par e-mail.</p>
+        <p class="olde"><span class="newbadge" data-i18n="o_new">NOUVEAU</span><span class="ieline" data-i18n="o_ie">Site optimisé pour Internet Explorer 6 (exemple)</span></p>
+        <p><span class="counter" data-i18n="o_count">Vous êtes le visiteur n° 004217 (exemple)</span></p>
+        <p class="olde dateline" data-i18n="o_date">Dernière mise à jour&nbsp;: 14/03/2011 (exemple)</p>
+      </div>
+      <div class="pane new" aria-hidden="true">
+        <p class="new-h" data-i18n="h1">Je reprends votre site. Et tout ce qui est dessous.</p>
+        <p class="new-s" data-i18n="sub">Je le sécurise et je l’entretiens&nbsp;: WordPress, PrestaShop ou sur mesure, avec l’hébergement, le nom de domaine, les e-mails et les sauvegardes. Une seule personne, de bout en bout.</p>
+        <p><span class="btn faux" data-i18n="cta">Me parler de votre site</span></p>
+      </div>
+      <div class="fhandle" aria-hidden="true"></div>
+      <span class="fknob" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4.5 3 10l4.5 5.5M12.5 4.5 17 10l-4.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="fchip left" data-i18n="before">Avant</span>
+      <span class="fchip right" data-i18n="after">Après</span>
+      <label class="sr" for="rng" data-i18n="rngLabel">Comparer ce site avant et après entretien</label>
+      <input class="frange" type="range" id="rng" min="0" max="100" step="1" value="100">
+    </div>
+    <div class="repair-btns">
+      <button type="button" class="btn-sec" id="btn-before" data-i18n="seeBefore">Revoir l’avant</button>
+      <button type="button" class="btn-sec" id="btn-replay" data-i18n="replay">Rejouer</button>
+    </div>
+    <h3 data-i18n="tabTitle">Ce que je trouve le plus souvent, et ce que j’en fais</h3>
+    <table class="plain">
+      <thead><tr><th scope="col" data-i18n="th1">Ce que je trouve le plus souvent</th><th scope="col" data-i18n="th2">Ce que j’en fais</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="r1a">Logiciel jamais mis à jour</td><td data-i18n="r1b">Mis à jour chaque mois, testé avant</td></tr>
+        <tr><td data-i18n="r2a">Pas de sauvegarde, ou jamais testée</td><td data-i18n="r2b">Sauvegardes chiffrées hors site, vérifiées</td></tr>
+        <tr><td data-i18n="r3a">Bandeau cookies absent</td><td data-i18n="r3b">Conforme au RGPD</td></tr>
+        <tr><td data-i18n="r4a">Site lent</td><td data-i18n="r4b">Allégé et mis en cache</td></tr>
+        <tr><td data-i18n="r5a">Prestataire injoignable</td><td data-i18n="r5b">Quelqu’un qui répond</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block" id="services" aria-labelledby="h-serv">
+    <h2 id="h-serv" data-i18n="servH">Ce que je fais</h2>
+    <ul class="ruled">
+      <li data-i18n="s1">Audit de votre site (sécurité, mobile, référencement, cookies)&nbsp;: audit dès 150&nbsp;€.</li>
+      <li data-i18n="s2">Dépannage de ce qui est cassé&nbsp;: 60&nbsp;€/h.</li>
+      <li data-i18n="s3">Entretien chaque mois (mises à jour, sauvegardes, surveillance, petites évolutions)&nbsp;: dès 40&nbsp;€/mois.</li>
+      <li data-i18n="s4">Site neuf ou développement sur mesure, sur devis&nbsp;: 400&nbsp;€/jour.</li>
+      <li data-i18n="s5">Mise en place de l’hébergement avec vous&nbsp;: choix du prestataire ensemble, puis je configure tout.</li>
+    </ul>
+    <p class="tva" data-i18n="tva">TVA non applicable, art. 293 B du CGI.</p>
+    <p class="learn" data-i18n="learn">Un logiciel que je n’ai jamais utilisé&nbsp;? Je m’y mets.</p>
+  </section>
+
+  <section class="block" id="realisations" aria-labelledby="h-work">
+    <h2 id="h-work" data-i18n="workH">Réalisations</h2>
+    <article class="wrow" aria-labelledby="w-afps">
+      <div>
+        <h3 id="w-afps">AFPS — Association Former Pour Sauver</h3>
+        <p class="wtags"><span data-i18n="g_afps1">la page</span><span data-i18n="g_afps2">le domaine</span></p>
+      </div>
+      <p data-i18n="workAfps">Association de formation aux premiers secours&nbsp;: site WordPress, transfert du nom de domaine, identité visuelle complète (logo, flyers, QR codes).</p>
+    </article>
+    <article class="wrow" aria-labelledby="w-pinat">
+      <div>
+        <h3 id="w-pinat">Pinatonphotos — pinatonphotos.fr</h3>
+        <p class="wtags"><span data-i18n="g_pin1">la page</span><span data-i18n="g_pin2">le code</span><span data-i18n="g_pin3">l’hébergement</span><span data-i18n="g_pin4">les sauvegardes</span></p>
+      </div>
+      <p data-i18n="workPinat">Photographe professionnel&nbsp;: application Laravel sur mesure avec galeries privées protégées par mot de passe pour chaque client, environ 74&nbsp;Go de photos. Je l’héberge, je la maintiens, sauvegardes chiffrées.</p>
+    </article>
+  </section>
+
+  <section class="block" id="fiche" aria-labelledby="h-fiche">
+    <h2 id="h-fiche" data-i18n="ficheH">La fiche technique</h2>
+    <p class="lede" data-i18n="ficheLede">Pour les agences et les recruteurs.</p>
+    <p data-i18n="ficheBg">Guillaume Dorce. EPITA 2019–2021, puis quatre ans chez BM-Services, à La Canourgue (2022–2026)&nbsp;: thèmes et modules WordPress et PrestaShop, outils internes, serveurs d’hébergement, un mois comme administrateur réseau par intérim.</p>
+    <dl class="matrix">
+      <div><dt data-i18n="f1t">La page et le code</dt><dd data-i18n="f1d">Des sites qui tiennent et qui migrent&nbsp;: WordPress, PrestaShop, PHP/JS sur mesure, Laravel&nbsp;; migrations PrestaShop 1.6 vers 8.</dd></div>
+      <div><dt data-i18n="f2t">L’hébergement</dt><dd data-i18n="f2d">Un serveur sain et suivi&nbsp;: VPS, Docker, Proxmox, OPNsense.</dd></div>
+      <div><dt data-i18n="f3t">Le domaine et les e-mails</dt><dd data-i18n="f3d">Des noms qui répondent&nbsp;: DNS, certificats, messagerie.</dd></div>
+      <div><dt data-i18n="f4t">L’entretien et les sauvegardes</dt><dd data-i18n="f4d">Un site suivi&nbsp;: mises à jour, Borg, surveillance, audits sécurité, SEO, mobile, RGPD.</dd></div>
+    </dl>
+    <p class="learn" data-i18n="sousTrait">Sous-traitance pour agences&nbsp;: reprise, maintenance, développement, sur devis.</p>
+    <ul class="pchips">
+      <li><a href="https://github.com/polynux"><b>staging</b> <span data-i18n="p1">des copies de test jetables</span></a></li>
+      <li><a href="https://github.com/polynux"><b>tarteauxmyrtilles</b> <span data-i18n="p2">des cookies conformes au RGPD</span></a></li>
+      <li><a href="https://github.com/polynux"><b>platypus-launcher</b> <span data-i18n="p3">un lanceur de jeux Linux</span></a></li>
+      <li><a href="https://github.com/polynux"><b>jellyfin-lite / plex-lite</b> <span data-i18n="p4">un vieil iPad qui revit</span></a></li>
+      <li><a href="https://github.com/polynux"><b>homelab</b> <span data-i18n="p5">Proxmox, OPNsense, Borg</span></a></li>
+    </ul>
+    <p class="btnrow">
+      <a class="btn-sec" href="#">CV (PDF)</a>
+      <a class="btn-sec" href="https://github.com/polynux">GitHub — polynux</a>
+      <a class="btn" href="#contact" id="mission" data-i18n="mission">Me proposer une mission</a>
+    </p>
+    <p class="fiche-close" data-i18n="ficheClose">Pas une agence, pas un hébergeur&nbsp;: un développeur qui prend le relais.</p>
+  </section>
+
+  <section class="block" id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact" data-i18n="contactH">Contact</h2>
+    <ol class="mini">
+      <li data-i18n="mini1">Vous m’écrivez.</li>
+      <li data-i18n="mini2">Je regarde votre site.</li>
+      <li data-i18n="mini3">Je vous dis ce que ça coûte.</li>
+    </ol>
+    <p class="contact-mail"><a href="mailto:contact@polynux.dev">contact@polynux.dev</a></p>
+    <form class="contact-form" id="contact-form" action="#" method="post">
+      <div class="field">
+        <label for="f-nom" data-i18n="fNom">Nom</label>
+        <input id="f-nom" name="nom" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="f-mail" data-i18n="fMail">E-mail</label>
+        <input id="f-mail" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="f-site" data-i18n="fSite">Adresse de votre site (même cassé, optionnel)</label>
+        <input id="f-site" name="site" type="text" inputmode="url" autocomplete="url" data-i18n-ph="fSitePh" placeholder="https://votresite.fr">
+      </div>
+      <div class="say">
+        <p data-i18n="sayTitle">Dites-le avec vos mots&nbsp;:</p>
+        <div class="say-btns">
+          <button type="button" class="say-btn" data-i18n="say1">La boutique ne vend plus</button>
+          <button type="button" class="say-btn" data-i18n="say2">Je n’ai plus de nouvelles de mon site</button>
+          <button type="button" class="say-btn" data-i18n="say3">Je ne sais pas, il est bizarre</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-msg" data-i18n="fMsg">Message</label>
+        <textarea id="f-msg" name="message" required data-i18n-ph="fMsgPh" placeholder="Mon site affiche une erreur depuis…"></textarea>
+      </div>
+      <div class="captcha">
+        <input id="f-robot" type="checkbox" required>
+        <label for="f-robot" data-i18n="captcha">Je ne suis pas un robot (vérification sans cookie)</label>
+      </div>
+      <p><button type="submit" class="btn" data-i18n="send">Envoyer le message</button></p>
+      <p class="tva" data-i18n="formNote">Maquette&nbsp;: rien n’est envoyé.</p>
+      <p id="form-ok" class="form-ok" role="status" hidden data-i18n="formOk">Message noté (maquette). Écrivez à contact@polynux.dev pour de vrai.</p>
+    </form>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-line" data-i18n="foot1">Polynux Développement · Guillaume Dorce · La Canourgue (48)</p>
+    <p class="footer-line" data-i18n="foot2">Aucun cookie, aucun traceur.</p>
+    <p class="footer-line"><a href="https://github.com/polynux">GitHub</a> · <a href="#">CV (PDF)</a></p>
+    <details class="measure">
+      <summary data-i18n="mesSummary">Cette page, mesurée</summary>
+      <dl id="measure-list" aria-live="polite">
+        <dt data-i18n="mSize">Données transférées</dt><dd id="m-size">…</dd>
+        <dt data-i18n="mReq">Nombre de requêtes</dt><dd id="m-req">…</dd>
+        <dt data-i18n="mThird">Domaines tiers</dt><dd id="m-third">…</dd>
+        <dt data-i18n="mTime">Temps de chargement</dt><dd id="m-time">…</dd>
+      </dl>
+      <p><button type="button" class="btn-sec" id="recheck" data-i18n="recheck">Revérifier</button></p>
+      <p class="tva" data-i18n="mesNote">Mesuré dans votre navigateur. Rien n’est envoyé.</p>
+    </details>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var lang = "fr";
+var I18N = {
+fr:{
+  skip:"Aller au contenu", wordmark:"Polynux Développement",
+  navSit:"Situations", navWork:"Réalisations", navSheet:"Fiche technique", navContact:"Contact",
+  themeDark:"Activer le thème sombre", themeLight:"Activer le thème clair",
+  h1:"Je reprends votre site. Et tout ce qui est dessous.",
+  sub:"Je le sécurise et je l’entretiens : WordPress, PrestaShop ou sur mesure, avec l’hébergement, le nom de domaine, les e-mails et les sauvegardes. Une seule personne, de bout en bout.",
+  cta:"Me parler de votre site",
+  heroPrice:"Audit dès 150 € · Dépannage 60 €/h · Entretien dès 40 €/mois",
+  heroNote:"Votre ancien prestataire a disparu ? Je reprends.",
+  coupeTitle:"Votre site, vu en coupe", bandsLabel:"Les cinq couches de votre site",
+  b1n:"La page", b1a:"Ce qui casse le plus souvent ici : la boutique ne vend plus, le formulaire ne répond plus.", b1b:"Ce que je fais : je remets la page en ordre, textes, images, boutique, formulaires.", b1c:"Audit dès 150 €.",
+  b2n:"Le code", b2a:"Ce qui casse le plus souvent ici : un logiciel jamais mis à jour, une extension qui bloque tout.", b2b:"Ce que je fais : je mets à jour, je répare, je remplace ce qui coince, testé avant.", b2c:"Dépannage 60 €/h.",
+  b3n:"L’hébergement", b3a:"Ce qui casse le plus souvent ici : un hébergement trop vieux, trop lent, abandonné.", b3b:"Ce que je fais : je choisis l’hébergeur avec vous et je configure tout.", b3c:"Mise en place avec vous, sur devis.",
+  b4n:"Le domaine et les e-mails", b4a:"Ce qui casse le plus souvent ici : le domaine expire, les e-mails n’arrivent plus.", b4b:"Ce que je fais : je garde le domaine, le certificat et les e-mails en ordre.", b4c:"Sur devis.",
+  b5n:"Les sauvegardes", b5a:"Ce qui casse le plus souvent ici : pas de sauvegarde, ou jamais testée.", b5b:"Ce que je fais : des sauvegardes chiffrées hors site, vérifiées.", b5c:"Entretien dès 40 €/mois.",
+  tag:"Je m’en occupe", coupeEnd:"Cinq couches. Une seule personne.",
+  sitH:"Où en est votre site ?", doorsLabel:"Votre situation",
+  d1t:"Il est cassé", d1p:"Dépannage 60 €/h",
+  d2t:"Il est abandonné", d2p:"Audit dès 150 €, puis entretien dès 40 €/mois",
+  d3t:"Il n’existe pas encore", d3p:"Sur devis, 400 €/jour",
+  doorIdle:"Choisissez votre situation : je vous dis ce que je fais et combien ça coûte pour commencer.",
+  doorCasse:"Je diagnostique, je répare, puis je corrige la cause pour que ça ne recommence pas.",
+  doorAbandonne:"Je commence par un audit, puis je remets à jour et j’entretiens chaque mois.",
+  doorNexiste:"On construit ensemble : devis d’abord, puis un site neuf ou sur mesure.",
+  prefill:"Pré-remplir le message",
+  agencyQ:"Vous êtes une agence ou un recruteur ?", agencyLink:"Voir la fiche technique",
+  repCap:"Reconstitution, pas une capture : ce site, s’il n’avait jamais été entretenu.",
+  o_n1:"Accueil", o_n2:"Mes services", o_n3:"Mes réalisations", o_n4:"Contact", o_n5:"Livre d’or",
+  o_title:"Je reprends votre site !!!", o_mq:"Bienvenue sur le site de Guillaume !! Bonne visite",
+  o_mail:"Création, reprise et maintenance de sites internet. Écrivez-moi par e-mail.",
+  o_new:"NOUVEAU", o_ie:"Site optimisé pour Internet Explorer 6 (exemple)",
+  o_count:"Vous êtes le visiteur n° 004217 (exemple)", o_date:"Dernière mise à jour : 14/03/2011 (exemple)",
+  before:"Avant", after:"Après", rngLabel:"Comparer ce site avant et après entretien",
+  seeBefore:"Revoir l’avant", replay:"Rejouer",
+  tabTitle:"Ce que je trouve le plus souvent, et ce que j’en fais",
+  th1:"Ce que je trouve le plus souvent", th2:"Ce que j’en fais",
+  r1a:"Logiciel jamais mis à jour", r1b:"Mis à jour chaque mois, testé avant",
+  r2a:"Pas de sauvegarde, ou jamais testée", r2b:"Sauvegardes chiffrées hors site, vérifiées",
+  r3a:"Bandeau cookies absent", r3b:"Conforme au RGPD",
+  r4a:"Site lent", r4b:"Allégé et mis en cache",
+  r5a:"Prestataire injoignable", r5b:"Quelqu’un qui répond",
+  servH:"Ce que je fais",
+  s1:"Audit de votre site (sécurité, mobile, référencement, cookies) : audit dès 150 €.",
+  s2:"Dépannage de ce qui est cassé : 60 €/h.",
+  s3:"Entretien chaque mois (mises à jour, sauvegardes, surveillance, petites évolutions) : dès 40 €/mois.",
+  s4:"Site neuf ou développement sur mesure, sur devis : 400 €/jour.",
+  s5:"Mise en place de l’hébergement avec vous : choix du prestataire ensemble, puis je configure tout.",
+  tva:"TVA non applicable, art. 293 B du CGI.",
+  learn:"Un logiciel que je n’ai jamais utilisé ? Je m’y mets.",
+  workH:"Réalisations",
+  g_afps1:"la page", g_afps2:"le domaine",
+  workAfps:"Association de formation aux premiers secours : site WordPress, transfert du nom de domaine, identité visuelle complète (logo, flyers, QR codes).",
+  g_pin1:"la page", g_pin2:"le code", g_pin3:"l’hébergement", g_pin4:"les sauvegardes",
+  workPinat:"Photographe professionnel : application Laravel sur mesure avec galeries privées protégées par mot de passe pour chaque client, environ 74 Go de photos. Je l’héberge, je la maintiens, sauvegardes chiffrées.",
+  ficheH:"La fiche technique", ficheLede:"Pour les agences et les recruteurs.",
+  ficheBg:"Guillaume Dorce. EPITA 2019–2021, puis quatre ans chez BM-Services, à La Canourgue (2022–2026) : thèmes et modules WordPress et PrestaShop, outils internes, serveurs d’hébergement, un mois comme administrateur réseau par intérim.",
+  f1t:"La page et le code", f1d:"Des sites qui tiennent et qui migrent : WordPress, PrestaShop, PHP/JS sur mesure, Laravel ; migrations PrestaShop 1.6 vers 8.",
+  f2t:"L’hébergement", f2d:"Un serveur sain et suivi : VPS, Docker, Proxmox, OPNsense.",
+  f3t:"Le domaine et les e-mails", f3d:"Des noms qui répondent : DNS, certificats, messagerie.",
+  f4t:"L’entretien et les sauvegardes", f4d:"Un site suivi : mises à jour, Borg, surveillance, audits sécurité, SEO, mobile, RGPD.",
+  sousTrait:"Sous-traitance pour agences : reprise, maintenance, développement, sur devis.",
+  p1:"des copies de test jetables", p2:"des cookies conformes au RGPD", p3:"un lanceur de jeux Linux",
+  p4:"un vieil iPad qui revit", p5:"Proxmox, OPNsense, Borg",
+  mission:"Me proposer une mission",
+  ficheClose:"Pas une agence, pas un hébergeur : un développeur qui prend le relais.",
+  contactH:"Contact", mini1:"Vous m’écrivez.", mini2:"Je regarde votre site.", mini3:"Je vous dis ce que ça coûte.",
+  fNom:"Nom", fMail:"E-mail", fSite:"Adresse de votre site (même cassé, optionnel)",
+  fSitePh:"https://votresite.fr", fMsg:"Message", fMsgPh:"Mon site affiche une erreur depuis…",
+  sayTitle:"Dites-le avec vos mots :", say1:"La boutique ne vend plus",
+  say2:"Je n’ai plus de nouvelles de mon site", say3:"Je ne sais pas, il est bizarre",
+  captcha:"Je ne suis pas un robot (vérification sans cookie)",
+  send:"Envoyer le message", formNote:"Maquette : rien n’est envoyé.",
+  formOk:"Message noté (maquette). Écrivez à contact@polynux.dev pour de vrai.",
+  foot1:"Polynux Développement · Guillaume Dorce · La Canourgue (48)",
+  foot2:"Aucun cookie, aucun traceur.",
+  mesSummary:"Cette page, mesurée", mSize:"Données transférées", mReq:"Nombre de requêtes",
+  mThird:"Domaines tiers", mTime:"Temps de chargement", recheck:"Revérifier",
+  mesNote:"Mesuré dans votre navigateur. Rien n’est envoyé.",
+  unmeas:"non mesurable ici", nonePr:"aucun"
+},
+en:{
+  skip:"Skip to content", wordmark:"Polynux Développement",
+  navSit:"Situations", navWork:"Work", navSheet:"Tech sheet", navContact:"Contact",
+  themeDark:"Switch to dark theme", themeLight:"Switch to light theme",
+  h1:"I take over your website. And everything underneath it.",
+  sub:"I secure it and I maintain it: WordPress, PrestaShop or custom-built, with hosting, domain name, e-mails and backups. One person, end to end.",
+  cta:"Tell me about your website",
+  heroPrice:"Audit from €150 · Repairs €60/h · Maintenance from €40/month",
+  heroNote:"Your previous provider disappeared? I'll take over.",
+  coupeTitle:"Your website, in cross-section", bandsLabel:"Your website's five layers",
+  b1n:"The page", b1a:"What breaks here most: the shop stops selling, the form goes silent.", b1b:"What I do: I put the page back in order — text, images, shop, forms.", b1c:"Audit from €150.",
+  b2n:"The code", b2a:"What breaks here most: software never updated, one extension blocking everything.", b2b:"What I do: I update, fix and replace what sticks, tested first.", b2c:"Repairs €60/hour.",
+  b3n:"Hosting", b3a:"What breaks here most: hosting too old, too slow, abandoned.", b3b:"What I do: I choose the host with you and I set everything up.", b3c:"Set up with you, on quote.",
+  b4n:"Domain and e-mails", b4a:"What breaks here most: the domain expires, e-mails stop arriving.", b4b:"What I do: I keep the domain, the certificate and e-mails in order.", b4c:"On quote.",
+  b5n:"Backups", b5a:"What breaks here most: no backups, or never tested.", b5b:"What I do: encrypted off-site backups, verified.", b5c:"Maintenance from €40/month.",
+  tag:"I take care of it", coupeEnd:"Five layers. One person.",
+  sitH:"Where is your website at?", doorsLabel:"Your situation",
+  d1t:"It's broken", d1p:"Repairs €60/h",
+  d2t:"It's abandoned", d2p:"Audit from €150, then maintenance from €40/month",
+  d3t:"It doesn't exist yet", d3p:"On quote, €400/day",
+  doorIdle:"Pick your situation: I'll tell you what I do and what it costs to start.",
+  doorCasse:"I diagnose, I fix, then I fix the cause so it doesn't happen again.",
+  doorAbandonne:"I start with an audit, then I update and maintain it every month.",
+  doorNexiste:"We build it together: quote first, then a new or custom website.",
+  prefill:"Pre-fill the message",
+  agencyQ:"Are you an agency or a recruiter?", agencyLink:"See the tech sheet",
+  repCap:"Reconstruction, not a screenshot: this very site, if it had never been maintained.",
+  o_n1:"Home", o_n2:"My services", o_n3:"My work", o_n4:"Contact", o_n5:"Guestbook",
+  o_title:"I take over your website!!!", o_mq:"Welcome to Guillaume's website!! Enjoy your visit",
+  o_mail:"Building, taking over and maintaining websites. Write to me by e-mail.",
+  o_new:"NEW", o_ie:"Site optimised for Internet Explorer 6 (example)",
+  o_count:"You are visitor no. 004217 (example)", o_date:"Last updated: 14/03/2011 (example)",
+  before:"Before", after:"After", rngLabel:"Compare this site before and after maintenance",
+  seeBefore:"See the before", replay:"Replay",
+  tabTitle:"What I find most often, and what I do about it",
+  th1:"What I find most often", th2:"What I do about it",
+  r1a:"Software never updated", r1b:"Updated every month, tested first",
+  r2a:"No backups, or never tested", r2b:"Encrypted off-site backups, verified",
+  r3a:"No cookie banner", r3b:"GDPR-compliant",
+  r4a:"Slow site", r4b:"Lightened and cached",
+  r5a:"Developer unreachable", r5b:"Someone who answers",
+  servH:"What I do",
+  s1:"Audit of your website (security, mobile, SEO, cookies): audit from €150.",
+  s2:"Fixing what is broken: €60/hour.",
+  s3:"Maintenance every month (updates, backups, monitoring, small changes): from €40/month.",
+  s4:"New website or custom development, on quote: €400/day.",
+  s5:"Hosting set up with you: we choose the provider together, then I configure everything.",
+  tva:"VAT not applicable, art. 293 B of the French CGI.",
+  learn:"Software I've never used? I'll learn it.",
+  workH:"Selected work",
+  g_afps1:"the page", g_afps2:"the domain",
+  workAfps:"First-aid training non-profit: WordPress website, domain transfer, full visual identity (logo, flyers, QR codes).",
+  g_pin1:"the page", g_pin2:"the code", g_pin3:"hosting", g_pin4:"backups",
+  workPinat:"Professional photographer: custom Laravel app with password-protected private galleries for each client, about 74 GB of photos. I host it, I maintain it, encrypted backups.",
+  ficheH:"Tech sheet", ficheLede:"For agencies and recruiters.",
+  ficheBg:"Guillaume Dorce. EPITA 2019–2021, then four years at BM-Services in La Canourgue (2022–2026): WordPress and PrestaShop themes and modules, internal tools, hosting servers, one month as interim network administrator.",
+  f1t:"The page and the code", f1d:"Websites that hold up and migrate: WordPress, PrestaShop, custom PHP/JS, Laravel; PrestaShop 1.6 to 8 migrations.",
+  f2t:"Hosting", f2d:"A healthy, monitored server: VPS, Docker, Proxmox, OPNsense.",
+  f3t:"Domain and e-mails", f3d:"Names that answer: DNS, certificates, e-mail.",
+  f4t:"Maintenance and backups", f4d:"A looked-after site: updates, Borg, monitoring, security, SEO, mobile and GDPR audits.",
+  sousTrait:"Subcontracting for agencies: takeovers, maintenance, development, on quote.",
+  p1:"throwaway staging copies", p2:"GDPR-compliant cookies", p3:"a Linux game launcher",
+  p4:"an old iPad brought back to life", p5:"Proxmox, OPNsense, Borg",
+  mission:"Offer me a mission",
+  ficheClose:"Not an agency, not a host: a developer who takes over.",
+  contactH:"Contact", mini1:"You write to me.", mini2:"I look at your website.", mini3:"I tell you what it costs.",
+  fNom:"Name", fMail:"E-mail", fSite:"Your website address (even if broken, optional)",
+  fSitePh:"https://yoursite.fr", fMsg:"Message", fMsgPh:"My website has shown an error since…",
+  sayTitle:"Say it in your own words:", say1:"The shop stopped selling",
+  say2:"No one looks after my site any more", say3:"I don't know, it's acting strange",
+  captcha:"I'm not a robot (cookie-free check)",
+  send:"Send the message", formNote:"Mockup: nothing is sent.",
+  formOk:"Message noted (mockup). Write to contact@polynux.dev for real.",
+  foot1:"Polynux Développement · Guillaume Dorce · La Canourgue (48)",
+  foot2:"No cookies, no trackers.",
+  mesSummary:"This page, measured", mSize:"Transfer size", mReq:"Number of requests",
+  mThird:"Third-party domains", mTime:"Load time", recheck:"Re-check",
+  mesNote:"Measured in your browser. Nothing is sent.",
+  unmeas:"not measurable here", nonePr:"none"
+}};
+var PREFILL = {
+fr:{
+  casse:"Bonjour, mon site est cassé : voici ce que je vois…\nAdresse du site : \nCe qui ne marche plus : ",
+  abandonne:"Bonjour, mon site est abandonné par mon ancien prestataire.\nAdresse du site : \nCe que je sais : ",
+  nexiste:"Bonjour, je n’ai pas encore de site.\nMon activité : \nCe qu’il me faut (présentation, boutique, prise de contact) : "},
+en:{
+  casse:"Hello, my website is broken: here is what I see…\nWebsite address: \nWhat stopped working: ",
+  abandonne:"Hello, my website was left with no one looking after it.\nWebsite address: \nWhat I know: ",
+  nexiste:"Hello, I don’t have a website yet.\nMy business: \nWhat I need (presentation, shop, contact): "}
+};
+var MISSION = {
+  fr:"Bonjour, je voudrais vous proposer une mission :\n",
+  en:"Hello, I would like to offer you a mission:\n"
+};
+var DOORTXT = function(k){ return k==="casse"?t("doorCasse"):k==="abandonne"?t("doorAbandonne"):t("doorNexiste"); };
+function t(k){ return (I18N[lang]&&I18N[lang][k]!=null)?I18N[lang][k]:I18N.fr[k]; }
+
+/* theme */
+var themeBtn = document.getElementById("theme");
+function syncThemeLabel(){
+  var dark = document.documentElement.getAttribute("data-theme")==="dark";
+  themeBtn.setAttribute("aria-pressed", dark?"true":"false");
+  themeBtn.setAttribute("aria-label", dark? t("themeLight") : t("themeDark"));
+}
+themeBtn.addEventListener("click", function(){
+  if(document.documentElement.getAttribute("data-theme")==="dark"){ document.documentElement.removeAttribute("data-theme"); }
+  else { document.documentElement.setAttribute("data-theme","dark"); }
+  syncThemeLabel();
+});
+
+/* language */
+function setLang(next){
+  lang = (next==="en")?"en":"fr";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if(I18N[lang][k]!=null) el.textContent = I18N[lang][k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-ph");
+    if(I18N[lang][k]!=null) el.setAttribute("placeholder", I18N[lang][k]);
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-aria");
+    if(I18N[lang][k]!=null) el.setAttribute("aria-label", I18N[lang][k]);
+  });
+  document.getElementById("btn-fr").setAttribute("aria-pressed", lang==="fr"?"true":"false");
+  document.getElementById("btn-en").setAttribute("aria-pressed", lang==="en"?"true":"false");
+  syncThemeLabel(); buildKnock(); renderDoor(); measure();
+}
+document.getElementById("btn-fr").addEventListener("click", function(){ setLang("fr"); });
+document.getElementById("btn-en").addEventListener("click", function(){ setLang("en"); });
+
+/* bands: exactly one open */
+var heads = Array.prototype.slice.call(document.querySelectorAll(".band-head"));
+function openBand(i){
+  heads.forEach(function(h,j){
+    var open = (i===j);
+    h.parentElement.setAttribute("data-open", open?"true":"false");
+    h.setAttribute("aria-expanded", open?"true":"false");
+  });
+}
+heads.forEach(function(h,i){
+  h.addEventListener("click", function(){ openBand(i); });
+  h.addEventListener("keydown", function(e){
+    var j = null;
+    if(e.key==="ArrowDown") j = (i+1)%heads.length;
+    else if(e.key==="ArrowUp") j = (i-1+heads.length)%heads.length;
+    else if(e.key==="Home") j = 0;
+    else if(e.key==="End") j = heads.length-1;
+    if(j!==null && j!==undefined){ e.preventDefault(); heads[j].focus(); }
+  });
+});
+
+/* doors */
+var doors = Array.prototype.slice.call(document.querySelectorAll(".door"));
+var answer = document.getElementById("door-answer");
+var activeDoor = null;
+function renderDoor(){
+  answer.innerHTML = "";
+  if(!activeDoor){
+    var p = document.createElement("p");
+    p.textContent = t("doorIdle");
+    answer.appendChild(p);
+    return;
+  }
+  var p1 = document.createElement("p");
+  p1.textContent = DOORTXT(activeDoor);
+  var a = document.createElement("a");
+  a.href = "#contact";
+  a.textContent = t("prefill");
+  a.addEventListener("click", function(){
+    var box = document.getElementById("f-msg");
+    if(box){ box.value = PREFILL[lang][activeDoor]; box.focus(); }
+  });
+  answer.appendChild(p1); answer.appendChild(a);
+}
+doors.forEach(function(d){
+  d.addEventListener("click", function(){
+    var k = d.getAttribute("data-door");
+    if(activeDoor===k){ activeDoor = null; d.setAttribute("aria-pressed","false"); }
+    else { activeDoor = k; doors.forEach(function(o){ o.setAttribute("aria-pressed", o===d?"true":"false"); }); }
+    renderDoor();
+  });
+});
+
+/* contact helpers */
+function msgBox(){ return document.getElementById("f-msg"); }
+document.querySelectorAll(".say-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    var box = msgBox();
+    var s = b.textContent.trim();
+    box.value = box.value ? box.value.replace(/\s+$/,"")+"\n"+s : s;
+    box.focus();
+  });
+});
+document.getElementById("mission").addEventListener("click", function(){
+  var box = msgBox();
+  if(box) box.value = MISSION[lang];
+});
+
+/* knock headline: half the 404 amplitude, once, no hover */
+var KNOCK = { fr:"Cette page était cassée.", en:"This page was broken." };
+var hBroken = document.getElementById("h-broken");
+var played = false;
+function buildKnock(){
+  var s = KNOCK[lang];
+  hBroken.innerHTML = "";
+  hBroken.setAttribute("aria-label", s);
+  s.split(" ").forEach(function(w,wi,arr){
+    var ws = document.createElement("span");
+    ws.className = "w"; ws.setAttribute("aria-hidden","true");
+    Array.prototype.forEach.call(w, function(c){
+      var sp = document.createElement("span");
+      sp.className = "ch"; sp.textContent = c;
+      ws.appendChild(sp);
+    });
+    hBroken.appendChild(ws);
+    if(wi<arr.length-1) hBroken.appendChild(document.createTextNode(" "));
+  });
+}
+function playKnock(){
+  var chars = Array.prototype.slice.call(hBroken.querySelectorAll(".ch"));
+  chars.forEach(function(c){
+    c.style.transition = "none";
+    c.style.setProperty("--r", ((Math.random()*2-1)*8).toFixed(1)+"deg");
+    c.style.setProperty("--dx", ((Math.random()*2-1)*0.04).toFixed(3)+"em");
+    c.style.setProperty("--dy", ((Math.random()*2-1)*0.08).toFixed(3)+"em");
+  });
+  void hBroken.offsetWidth;
+  chars.forEach(function(c,i){
+    c.style.transition = "";
+    setTimeout(function(){
+      c.style.removeProperty("--r"); c.style.removeProperty("--dx"); c.style.removeProperty("--dy");
+    }, 60+i*28);
+  });
+}
+
+/* repair frame */
+var frame = document.getElementById("frame");
+var rng = document.getElementById("rng");
+var raf = 0, touched = false;
+function setX(v){
+  v = Math.max(0, Math.min(100, v));
+  frame.style.setProperty("--x", v+"%");
+  var r = Math.round(v);
+  if(parseFloat(rng.value)!==r) rng.value = r;
+}
+function cancelSweep(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
+function sweep(){
+  if(RM){ setX(16); return; }
+  touched = false; cancelSweep();
+  var from = 100, to = 16, dur = 1400, t0 = null;
+  setX(from);
+  function step(ts){
+    if(touched){ raf = 0; return; }
+    if(t0===null) t0 = ts;
+    var p = Math.min(1, (ts-t0)/dur);
+    var e = 1-Math.pow(1-p,3);
+    setX(from+(to-from)*e);
+    if(p<1){ raf = requestAnimationFrame(step); } else { raf = 0; }
+  }
+  raf = requestAnimationFrame(step);
+}
+rng.addEventListener("input", function(){ touched = true; cancelSweep(); setX(parseFloat(rng.value)); });
+rng.addEventListener("pointerdown", function(){ touched = true; cancelSweep(); });
+rng.addEventListener("keydown", function(e){
+  if(e.key==="PageUp"){ e.preventDefault(); touched = true; cancelSweep(); setX(parseFloat(rng.value)+10); }
+  else if(e.key==="PageDown"){ e.preventDefault(); touched = true; cancelSweep(); setX(parseFloat(rng.value)-10); }
+});
+document.getElementById("btn-before").addEventListener("click", function(){ touched = true; cancelSweep(); setX(100); });
+document.getElementById("btn-replay").addEventListener("click", function(){ sweep(); });
+
+function triggerRepair(){
+  if(played) return;
+  played = true;
+  if(RM) return;
+  playKnock();
+  setTimeout(function(){ if(!touched) sweep(); }, 300);
+}
+if(RM){ setX(16); }
+if("IntersectionObserver" in window){
+  var sec = document.getElementById("reparation");
+  var io = new IntersectionObserver(function(es){
+    if(es[0].isIntersecting){ io.disconnect(); triggerRepair(); }
+  }, {threshold:0.5});
+  io.observe(sec);
+} else { setX(16); }
+
+/* honest measurement with the Performance API */
+function fmtBytes(n){
+  if(!n || n<=0) return null;
+  if(n<1024) return Math.round(n)+" o";
+  if(n<1048576) return (n/1024).toFixed(1)+" Ko";
+  return (n/1048576).toFixed(2)+" Mo";
+}
+function measure(){
+  var unmeas = t("unmeas");
+  var sizeEl = document.getElementById("m-size");
+  var reqEl = document.getElementById("m-req");
+  var thirdEl = document.getElementById("m-third");
+  var timeEl = document.getElementById("m-time");
+  try{
+    var resources = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType("resource") : [];
+    var nav = (window.performance && performance.getEntriesByType) ? performance.getEntriesByType("navigation")[0] : null;
+    reqEl.textContent = String(resources.length+1);
+    var total = 0, seen = false;
+    if(nav && typeof nav.transferSize==="number" && nav.transferSize>0){ total += nav.transferSize; seen = true; }
+    resources.forEach(function(r){
+      if(typeof r.transferSize==="number" && r.transferSize>0){ total += r.transferSize; seen = true; }
+    });
+    var s = seen ? fmtBytes(total) : null;
+    sizeEl.textContent = s || unmeas;
+    try{
+      var third = {};
+      resources.forEach(function(r){
+        try{
+          var u = new URL(r.name, window.location.href);
+          if((u.protocol==="http:"||u.protocol==="https:") && u.hostname!==window.location.hostname){ third[u.hostname] = true; }
+        }catch(e){}
+      });
+      var names = Object.keys(third);
+      thirdEl.textContent = names.length===0 ? t("nonePr") : String(names.length)+" ("+names.slice(0,3).join(", ")+")";
+    }catch(e){ thirdEl.textContent = unmeas; }
+    var ms = null;
+    if(nav && typeof nav.loadEventEnd==="number" && nav.loadEventEnd>0){ ms = nav.loadEventEnd; }
+    else if(nav && typeof nav.duration==="number" && nav.duration>0){ ms = nav.duration; }
+    timeEl.textContent = (ms!==null) ? (ms/1000).toFixed(2)+" s" : unmeas;
+  }catch(e){
+    [sizeEl,reqEl,thirdEl,timeEl].forEach(function(el){ el.textContent = unmeas; });
+  }
+}
+document.getElementById("recheck").addEventListener("click", measure);
+
+document.getElementById("contact-form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var ok = document.getElementById("form-ok");
+  ok.hidden = false;
+});
+
+buildKnock();
+openBand(0);
+renderDoor();
+syncThemeLabel();
+if(document.readyState==="complete"){ measure(); }
+else { window.addEventListener("load", measure); }
+})();
+</script>
+</body>
+</html>
