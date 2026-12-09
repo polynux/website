@@ -1,16 +1,51 @@
 ---
-import '../styles/global.css';
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/atkinson-hyperlegible/400.css";
+import "@fontsource/atkinson-hyperlegible/700.css";
+import "../styles/global.css";
+import type { Dict } from "../i18n/fr";
+
+interface Props {
+  lang: "fr" | "en";
+  dict: Dict;
+}
+
+const { lang, dict } = Astro.props;
+const site = Astro.site ?? new URL("https://polynux.dev");
+const urlFr = new URL("/", site).href;
+const urlEn = new URL("/en/", site).href;
+const canonical = lang === "en" ? urlEn : urlFr;
+const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC;
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 ---
+
 <!doctype html>
-<html lang="en" data-webtui-theme="catppuccin-mocha">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Guillaume Dorce (polynux) - Terminal</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang={lang} class="fil">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    </script>
+    <title>{dict.meta.title}</title>
+    <meta name="description" content={dict.meta.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={urlFr} />
+    <link rel="alternate" hreflang="en" href={urlEn} />
+    <link rel="alternate" hreflang="x-default" href={urlFr} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={dict.meta.title} />
+    <meta property="og:description" content={dict.meta.description} />
+    <meta property="og:locale" content={dict.meta.ogLocale} />
+    <meta property="og:locale:alternate" content={lang === "en" ? "fr_FR" : "en_GB"} />
+    {plausibleSrc && plausibleDomain && <script is:inline defer data-domain={plausibleDomain} src={plausibleSrc}></script>}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
 </html>

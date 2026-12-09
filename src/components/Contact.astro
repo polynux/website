@@ -1,0 +1,213 @@
+---
+import type { Dict } from "../i18n/fr";
+
+interface Props {
+  lang: "fr" | "en";
+  dict: Dict;
+}
+
+const { lang, dict } = Astro.props;
+const f = dict.form;
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
+const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.sending };
+---
+
+<section class="block" id="contact" aria-labelledby="h-contact">
+  <div class="block-head">
+    <h2 id="h-contact">{dict.contactH}</h2>
+  </div>
+  <div class="block-body">
+    <p class="contact-mail"><a href="mailto:contact@polynux.dev">contact@polynux.dev</a></p>
+    <form class="contact-form" id="contact-form" action="/api/contact" method="post" data-messages={JSON.stringify(messages)}>
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="situation" id="f-situation" value="" />
+      <div class="hp" aria-hidden="true">
+        <label for="f-company">{f.honeypot}</label>
+        <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="f-name">{f.name}</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name" />
+        <p class="field-error" id="e-name" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-email">{f.email}</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="e-email" />
+        <p class="field-error" id="e-email" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-site">{f.site}</label>
+        <input
+          id="f-site"
+          name="site"
+          type="text"
+          inputmode="url"
+          autocomplete="url"
+          maxlength="300"
+          placeholder={f.sitePh}
+          aria-describedby="h-site e-site"
+        />
+        <p class="hint" id="h-site">{f.siteHint}</p>
+        <p class="field-error" id="e-site" hidden></p>
+      </div>
+      <div class="field">
+        <p class="chips-l">{f.chipsL}</p>
+        <div class="chips">{f.chips.map((c) => <button type="button" class="chip">{c}</button>)}</div>
+        <label for="f-message">{f.message}</label>
+        <textarea
+          id="f-message"
+          name="message"
+          required
+          minlength="10"
+          maxlength="5000"
+          placeholder={f.messagePh}
+          aria-describedby="e-message"></textarea>
+        <p class="field-error" id="e-message" hidden></p>
+      </div>
+      {
+        sitekey ? (
+          <div class="cf-turnstile" data-sitekey={sitekey} data-language={lang} data-theme="auto" />
+        ) : (
+          <p class="turnstile-dev">{f.turnstileDev}</p>
+        )
+      }
+      <p><button type="submit" class="btn" id="f-send">{f.send}</button></p>
+      <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+{sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<style>
+  .contact-mail{font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,5vw,2.4rem);word-break:break-all;margin:1rem 0}
+  .contact-mail a{color:var(--ink);text-decoration-color:var(--green)}
+  form.contact-form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;margin-top:1rem;max-width:70ch}
+  @media(min-width:960px){.block-body form.contact-form{max-width:none}}
+  .field{margin-bottom:1rem}
+  .field label{display:block;font-weight:700;margin-bottom:0.35rem}
+  .field input,.field textarea{
+    font:inherit;width:100%;border:2px solid var(--line);border-radius:9px;padding:0.7rem 0.9rem;
+    background:var(--surface);color:var(--ink);min-height:48px;
+  }
+  .field textarea{min-height:140px;resize:vertical}
+  .field input:focus,.field textarea:focus{border-color:var(--green);outline:3px solid var(--green);outline-offset:1px}
+  .field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--amber-ink)}
+  .field .hint{font-size:0.95rem;color:var(--ink-2);margin-top:0.25rem}
+  .field-error{margin:.35rem 0 0;font-size:.95rem;font-weight:700;color:var(--amber-ink)}
+  .field-error[hidden]{display:none}
+  .chips-l{margin:0 0 .4rem;font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
+  .chip{font:inherit;font-size:.98rem;min-height:44px;padding:.45rem .9rem;border-radius:999px;border:2px solid var(--green);background:var(--surface);color:var(--green);cursor:pointer;font-weight:700}
+  .chip:hover{background:var(--green);color:var(--on-green)}
+  .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .cf-turnstile{margin-bottom:1.25rem;min-height:65px}
+  .turnstile-dev{border:2px dashed var(--line);border-radius:9px;padding:0.8rem 1rem;margin-bottom:1.25rem;color:var(--ink-2);font-size:1rem}
+  .form-status:empty{display:none}
+  .form-status{border-radius:9px;padding:0.9rem 1.1rem;font-weight:700}
+  .form-status.is-ok{background:var(--green);color:var(--on-green)}
+  .form-status.is-err{background:var(--amber-bg);color:var(--amber-ink)}
+  .btn[disabled]{opacity:.7;cursor:progress}
+</style>
+
+<script>
+  type Messages = Record<string, string> & { fields: Record<string, string> };
+  type Turnstile = { reset: (el?: string | HTMLElement) => void };
+
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  if (form) {
+    const m: Messages = JSON.parse(form.dataset.messages ?? "{}");
+    const status = document.getElementById("form-status") as HTMLElement;
+    const send = document.getElementById("f-send") as HTMLButtonElement;
+    const message = document.getElementById("f-message") as HTMLTextAreaElement;
+    const fieldNames = ["name", "email", "site", "message"];
+
+    const show = (key: string, ok = false) => {
+      status.textContent = m[key] ?? m.server;
+      status.classList.toggle("is-ok", ok);
+      status.classList.toggle("is-err", !ok);
+    };
+    const clearErrors = () => {
+      fieldNames.forEach((n) => {
+        document.getElementById("f-" + n)?.removeAttribute("aria-invalid");
+        const e = document.getElementById("e-" + n);
+        if (e) {
+          e.hidden = true;
+          e.textContent = "";
+        }
+      });
+    };
+    const markInvalid = (fields: string[]) => {
+      let first: HTMLElement | null = null;
+      fields.forEach((n) => {
+        const input = fieldNames.includes(n) ? document.getElementById("f-" + n) : null;
+        const e = document.getElementById("e-" + n);
+        if (!input || !e) return;
+        input.setAttribute("aria-invalid", "true");
+        e.textContent = m.fields[n] ?? "";
+        e.hidden = false;
+        first ??= input;
+      });
+      (first as HTMLElement | null)?.focus();
+    };
+    const resetCaptcha = () => {
+      const ts = (window as unknown as { turnstile?: Turnstile }).turnstile;
+      try {
+        ts?.reset();
+      } catch (e) {}
+    };
+
+    // "Dites-le avec vos mots": append the chip's words to the message.
+    form.querySelectorAll<HTMLButtonElement>(".chip").forEach((c) =>
+      c.addEventListener("click", () => {
+        message.value = (message.value ? message.value.replace(/\s*$/, " ") : "") + c.textContent + ". ";
+        message.focus();
+      }),
+    );
+
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      clearErrors();
+      status.textContent = "";
+      send.disabled = true;
+      send.textContent = m.sending;
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        let data: { ok?: boolean; error?: string; fields?: string[] } = {};
+        try {
+          data = await res.json();
+        } catch (e) {}
+        if (res.ok && data.ok) {
+          form.reset();
+          (document.getElementById("f-situation") as HTMLInputElement).value = "";
+          resetCaptcha();
+          show("ok", true);
+        } else {
+          const err = data.error ?? (res.status === 413 ? "too_large" : res.status === 429 ? "rate_limited" : "server");
+          show(err);
+          if (err === "invalid") markInvalid(data.fields ?? []);
+          if (err === "captcha") resetCaptcha();
+        }
+      } catch (e) {
+        show("network");
+      } finally {
+        send.disabled = false;
+        send.textContent = m.send;
+      }
+    });
+
+    // No-JS path: the server redirected back here with ?contact=ok|error.
+    const result = new URLSearchParams(location.search).get("contact");
+    if (result === "ok" || result === "error") {
+      show(result, result === "ok");
+      try {
+        const url = new URL(location.href);
+        url.searchParams.delete("contact");
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+      } catch (e) {}
+    }
+  }
+</script>

@@ -1,0 +1,100 @@
+---
+import type { Dict } from "../i18n/fr";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+const t = dict.footer;
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-line">{t.line1}</p>
+    <p class="footer-line">{t.line2}</p>
+    <p
+      class="footer-line fmeasure"
+      id="fmeasure"
+      data-none={t.none}
+      data-unmeasurable={t.unmeasurable}
+      data-units={JSON.stringify(t.units)}
+    >
+      <span>{t.measured}</span> <span id="m-size">…</span> · <span id="m-req">…</span> <span>{t.requests}</span> · <span
+        id="m-third">…</span
+      > <span>{t.thirdParty}</span> · <span id="m-time">…</span>
+      <button type="button" class="linkbtn" id="recheck">{t.recheck}</button>
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer.site-footer{margin-top:4rem;border-top:1px solid var(--line);background:var(--surface)}
+  footer.site-footer .wrap{padding-top:1.5rem;padding-bottom:2rem;display:grid;gap:0.5rem}
+  .footer-line{margin:0;color:var(--ink-2)}
+  .fmeasure{font-size:.92rem}
+  .linkbtn{all:unset;cursor:pointer;color:var(--green);text-decoration:underline;text-underline-offset:.15em}
+  .linkbtn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+</style>
+
+<script>
+  // Honest measurement with the Performance API. Never fakes a number.
+  const box = document.getElementById("fmeasure");
+  if (box) {
+    const unmeas = box.dataset.unmeasurable ?? "";
+    const none = box.dataset.none ?? "";
+    const units: string[] = JSON.parse(box.dataset.units ?? "[]");
+    const els = ["m-size", "m-req", "m-third", "m-time"].map((id) => document.getElementById(id) as HTMLElement);
+    const [sizeEl, reqEl, thirdEl, timeEl] = els;
+
+    const fmtBytes = (n: number) => {
+      if (!n || n <= 0) return null;
+      if (n < 1024) return Math.round(n) + " " + units[0];
+      if (n < 1048576) return (n / 1024).toFixed(1) + " " + units[1];
+      return (n / 1048576).toFixed(2) + " " + units[2];
+    };
+
+    const measure = () => {
+      try {
+        const resources = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
+        const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+        reqEl.textContent = String(resources.length + 1);
+        let total = 0;
+        let seen = false;
+        if (nav && nav.transferSize > 0) {
+          total += nav.transferSize;
+          seen = true;
+        }
+        resources.forEach((r) => {
+          if (r.transferSize > 0) {
+            total += r.transferSize;
+            seen = true;
+          }
+        });
+        sizeEl.textContent = (seen ? fmtBytes(total) : null) ?? unmeas;
+        try {
+          const third = new Set<string>();
+          resources.forEach((r) => {
+            try {
+              const u = new URL(r.name, location.href);
+              if ((u.protocol === "http:" || u.protocol === "https:") && u.hostname !== location.hostname) third.add(u.hostname);
+            } catch (e) {}
+          });
+          thirdEl.textContent = third.size === 0 ? none : String(third.size);
+        } catch (e) {
+          thirdEl.textContent = unmeas;
+        }
+        let ms: number | null = null;
+        if (nav && nav.loadEventEnd > 0) ms = nav.loadEventEnd;
+        else if (nav && nav.duration > 0) ms = nav.duration;
+        timeEl.textContent = ms !== null ? (ms / 1000).toFixed(2) + " s" : unmeas;
+      } catch (e) {
+        els.forEach((el) => (el.textContent = unmeas));
+      }
+    };
+
+    document.getElementById("recheck")?.addEventListener("click", measure);
+    if (document.readyState === "complete") measure();
+    else addEventListener("load", () => setTimeout(measure, 0));
+  }
+</script>
