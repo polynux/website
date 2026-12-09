@@ -28,26 +28,81 @@ const doors = [
 </div>
 
 <style>
-  .askh{font-size:clamp(1.3rem,2.4vw,1.6rem);margin:1.6rem 0 0}
-  .doors{display:grid;grid-template-columns:1fr;gap:0.75rem;margin:.8rem 0 0}
-  .door{
-    font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer;min-height:56px;
-    border-radius:12px;padding:0.9rem 1.1rem;background:var(--surface);color:var(--ink);
-    border:2px solid var(--ink);transition:background-color 160ms ease-out,color 160ms ease-out,border-color 160ms ease-out;
-    text-align:left;display:flex;align-items:center;justify-content:space-between;
+  .askh {
+    font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+    margin: 1.6rem 0 0;
   }
-  .door::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:1rem;flex:none}
-  .door:hover{border-color:var(--green);color:var(--green)}
-  .door[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .door-amber[aria-pressed="true"]{background:var(--amber-ink);border-color:var(--amber-ink);color:#fff}
-  :global(html[data-theme="dark"]) .door[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-  .case-result{
-    margin-top:.8rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:1.25rem;max-width:70ch;
+  .doors {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin: 0.8rem 0 0;
   }
-  .case-result :global(p){margin:0 0 0.6rem}
-  .case-result :global(.price){font-weight:700}
-  .case-result :global(.case-cta){font-weight:700}
+  .door {
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    min-height: 56px;
+    border-radius: 12px;
+    padding: 0.9rem 1.1rem;
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out,
+      border-color 160ms ease-out;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .door::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    margin-left: 1rem;
+    flex: none;
+  }
+  .door:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .door[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .door-amber[aria-pressed="true"] {
+    background: var(--amber-ink);
+    border-color: var(--amber-ink);
+    color: #fff;
+  }
+  :global(html[data-theme="dark"]) .door[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .case-result {
+    margin-top: 0.8rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    max-width: 70ch;
+  }
+  .case-result :global(p) {
+    margin: 0 0 0.6rem;
+  }
+  .case-result :global(.price) {
+    font-weight: 700;
+  }
+  .case-result :global(.case-cta) {
+    font-weight: 700;
+  }
 </style>
 
 <script>

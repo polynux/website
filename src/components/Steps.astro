@@ -27,12 +27,38 @@ const { dict } = Astro.props;
 </section>
 
 <style>
-  .steps{list-style:none;counter-reset:step;margin:1.5rem 0 0;padding:0;display:grid;gap:1rem}
-  @media(min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .steps li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;counter-increment:step}
-  .steps li::before{
-    content:counter(step);display:inline-flex;align-items:center;justify-content:center;
-    width:2.25rem;height:2.25rem;border-radius:50%;background:var(--green);color:var(--on-green);
-    font-family:var(--font-display);font-weight:800;margin-bottom:0.6rem;
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 760px) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .steps li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--on-green);
+    font-family: var(--font-display);
+    font-weight: 800;
+    margin-bottom: 0.6rem;
   }
 </style>

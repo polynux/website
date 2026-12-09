@@ -5,42 +5,66 @@ formulaire de contact (`POST /api/contact`) et tient un journal de visites
 sans cookie ni JavaScript. Il écoute sur `127.0.0.1:8080`, derrière le
 reverse proxy existant.
 
+## Configuration
+
+Toute la configuration tient dans un fichier, `polynux.env`, à la racine du
+dépôt (ignoré par git, il contient les secrets). Le modèle commenté est
+`polynux.env.example` :
+
+- **site** (intégré au build, public) : clé de site Turnstile, Plausible,
+  informations des mentions légales (`PUBLIC_LEGAL_*`) ;
+- **serveur** (copié dans `/etc/polynux-site.env` sur le VPS) : secret
+  Turnstile, SMTP Proton, destinataire, statistiques ;
+- **déploiement** : hôte, port et utilisateur SSH du VPS, architecture.
+
+```sh
+cp polynux.env.example polynux.env && chmod 600 polynux.env   # puis remplir
+```
+
+## Vérifier
+
+```sh
+pnpm check     # Prettier, astro check, gofmt, go vet, tests Go, syntaxe des scripts
+```
+
 ## Construire
 
-Sur la machine de développement, à la racine du dépôt :
-
 ```sh
-pnpm install && pnpm build          # produit dist/
-cd server && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o ../polynux-site .
+scripts/build.sh            # lit polynux.env, produit release/polynux-site.tar.gz
 ```
 
-Les variables publiques Astro (`PUBLIC_TURNSTILE_SITEKEY`,
-`PUBLIC_PLAUSIBLE_SRC`, `PUBLIC_PLAUSIBLE_DOMAIN`) se passent au moment de
-`pnpm build`.
+Le script vérifie d'abord que la configuration est cohérente (clé de site
+Turnstile sans secret, ou l'inverse, etc.), lance `pnpm check`, construit le
+site et le binaire Linux, puis range dans la release le binaire, `dist/`,
+l'unité systemd, `install.sh` et le fichier d'environnement du serveur (mode
+0600). Il refuse de produire une release tant que les mentions légales sont
+incomplètes ; `ALLOW_INCOMPLETE_LEGAL=1` passe outre, `SKIP_CHECK=1` saute les
+vérifications. La release contient les secrets du serveur : ne la partagez pas.
 
-## Installer sur le VPS
+## Déployer
 
 ```sh
-# une seule fois : créer le dossier du site, à votre nom pour que rsync puisse y écrire
-ssh vps 'sudo install -d -o "$USER" -m 0755 /srv/polynux-site'
-
-scp polynux-site deploy/polynux-site.service deploy/polynux-site.env.example vps:/tmp/
-rsync -a --delete dist/ vps:/srv/polynux-site/dist/
-
-# sur le VPS, en root
-install -m 0755 /tmp/polynux-site /usr/local/bin/polynux-site
-install -m 0644 /tmp/polynux-site.service /etc/systemd/system/polynux-site.service
-install -m 0600 /tmp/polynux-site.env.example /etc/polynux-site.env   # puis remplir les secrets
-systemctl daemon-reload
-systemctl enable --now polynux-site
-journalctl -u polynux-site -f                                          # journaux
+scripts/deploy.sh           # construit, envoie et installe sur le VPS (DEPLOY_* de polynux.env)
+SKIP_BUILD=1 scripts/deploy.sh   # renvoie la dernière release sans reconstruire
 ```
 
-systemd crée lui-même `/var/lib/polynux-site` (`StateDirectory`), où sont rangés
-les messages du formulaire et les statistiques.
+`deploy.sh` envoie l'archive dans un dossier temporaire privé du VPS, puis
+lance `sudo ./polynux-site/install.sh` (votre mot de passe sudo est demandé)
+et efface le dossier. `install.sh` peut aussi se lancer à la main sur le VPS :
 
-Pour une mise à jour : recopier `dist/` et/ou le binaire, puis
-`systemctl restart polynux-site`.
+```sh
+tar xzf polynux-site.tar.gz && sudo ./polynux-site/install.sh
+```
+
+Il installe le binaire dans `/usr/local/bin`, remplace `/srv/polynux-site/dist`
+d'un seul coup (copie à côté puis échange, jamais de site à moitié copié),
+installe l'unité et `/etc/polynux-site.env`, redémarre le service et vérifie
+qu'il répond. systemd crée lui-même `/var/lib/polynux-site` (`StateDirectory`),
+où sont rangés les messages du formulaire et les statistiques.
+
+```sh
+journalctl -u polynux-site -f        # journaux du service
+```
 
 ## Reverse proxy (Caddy)
 
@@ -53,7 +77,7 @@ www.polynux.dev {
 }
 ```
 
-Avec `TRUST_PROXY=1` dans `/etc/polynux-site.env`, l'IP du visiteur est lue
+Avec `TRUST_PROXY=1` (valeur par défaut de `polynux.env`), l'IP du visiteur est lue
 dans le premier `X-Forwarded-For`. Caddy remplace cet en-tête par l'IP réelle
 du client (il ignore celui envoyé par le client), donc il n'est pas falsifiable.
 Ne mettez pas `TRUST_PROXY=1` si le binaire est exposé directement.
@@ -100,7 +124,7 @@ curl -i -H 'Accept: application/json' \
 ls /tmp/polynux-data/contact/
 ```
 
-Tests : `cd server && go vet ./... && go test -race ./...`.
+Tests : `pnpm check`.
 
 ## À faire
 

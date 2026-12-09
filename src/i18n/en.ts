@@ -86,10 +86,22 @@ export const en: Dict = {
   servH: "What I do",
   servLede: "Starting prices, shown upfront. Every site is different: I send a quote after a first conversation.",
   services: [
-    { t: "Audit", d: "Security, versions, mobile, search, cookies and GDPR: a clear report in plain language.", p: "from €150" },
+    {
+      t: "Audit",
+      d: "Security, versions, mobile, search, cookies and GDPR: a clear report in plain language.",
+      p: "from €150",
+    },
     { t: "Repairs", d: "Checkout stuck, blank page, silent form: I find the cause and fix it.", p: "€60 per hour" },
-    { t: "Monthly maintenance", d: "Updates, backups, monitoring and small improvements, every month.", p: "from €40 / month" },
-    { t: "New or custom site", d: "Showcase site, shop, PrestaShop module, WordPress plugin, Laravel app.", p: "on quote, €400 / day" },
+    {
+      t: "Monthly maintenance",
+      d: "Updates, backups, monitoring and small improvements, every month.",
+      p: "from €40 / month",
+    },
+    {
+      t: "New or custom site",
+      d: "Showcase site, shop, PrestaShop module, WordPress plugin, Laravel app.",
+      p: "on quote, €400 / day",
+    },
     { t: "Hosting", d: "We pick the host together, I configure the account, domain, DNS and email.", p: "at setup" },
     { t: "Migrations", d: "PrestaShop 1.6 to 8, a new PHP version, a new host, without breakage.", p: "on quote" },
   ],
@@ -124,20 +136,30 @@ export const en: Dict = {
   steps: [
     { t: "You write to me", d: "Tell me about your website in two sentences, no technical words needed." },
     { t: "I look at your website", d: "I audit it: what is broken, what might break, what it costs to put it right." },
-    { t: "I take it over and I look after it", d: "Fix or build, then maintenance every month. You stop looking for someone." },
+    {
+      t: "I take it over and I look after it",
+      d: "Fix or build, then maintenance every month. You stop looking for someone.",
+    },
   ],
 
   ficheH: "The technical sheet",
   ficheL: "For agencies and recruiters: where I come from, what I can do, and my CV.",
   ficheP: "Background",
   timeline: [
-    { years: "2022–2026", org: "BM-Services", text: "web agency in La Canourgue: WordPress and PrestaShop themes and modules, internal tools, hosting servers, one month as interim network administrator." },
+    {
+      years: "2022–2026",
+      org: "BM-Services",
+      text: "web agency in La Canourgue: WordPress and PrestaShop themes and modules, internal tools, hosting servers, one month as interim network administrator.",
+    },
     { years: "2022", org: "OpenClassrooms", text: "web developer work-study programme." },
     { years: "2019–2021", org: "EPITA", text: "computer engineering school." },
   ],
   ficheS: "What I take on",
   matrix: [
-    { t: "The page and the code", d: "WordPress, PrestaShop, custom PHP and JavaScript, Laravel; PrestaShop 1.6 to 8 migrations." },
+    {
+      t: "The page and the code",
+      d: "WordPress, PrestaShop, custom PHP and JavaScript, Laravel; PrestaShop 1.6 to 8 migrations.",
+    },
     { t: "Hosting", d: "VPS, Docker, Proxmox, OPNsense: a healthy, monitored server." },
     { t: "Domain and email", d: "DNS, certificates, mail: names that resolve." },
     { t: "Maintenance and backups", d: "Updates, Borg, monitoring, security, SEO, mobile and GDPR audits." },
@@ -145,11 +167,27 @@ export const en: Dict = {
   ficheST: "Subcontracting for agencies: takeovers, maintenance, development, €400 / day.",
   projH: "What I build for myself",
   projects: [
-    { name: "staging", desc: "Creates a test copy of a client site in one command, to try things without touching the real one.", tag: "Go" },
-    { name: "tarteauxmyrtilles", desc: "A lightweight, GDPR-compliant cookie banner, used on client sites.", tag: "JavaScript" },
-    { name: "platypus-launcher", desc: "A game launcher for Linux, with Steam, Epic, GOG and Amazon plugins.", tag: "Go" },
+    {
+      name: "staging",
+      desc: "Creates a test copy of a client site in one command, to try things without touching the real one.",
+      tag: "Go",
+    },
+    {
+      name: "tarteauxmyrtilles",
+      desc: "A lightweight, GDPR-compliant cookie banner, used on client sites.",
+      tag: "JavaScript",
+    },
+    {
+      name: "platypus-launcher",
+      desc: "A game launcher for Linux, with Steam, Epic, GOG and Amazon plugins.",
+      tag: "Go",
+    },
     { name: "jellyfin-lite · plex-lite", desc: "Native apps that bring an old iPad back to life.", tag: "Objective-C" },
-    { name: "Homelab", desc: "Proxmox cluster, OPNsense firewall, Pi-hole, Docker, Borg backups: where I try things before doing them for you.", tag: "Infra" },
+    {
+      name: "Homelab",
+      desc: "Proxmox cluster, OPNsense firewall, Pi-hole, Docker, Borg backups: where I try things before doing them for you.",
+      tag: "Infra",
+    },
   ],
   cvBtn: "Download my CV (PDF)",
   missionBtn: "Offer me a project",
@@ -165,7 +203,11 @@ export const en: Dict = {
     sitePh: "https://yoursite.fr",
     siteHint: "If you already have one, even a broken one.",
     chipsL: "Say it in your own words:",
-    chips: ["The shop has stopped selling", "I haven’t heard from my site in a while", "I don’t know, it’s acting weird"],
+    chips: [
+      "The shop has stopped selling",
+      "I haven’t heard from my site in a while",
+      "I don’t know, it’s acting weird",
+    ],
     message: "Your need",
     messagePh: "My website has shown an error since…",
     honeypot: "Leave this field empty",
@@ -200,6 +242,45 @@ export const en: Dict = {
     none: "none",
     unmeasurable: "not measurable here",
     recheck: "re-check",
+    legalLink: "Legal notice",
     units: ["B", "KB", "MB"],
+  },
+  legal: {
+    path: "/en/legal-notice/",
+    metaTitle: "Legal notice — Polynux Développement",
+    metaDescription: "Legal notice and personal data for the polynux.dev website.",
+    h1: "Legal notice",
+    back: "Back to the homepage",
+    todo: "to be completed",
+    publisherH: "Publisher",
+    publisherLead:
+      "This site is published by Guillaume Dorce, sole trader (French micro-enterprise), trading as Polynux Développement.",
+    address: "Address",
+    siret: "SIRET",
+    phone: "Phone",
+    email: "E-mail",
+    vat: "VAT not applicable, art. 293 B of the French General Tax Code.",
+    directorH: "Publication director",
+    director: "Guillaume Dorce.",
+    hostH: "Hosting",
+    hostLead: "The site is served from a virtual server rented from:",
+    dataH: "Personal data",
+    dataContactH: "Contact form",
+    dataContact:
+      "When you write to me, I receive your name, your e-mail address, your website address if you give it, your message, and the IP address and browser used to send it. This data is used only to answer your request and to prepare a possible quote. It is stored on the site’s server, in the European Union, and reaches me by e-mail through Proton Mail (Proton AG, Switzerland, a country the European Commission recognises as providing adequate protection). I keep it for three years after our last exchange, then delete it.",
+    dataCaptchaH: "Protection against robots",
+    dataCaptcha:
+      "The form uses Cloudflare Turnstile (Cloudflare, Inc., United States) to check that a person is filling it in. To do so, Cloudflare receives technical information about your browser. Cloudflare takes part in the EU–US Data Privacy Framework.",
+    dataStatsH: "Audience measurement",
+    dataStats:
+      "The server counts page views without cookies. Your IP address is never recorded: an anonymous identifier, recomputed every day, is only used to count unique visitors. If your browser sends a “Do Not Track” or “Global Privacy Control” signal, the visit is not counted. A self-hosted Plausible instance, also cookie-free, may complement these statistics.",
+    dataStorageH: "Cookies and local storage",
+    dataStorage:
+      "The site sets no cookies. Your browser only keeps, on its side, your dark theme choice and whether the welcome animation has already played. Nothing is sent.",
+    rightsH: "Your rights",
+    rights:
+      "You can ask to access, correct or erase your data, or object to its processing, by writing to contact@polynux.dev. If you believe your rights are not respected, you can complain to the CNIL, the French data protection authority (cnil.fr).",
+    ipH: "Intellectual property",
+    ip: "The texts and visuals of this site belong to Guillaume Dorce. The Archivo, Atkinson Hyperlegible and Schibsted Grotesk fonts are distributed under the SIL Open Font License.",
   },
 };

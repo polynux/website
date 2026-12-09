@@ -27,3 +27,7 @@ pnpm-debug.log*
 /polynux-site
 /server/polynux-site
 /data/
+
+# Local configuration (secrets) and release archives
+polynux.env
+/release/

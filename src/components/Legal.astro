@@ -1,0 +1,159 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { fr } from "../i18n/fr";
+import { en } from "../i18n/en";
+import { legalIdentity as id } from "../data/legal";
+
+interface Props {
+  lang: "fr" | "en";
+}
+
+const { lang } = Astro.props;
+const dict = lang === "en" ? en : fr;
+const t = dict.legal;
+const home = lang === "en" ? "/en/" : "/";
+---
+
+<Layout
+  lang={lang}
+  dict={dict}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  pathFr={fr.legal.path}
+  pathEn={en.legal.path}
+>
+  <a class="skip" href="#contenu">{dict.skip}</a>
+  <Header lang={lang} dict={dict} homeHref={home} hrefFr={fr.legal.path} hrefEn={en.legal.path} />
+  <main id="contenu">
+    <div class="wrap legal">
+      <p class="back"><a href={home}>{t.back}</a></p>
+      <h1>{t.h1}</h1>
+
+      <h2>{t.publisherH}</h2>
+      <p>{t.publisherLead}</p>
+      <dl>
+        <dt>{t.address}</dt><dd>
+          {
+            id.address ?? (
+              <span class="todo" data-legal-todo>
+                {t.todo}
+              </span>
+            )
+          }
+        </dd>
+        <dt>{t.siret}</dt><dd>
+          {
+            id.siret ?? (
+              <span class="todo" data-legal-todo>
+                {t.todo}
+              </span>
+            )
+          }
+        </dd>
+        <dt>{t.phone}</dt><dd>
+          {
+            id.phone ?? (
+              <span class="todo" data-legal-todo>
+                {t.todo}
+              </span>
+            )
+          }
+        </dd>
+        <dt>{t.email}</dt><dd><a href="mailto:contact@polynux.dev">contact@polynux.dev</a></dd>
+      </dl>
+      <p>{t.vat}</p>
+
+      <h2>{t.directorH}</h2>
+      <p>{t.director}</p>
+
+      <h2>{t.hostH}</h2>
+      <p>{t.hostLead}</p>
+      <p>
+        {
+          id.hostName ?? (
+            <span class="todo" data-legal-todo>
+              {t.todo}
+            </span>
+          )
+        }<br />
+        {
+          id.hostAddress ?? (
+            <span class="todo" data-legal-todo>
+              {t.todo}
+            </span>
+          )
+        }
+      </p>
+
+      <h2>{t.dataH}</h2>
+      <h3>{t.dataContactH}</h3>
+      <p>{t.dataContact}</p>
+      <h3>{t.dataCaptchaH}</h3>
+      <p>{t.dataCaptcha}</p>
+      <h3>{t.dataStatsH}</h3>
+      <p>{t.dataStats}</p>
+      <h3>{t.dataStorageH}</h3>
+      <p>{t.dataStorage}</p>
+      <h3>{t.rightsH}</h3>
+      <p>{t.rights}</p>
+
+      <h2>{t.ipH}</h2>
+      <p>{t.ip}</p>
+    </div>
+  </main>
+  <Footer dict={dict} />
+</Layout>
+
+<style>
+  .legal {
+    max-width: calc(70ch + 4rem);
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .legal h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    margin: 0.5rem 0 1rem;
+  }
+  .legal h2 {
+    margin: 2.75rem 0 0.6rem;
+  }
+  .legal h3 {
+    font-size: 1.15rem;
+    margin: 1.6rem 0 0.35rem;
+  }
+  .legal p {
+    color: var(--ink);
+  }
+  .legal dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .legal dt {
+    font-weight: 700;
+  }
+  .legal dd {
+    margin: 0;
+  }
+  .back a {
+    font-weight: 700;
+  }
+  .todo {
+    background: var(--amber-bg);
+    color: var(--amber-ink);
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 0.05rem 0.45rem;
+  }
+  @media (max-width: 520px) {
+    .legal dl {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+    .legal dd {
+      margin-bottom: 0.6rem;
+    }
+  }
+</style>

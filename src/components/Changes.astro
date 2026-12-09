@@ -17,7 +17,14 @@ const { dict } = Astro.props;
           <div class="fx">
             <span class="fb">{f.a}</span>
             <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true">
-              <path d="M1 7h18M14 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M1 7h18M14 2l5 5-5 5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
             </svg>
             <span class="ff">{f.b}</span>
           </div>
@@ -28,11 +35,38 @@ const { dict } = Astro.props;
 </section>
 
 <style>
-  .card.fxs{gap:0;padding:.3rem 1.4rem}
-  .fx{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:1rem;align-items:center;padding:.95rem 0;border-bottom:1px solid var(--line)}
-  .fx:last-child{border-bottom:0}
-  .fx svg{color:var(--ink-2)}
-  .fb{color:var(--ink-2)}
-  .ff{font-weight:700;color:var(--green)}
-  @media(max-width:640px){.fx{grid-template-columns:1fr;gap:.2rem}.fx svg{transform:rotate(90deg)}}
+  .card.fxs {
+    gap: 0;
+    padding: 0.3rem 1.4rem;
+  }
+  .fx {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .fx:last-child {
+    border-bottom: 0;
+  }
+  .fx svg {
+    color: var(--ink-2);
+  }
+  .fb {
+    color: var(--ink-2);
+  }
+  .ff {
+    font-weight: 700;
+    color: var(--green);
+  }
+  @media (max-width: 640px) {
+    .fx {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+    .fx svg {
+      transform: rotate(90deg);
+    }
+  }
 </style>

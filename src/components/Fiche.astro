@@ -66,29 +66,119 @@ const { dict } = Astro.props;
 </section>
 
 <style>
-  .timeline{margin:0;border-top:2px solid var(--ink)}
-  .timeline div{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
-  .timeline dt{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink-2)}
-  .timeline dd{margin:0}
-  .card .timeline{border-top:0}
-  .card .timeline div:last-child{border-bottom:0}
-  .matrix{margin:0}
-  .matrix div{padding:.7rem 0;border-bottom:1px solid var(--line)}
-  .matrix div:last-child{border-bottom:0}
-  .matrix dt{font-family:var(--font-display);font-stretch:108%;font-weight:800}
-  .matrix dd{margin:.15rem 0 0;color:var(--ink-2)}
-  .sub2{font-weight:700;color:var(--ink)!important;margin-top:.6rem!important}
-  .projh{margin:2rem 0 .5rem;font-size:1.2rem}
-  .card .projh{margin:0 0 .3rem}
-  .projects{list-style:none;margin:0;padding:0}
-  .projects li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) auto;gap:.3rem 1rem;align-items:baseline;padding:.85rem 0;border-bottom:1px solid var(--line)}
-  .card .projects li:last-child{border-bottom:0}
-  .projects b{font-family:var(--font-display);font-stretch:108%}
-  .projects span{color:var(--ink-2)}
-  .projects em{font-style:normal;font-size:.9rem;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:0 .55rem}
-  .cvlinks{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
-  @media(max-width:640px){.projects li{grid-template-columns:1fr}.projects em{justify-self:start}.timeline div{grid-template-columns:1fr;gap:.2rem}}
-  .relay{margin-top:1.2rem;font-family:var(--font-display);font-stretch:108%;font-weight:800;font-size:1.25rem}
+  .timeline {
+    margin: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .timeline div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .timeline dt {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+  }
+  .timeline dd {
+    margin: 0;
+  }
+  .card .timeline {
+    border-top: 0;
+  }
+  .card .timeline div:last-child {
+    border-bottom: 0;
+  }
+  .matrix {
+    margin: 0;
+  }
+  .matrix div {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .matrix div:last-child {
+    border-bottom: 0;
+  }
+  .matrix dt {
+    font-family: var(--font-display);
+    font-stretch: 108%;
+    font-weight: 800;
+  }
+  .matrix dd {
+    margin: 0.15rem 0 0;
+    color: var(--ink-2);
+  }
+  .sub2 {
+    font-weight: 700;
+    color: var(--ink) !important;
+    margin-top: 0.6rem !important;
+  }
+  .projh {
+    margin: 2rem 0 0.5rem;
+    font-size: 1.2rem;
+  }
+  .card .projh {
+    margin: 0 0 0.3rem;
+  }
+  .projects {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .projects li {
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) auto;
+    gap: 0.3rem 1rem;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .card .projects li:last-child {
+    border-bottom: 0;
+  }
+  .projects b {
+    font-family: var(--font-display);
+    font-stretch: 108%;
+  }
+  .projects span {
+    color: var(--ink-2);
+  }
+  .projects em {
+    font-style: normal;
+    font-size: 0.9rem;
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0 0.55rem;
+  }
+  .cvlinks {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+  @media (max-width: 640px) {
+    .projects li {
+      grid-template-columns: 1fr;
+    }
+    .projects em {
+      justify-self: start;
+    }
+    .timeline div {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+  .relay {
+    margin-top: 1.2rem;
+    font-family: var(--font-display);
+    font-stretch: 108%;
+    font-weight: 800;
+    font-size: 1.25rem;
+  }
 </style>
 
 <script>

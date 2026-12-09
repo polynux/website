@@ -77,7 +77,10 @@ export const fr = {
   layers: [
     { name: "La page", desc: "Ce que vos clients voient : textes, images, boutique, formulaires." },
     { name: "Le code", desc: "WordPress, PrestaShop ou sur mesure, extensions et modules à jour." },
-    { name: "L'hébergement", desc: "Choisi avec vous, configuré par moi. Je ne suis pas un hébergeur : je règle ça avec vous." },
+    {
+      name: "L'hébergement",
+      desc: "Choisi avec vous, configuré par moi. Je ne suis pas un hébergeur : je règle ça avec vous.",
+    },
     { name: "Le domaine et les e-mails", desc: "Nom de domaine, DNS, certificat, adresses e-mail." },
     { name: "Les sauvegardes", desc: "Chiffrées, hors site, et testées." },
   ],
@@ -85,14 +88,39 @@ export const fr = {
   coupeEnd2: "Je m’occupe de tout.",
 
   servH: "Ce que je fais",
-  servLede: "Des prix de départ, affichés. Chaque site est différent : je vous envoie un devis après un premier échange.",
+  servLede:
+    "Des prix de départ, affichés. Chaque site est différent : je vous envoie un devis après un premier échange.",
   services: [
-    { t: "Audit", d: "Sécurité, versions, mobile, référencement, cookies et RGPD : un état des lieux clair, en français.", p: "dès 150 €" },
-    { t: "Dépannage", d: "Paiement qui bloque, page blanche, formulaire muet : je trouve la cause et je corrige.", p: "60 € de l’heure" },
-    { t: "Entretien mensuel", d: "Mises à jour, sauvegardes, surveillance et petites évolutions, chaque mois.", p: "dès 40 € / mois" },
-    { t: "Site neuf ou sur mesure", d: "Site vitrine, boutique, module PrestaShop, extension WordPress, application Laravel.", p: "sur devis, 400 € / jour" },
-    { t: "Hébergement", d: "On choisit l’hébergeur ensemble, je configure le compte, le domaine, le DNS et les e-mails.", p: "à la mise en place" },
-    { t: "Migrations", d: "PrestaShop 1.6 vers 8, nouvelle version de PHP, changement d’hébergeur, sans casse.", p: "sur devis" },
+    {
+      t: "Audit",
+      d: "Sécurité, versions, mobile, référencement, cookies et RGPD : un état des lieux clair, en français.",
+      p: "dès 150 €",
+    },
+    {
+      t: "Dépannage",
+      d: "Paiement qui bloque, page blanche, formulaire muet : je trouve la cause et je corrige.",
+      p: "60 € de l’heure",
+    },
+    {
+      t: "Entretien mensuel",
+      d: "Mises à jour, sauvegardes, surveillance et petites évolutions, chaque mois.",
+      p: "dès 40 € / mois",
+    },
+    {
+      t: "Site neuf ou sur mesure",
+      d: "Site vitrine, boutique, module PrestaShop, extension WordPress, application Laravel.",
+      p: "sur devis, 400 € / jour",
+    },
+    {
+      t: "Hébergement",
+      d: "On choisit l’hébergeur ensemble, je configure le compte, le domaine, le DNS et les e-mails.",
+      p: "à la mise en place",
+    },
+    {
+      t: "Migrations",
+      d: "PrestaShop 1.6 vers 8, nouvelle version de PHP, changement d’hébergeur, sans casse.",
+      p: "sur devis",
+    },
   ],
   tva: "TVA non applicable, art. 293 B du CGI.",
   learn: "Un logiciel que je n'ai jamais utilisé ? Je m'y mets.",
@@ -124,21 +152,34 @@ export const fr = {
   stepsH: "Comment ça commence",
   steps: [
     { t: "Vous m'écrivez", d: "Racontez-moi votre site en deux phrases, même sans les mots techniques." },
-    { t: "Je regarde votre site", d: "Je l'audite : ce qui casse, ce qui risque de casser, ce que ça coûte de le remettre d'aplomb." },
-    { t: "Je le reprends et je m'en occupe", d: "Réparation ou construction, puis entretien chaque mois. Vous ne cherchez plus personne." },
+    {
+      t: "Je regarde votre site",
+      d: "Je l'audite : ce qui casse, ce qui risque de casser, ce que ça coûte de le remettre d'aplomb.",
+    },
+    {
+      t: "Je le reprends et je m'en occupe",
+      d: "Réparation ou construction, puis entretien chaque mois. Vous ne cherchez plus personne.",
+    },
   ],
 
   ficheH: "La fiche technique",
   ficheL: "Pour les agences et les recruteurs : d’où je viens, ce que je sais faire, et mon CV.",
   ficheP: "Parcours",
   timeline: [
-    { years: "2022–2026", org: "BM-Services", text: "agence web à La Canourgue : thèmes et modules WordPress et PrestaShop, outils internes, serveurs d’hébergement, un mois d’intérim comme administrateur réseau." },
+    {
+      years: "2022–2026",
+      org: "BM-Services",
+      text: "agence web à La Canourgue : thèmes et modules WordPress et PrestaShop, outils internes, serveurs d’hébergement, un mois d’intérim comme administrateur réseau.",
+    },
     { years: "2022", org: "OpenClassrooms", text: "alternance développeur web." },
     { years: "2019–2021", org: "EPITA", text: "école d’ingénieur en informatique." },
   ],
   ficheS: "Ce que je prends en charge",
   matrix: [
-    { t: "La page et le code", d: "WordPress, PrestaShop, PHP et JavaScript sur mesure, Laravel ; migrations PrestaShop 1.6 vers 8." },
+    {
+      t: "La page et le code",
+      d: "WordPress, PrestaShop, PHP et JavaScript sur mesure, Laravel ; migrations PrestaShop 1.6 vers 8.",
+    },
     { t: "L’hébergement", d: "VPS, Docker, Proxmox, OPNsense : un serveur sain et suivi." },
     { t: "Le domaine et les e-mails", d: "DNS, certificats, messagerie : des noms qui répondent." },
     { t: "L’entretien et les sauvegardes", d: "Mises à jour, Borg, surveillance, audits sécurité, SEO, mobile, RGPD." },
@@ -146,11 +187,31 @@ export const fr = {
   ficheST: "Sous-traitance pour agences : reprise, maintenance, développement, 400 € / jour.",
   projH: "Ce que je construis pour moi",
   projects: [
-    { name: "staging", desc: "Crée en une commande une copie de test d’un site client, pour essayer sans toucher au vrai.", tag: "Go" },
-    { name: "tarteauxmyrtilles", desc: "Bandeau de cookies léger et conforme au RGPD, utilisé sur les sites clients.", tag: "JavaScript" },
-    { name: "platypus-launcher", desc: "Lanceur de jeux pour Linux, avec extensions Steam, Epic, GOG et Amazon.", tag: "Go" },
-    { name: "jellyfin-lite · plex-lite", desc: "Applications natives qui redonnent vie à un vieil iPad.", tag: "Objective-C" },
-    { name: "Homelab", desc: "Cluster Proxmox, pare-feu OPNsense, Pi-hole, Docker, sauvegardes Borg : là où j’essaie avant de le faire pour vous.", tag: "Infra" },
+    {
+      name: "staging",
+      desc: "Crée en une commande une copie de test d’un site client, pour essayer sans toucher au vrai.",
+      tag: "Go",
+    },
+    {
+      name: "tarteauxmyrtilles",
+      desc: "Bandeau de cookies léger et conforme au RGPD, utilisé sur les sites clients.",
+      tag: "JavaScript",
+    },
+    {
+      name: "platypus-launcher",
+      desc: "Lanceur de jeux pour Linux, avec extensions Steam, Epic, GOG et Amazon.",
+      tag: "Go",
+    },
+    {
+      name: "jellyfin-lite · plex-lite",
+      desc: "Applications natives qui redonnent vie à un vieil iPad.",
+      tag: "Objective-C",
+    },
+    {
+      name: "Homelab",
+      desc: "Cluster Proxmox, pare-feu OPNsense, Pi-hole, Docker, sauvegardes Borg : là où j’essaie avant de le faire pour vous.",
+      tag: "Infra",
+    },
   ],
   cvBtn: "Télécharger mon CV (PDF)",
   missionBtn: "Me proposer une mission",
@@ -201,7 +262,46 @@ export const fr = {
     none: "aucun",
     unmeasurable: "non mesurable ici",
     recheck: "revérifier",
+    legalLink: "Mentions légales",
     units: ["o", "Ko", "Mo"],
+  },
+  legal: {
+    path: "/mentions-legales/",
+    metaTitle: "Mentions légales — Polynux Développement",
+    metaDescription: "Mentions légales et données personnelles du site polynux.dev.",
+    h1: "Mentions légales",
+    back: "Retour à l’accueil",
+    todo: "à compléter",
+    publisherH: "Éditeur du site",
+    publisherLead:
+      "Ce site est édité par Guillaume Dorce, entrepreneur individuel (micro-entreprise), sous le nom commercial Polynux Développement.",
+    address: "Adresse",
+    siret: "SIRET",
+    phone: "Téléphone",
+    email: "E-mail",
+    vat: "TVA non applicable, art. 293 B du CGI.",
+    directorH: "Directeur de la publication",
+    director: "Guillaume Dorce.",
+    hostH: "Hébergement",
+    hostLead: "Le site est servi depuis un serveur virtuel loué à :",
+    dataH: "Données personnelles",
+    dataContactH: "Formulaire de contact",
+    dataContact:
+      "Quand vous m’écrivez, je reçois votre nom, votre adresse e-mail, l’adresse de votre site si vous la donnez, votre message, ainsi que l’adresse IP et le navigateur utilisés pour l’envoi. Ces données servent uniquement à répondre à votre demande et à préparer un éventuel devis. Elles sont enregistrées sur le serveur du site, dans l’Union européenne, et m’arrivent par e-mail via Proton Mail (Proton AG, Suisse, pays reconnu par la Commission européenne comme offrant une protection adéquate). Je les conserve trois ans après notre dernier échange, puis je les supprime.",
+    dataCaptchaH: "Protection contre les robots",
+    dataCaptcha:
+      "Le formulaire utilise Cloudflare Turnstile (Cloudflare, Inc., États-Unis) pour vérifier qu’il est rempli par une personne. Cloudflare reçoit pour cela des informations techniques sur votre navigateur. Cloudflare adhère au Data Privacy Framework UE–États-Unis.",
+    dataStatsH: "Mesure d’audience",
+    dataStats:
+      "Le serveur compte les pages vues sans cookie. Votre adresse IP n’est jamais enregistrée : un identifiant anonyme, recalculé chaque jour, sert seulement à compter les visiteurs uniques. Si votre navigateur envoie le signal « Do Not Track » ou « Global Privacy Control », la visite n’est pas comptée. Une instance Plausible hébergée par mes soins, elle aussi sans cookie, peut compléter ces statistiques.",
+    dataStorageH: "Cookies et stockage local",
+    dataStorage:
+      "Le site ne dépose aucun cookie. Votre navigateur garde seulement, de son côté, votre choix de thème sombre et le fait que l’animation d’accueil a déjà été jouée. Rien n’est transmis.",
+    rightsH: "Vos droits",
+    rights:
+      "Vous pouvez demander l’accès, la rectification ou l’effacement de vos données, ou vous opposer à leur traitement, en écrivant à contact@polynux.dev. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (cnil.fr).",
+    ipH: "Propriété intellectuelle",
+    ip: "Les textes et visuels de ce site appartiennent à Guillaume Dorce. Les polices Archivo, Atkinson Hyperlegible et Schibsted Grotesk sont distribuées sous licence SIL Open Font License.",
   },
 };
 

@@ -37,8 +37,10 @@ const en: typeof fr = {
     <header>
       <a class="brand" href="/" data-href>Guillaume Dorce <span>· Polynux Développement</span></a>
       <div class="lang" role="group" aria-label="Langue / Language">
-        <button type="button" aria-pressed="true" data-lang="fr">FR</button><button type="button" aria-pressed="false" data-lang="en"
-          >EN</button
+        <button type="button" aria-pressed="true" data-lang="fr">FR</button><button
+          type="button"
+          aria-pressed="false"
+          data-lang="en">EN</button
         >
       </div>
     </header>
@@ -47,8 +49,11 @@ const en: typeof fr = {
       <h1 class="fix" id="fix">{fr.fix}</h1>
       <p class="sub" data-i="sub">{fr.sub}</p>
       <div class="act">
-        <a class="btn" href="/" data-i="home" data-href>{fr.home}</a><a class="alt" href={fr.repHref} data-i="rep" id="rep"
-          >{fr.rep}</a
+        <a class="btn" href="/" data-i="home" data-href>{fr.home}</a><a
+          class="alt"
+          href={fr.repHref}
+          data-i="rep"
+          id="rep">{fr.rep}</a
         >
       </div>
     </main>
@@ -56,32 +61,154 @@ const en: typeof fr = {
 </html>
 
 <style is:global>
-  :root{--bg:#fff;--ink:#0c0f14;--ink-2:#4e5661;--ok:#0a8f5a;--ok-ink:#06784b;--hot:#d4382f;--mint:#e6f5ed;--g:clamp(16px,4vw,64px)}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:"Schibsted Grotesk Variable","Schibsted Grotesk",sans-serif;font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
-  ::selection{background:var(--ok);color:#fff}
-  a{color:inherit}
-  :focus-visible{outline:3px solid var(--ok);outline-offset:3px;border-radius:4px}
-  header{display:flex;justify-content:space-between;align-items:center;padding:20px var(--g)}
-  .brand{font-weight:800;text-decoration:none}
-  .brand span{font-weight:500;color:var(--ink-2)}
-  .lang{display:flex;border:1px solid #e1e4e2;border-radius:999px;padding:3px}
-  .lang button{all:unset;cursor:pointer;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.82rem;color:var(--ink-2)}
-  .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
-  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,6vh,64px) var(--g) clamp(48px,10vh,120px)}
-  .code{margin:0 0 12px;font-weight:800;color:var(--hot);font-variant-numeric:tabular-nums}
-  .fix{margin:0;font-weight:900;font-size:clamp(3.2rem,11vw,10rem);line-height:.92;letter-spacing:-.04em;max-width:12ch;cursor:default}
-  .fix .w{display:inline-block;white-space:nowrap}
-  .fix .ch{display:inline-block;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg)) scaleX(var(--sx,1));transition:transform .7s cubic-bezier(.16,1,.3,1),color .4s;will-change:transform}
-  .fix .ch.b{transition:transform .22s cubic-bezier(.3,1.4,.5,1),color .15s}
-  .fix .ch.k{color:var(--hot)}
-  .fix .dot{color:var(--ok)}
-  .sub{margin:clamp(24px,4vw,40px) 0 28px;max-width:46ch;font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--ink-2)}
-  .act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
-  .btn{display:inline-flex;background:var(--ok);color:#fff;font-weight:700;padding:.9em 1.35em;border-radius:10px;text-decoration:none}
-  .btn:hover{background:var(--ok-ink)}
-  .alt{font-weight:700;text-underline-offset:.25em}
-  @media (prefers-reduced-motion:reduce){.fix .ch{transition:none!important}}
+  :root {
+    --bg: #fff;
+    --ink: #0c0f14;
+    --ink-2: #4e5661;
+    --ok: #0a8f5a;
+    --ok-ink: #06784b;
+    --hot: #d4382f;
+    --mint: #e6f5ed;
+    --g: clamp(16px, 4vw, 64px);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Schibsted Grotesk Variable", "Schibsted Grotesk", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--ok);
+    color: #fff;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ok);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px var(--g);
+  }
+  .brand {
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .brand span {
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .lang {
+    display: flex;
+    border: 1px solid #e1e4e2;
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .lang button {
+    all: unset;
+    cursor: pointer;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--ink-2);
+  }
+  .lang button[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(24px, 6vh, 64px) var(--g) clamp(48px, 10vh, 120px);
+  }
+  .code {
+    margin: 0 0 12px;
+    font-weight: 800;
+    color: var(--hot);
+    font-variant-numeric: tabular-nums;
+  }
+  .fix {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(3.2rem, 11vw, 10rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    max-width: 12ch;
+    cursor: default;
+  }
+  .fix .w {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .fix .ch {
+    display: inline-block;
+    transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r, 0deg)) scaleX(var(--sx, 1));
+    transition:
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.4s;
+    will-change: transform;
+  }
+  .fix .ch.b {
+    transition:
+      transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1),
+      color 0.15s;
+  }
+  .fix .ch.k {
+    color: var(--hot);
+  }
+  .fix .dot {
+    color: var(--ok);
+  }
+  .sub {
+    margin: clamp(24px, 4vw, 40px) 0 28px;
+    max-width: 46ch;
+    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    color: var(--ink-2);
+  }
+  .act {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    background: var(--ok);
+    color: #fff;
+    font-weight: 700;
+    padding: 0.9em 1.35em;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+  .btn:hover {
+    background: var(--ok-ink);
+  }
+  .alt {
+    font-weight: 700;
+    text-underline-offset: 0.25em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fix .ch {
+      transition: none !important;
+    }
+  }
 </style>
 
 <script>
@@ -153,7 +280,9 @@ const en: typeof fr = {
     const t = strings[lang];
     document.documentElement.lang = lang;
     document.title = t.title;
-    document.querySelectorAll("[data-lang]").forEach((x) => x.setAttribute("aria-pressed", String((x as HTMLElement).dataset.lang === lang)));
+    document
+      .querySelectorAll("[data-lang]")
+      .forEach((x) => x.setAttribute("aria-pressed", String((x as HTMLElement).dataset.lang === lang)));
     document.querySelectorAll<HTMLElement>("[data-i]").forEach((n) => (n.textContent = t[n.dataset.i ?? ""] ?? ""));
     document.querySelectorAll<HTMLAnchorElement>("[data-href]").forEach((a) => (a.href = t.homeHref));
     rep.href = t.repHref;
@@ -206,14 +335,17 @@ const en: typeof fr = {
     fix.addEventListener("pointerleave", () =>
       chars.forEach((s, i) => {
         clearTimeout(s._t);
-        s._t = window.setTimeout(() => {
-          s._t = 0;
-          settle(s);
-        }, 120 + i * 14);
+        s._t = window.setTimeout(
+          () => {
+            s._t = 0;
+            settle(s);
+          },
+          120 + i * 14,
+        );
       }),
     );
   }
-  document.querySelectorAll<HTMLElement>("[data-lang]").forEach((b) =>
-    b.addEventListener("click", () => setLang(b.dataset.lang === "en" ? "en" : "fr")),
-  );
+  document
+    .querySelectorAll<HTMLElement>("[data-lang]")
+    .forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang === "en" ? "en" : "fr")));
 </script>

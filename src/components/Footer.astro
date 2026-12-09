@@ -12,7 +12,7 @@ const t = dict.footer;
 <footer class="site-footer">
   <div class="wrap">
     <p class="footer-line">{t.line1}</p>
-    <p class="footer-line">{t.line2}</p>
+    <p class="footer-line">{t.line2} <a href={dict.legal.path}>{t.legalLink}</a></p>
     <p
       class="footer-line fmeasure"
       id="fmeasure"
@@ -20,21 +20,45 @@ const t = dict.footer;
       data-unmeasurable={t.unmeasurable}
       data-units={JSON.stringify(t.units)}
     >
-      <span>{t.measured}</span> <span id="m-size">…</span> · <span id="m-req">…</span> <span>{t.requests}</span> · <span
-        id="m-third">…</span
-      > <span>{t.thirdParty}</span> · <span id="m-time">…</span>
+      <span>{t.measured}</span>
+      <span id="m-size">…</span> · <span id="m-req">…</span>
+      <span>{t.requests}</span> · <span id="m-third">…</span>
+      <span>{t.thirdParty}</span> · <span id="m-time">…</span>
       <button type="button" class="linkbtn" id="recheck">{t.recheck}</button>
     </p>
   </div>
 </footer>
 
 <style>
-  footer.site-footer{margin-top:4rem;border-top:1px solid var(--line);background:var(--surface)}
-  footer.site-footer .wrap{padding-top:1.5rem;padding-bottom:2rem;display:grid;gap:0.5rem}
-  .footer-line{margin:0;color:var(--ink-2)}
-  .fmeasure{font-size:.92rem}
-  .linkbtn{all:unset;cursor:pointer;color:var(--green);text-decoration:underline;text-underline-offset:.15em}
-  .linkbtn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  footer.site-footer {
+    margin-top: 4rem;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  footer.site-footer .wrap {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .footer-line {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .fmeasure {
+    font-size: 0.92rem;
+  }
+  .linkbtn {
+    all: unset;
+    cursor: pointer;
+    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .linkbtn:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+  }
 </style>
 
 <script>
@@ -77,7 +101,8 @@ const t = dict.footer;
           resources.forEach((r) => {
             try {
               const u = new URL(r.name, location.href);
-              if ((u.protocol === "http:" || u.protocol === "https:") && u.hostname !== location.hostname) third.add(u.hostname);
+              if ((u.protocol === "http:" || u.protocol === "https:") && u.hostname !== location.hostname)
+                third.add(u.hostname);
             } catch (e) {}
           });
           thirdEl.textContent = third.size === 0 ? none : String(third.size);

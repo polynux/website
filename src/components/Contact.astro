@@ -18,10 +18,22 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
   </div>
   <div class="block-body">
     <p class="contact-mail"><a href="mailto:contact@polynux.dev">contact@polynux.dev</a></p>
-    {sitekey && <noscript><p class="nojs">{f.noJs}</p></noscript>}
+    {
+      sitekey && (
+        <noscript>
+          <p class="nojs">{f.noJs}</p>
+        </noscript>
+      )
+    }
     <p class="nojs-status is-ok" id="contact-ok">{f.status.ok}</p>
     <p class="nojs-status is-err" id="contact-erreur">{f.status.error}</p>
-    <form class="contact-form" id="contact-form" action="/api/contact" method="post" data-messages={JSON.stringify(messages)}>
+    <form
+      class="contact-form"
+      id="contact-form"
+      action="/api/contact"
+      method="post"
+      data-messages={JSON.stringify(messages)}
+    >
       <input type="hidden" name="lang" value={lang} />
       <input type="hidden" name="situation" id="f-situation" value="" />
       <div class="hp" inert>
@@ -30,12 +42,28 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
       </div>
       <div class="field">
         <label for="f-name">{f.name}</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name" />
+        <input
+          id="f-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          maxlength="120"
+          aria-describedby="e-name"
+        />
         <p class="field-error" id="e-name" hidden></p>
       </div>
       <div class="field">
         <label for="f-email">{f.email}</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="e-email" />
+        <input
+          id="f-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          maxlength="254"
+          aria-describedby="e-email"
+        />
         <p class="field-error" id="e-email" hidden></p>
       </div>
       <div class="field">
@@ -55,7 +83,15 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
       </div>
       <div class="field">
         <p class="chips-l" id="chips-l">{f.chipsL}</p>
-        <div class="chips" role="group" aria-labelledby="chips-l">{f.chips.map((c) => <button type="button" class="chip">{c}</button>)}</div>
+        <div class="chips" role="group" aria-labelledby="chips-l">
+          {
+            f.chips.map((c) => (
+              <button type="button" class="chip">
+                {c}
+              </button>
+            ))
+          }
+        </div>
         <label for="f-message">{f.message}</label>
         <textarea
           id="f-message"
@@ -79,42 +115,170 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
     </form>
   </div>
 </section>
-{sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+{sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
 
 <style>
-  .contact-mail{font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,5vw,2.4rem);word-break:break-all;margin:1rem 0}
-  .contact-mail a{color:var(--ink);text-decoration-color:var(--green)}
-  form.contact-form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;margin-top:1rem;max-width:70ch}
-  @media(min-width:960px){.block-body form.contact-form{max-width:none}}
-  .field{margin-bottom:1rem}
-  .field label{display:block;font-weight:700;margin-bottom:0.35rem}
-  .field input,.field textarea{
-    font:inherit;width:100%;border:2px solid var(--line);border-radius:9px;padding:0.7rem 0.9rem;
-    background:var(--surface);color:var(--ink);min-height:48px;
+  .contact-mail {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 5vw, 2.4rem);
+    word-break: break-all;
+    margin: 1rem 0;
   }
-  .field textarea{min-height:140px;resize:vertical}
-  .field input:focus,.field textarea:focus{border-color:var(--green);outline:3px solid var(--green);outline-offset:1px}
-  .field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--amber-ink)}
-  .field .hint{font-size:0.95rem;color:var(--ink-2);margin-top:0.25rem}
-  .field-error{margin:.35rem 0 0;font-size:.95rem;font-weight:700;color:var(--amber-ink)}
-  .field-error[hidden]{display:none}
-  .chips-l{margin:0 0 .4rem;font-weight:700}
-  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
-  .chip{font:inherit;font-size:.98rem;min-height:44px;padding:.45rem .9rem;border-radius:999px;border:2px solid var(--green);background:var(--surface);color:var(--green);cursor:pointer;font-weight:700}
-  .chip:hover{background:var(--green);color:var(--on-green)}
-  .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-  .cf-turnstile{margin-bottom:1.25rem;min-height:65px}
-  .turnstile-dev{border:2px dashed var(--line);border-radius:9px;padding:0.8rem 1rem;margin-bottom:1.25rem;color:var(--ink-2);font-size:1rem}
-  .nojs{border:2px solid var(--amber-ink);border-radius:9px;padding:.9rem 1.1rem;color:var(--amber-ink);font-weight:700}
-  .nojs-status{display:none;border-radius:9px;padding:0.9rem 1.1rem;font-weight:700;margin:0 0 1rem}
-  .nojs-status:target{display:block}
-  .nojs-status.is-ok{background:var(--green);color:var(--on-green)}
-  .nojs-status.is-err{background:var(--amber-bg);color:var(--amber-ink)}
-  .form-status:empty{display:none}
-  .form-status{border-radius:9px;padding:0.9rem 1.1rem;font-weight:700}
-  .form-status.is-ok{background:var(--green);color:var(--on-green)}
-  .form-status.is-err{background:var(--amber-bg);color:var(--amber-ink)}
-  .btn[disabled]{opacity:.7;cursor:progress}
+  .contact-mail a {
+    color: var(--ink);
+    text-decoration-color: var(--green);
+  }
+  form.contact-form {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-top: 1rem;
+    max-width: 70ch;
+  }
+  @media (min-width: 960px) {
+    .block-body form.contact-form {
+      max-width: none;
+    }
+  }
+  .field {
+    margin-bottom: 1rem;
+  }
+  .field label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  .field input,
+  .field textarea {
+    font: inherit;
+    width: 100%;
+    border: 2px solid var(--line);
+    border-radius: 9px;
+    padding: 0.7rem 0.9rem;
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 48px;
+  }
+  .field textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--green);
+    outline: 3px solid var(--green);
+    outline-offset: 1px;
+  }
+  .field input[aria-invalid="true"],
+  .field textarea[aria-invalid="true"] {
+    border-color: var(--amber-ink);
+  }
+  .field .hint {
+    font-size: 0.95rem;
+    color: var(--ink-2);
+    margin-top: 0.25rem;
+  }
+  .field-error {
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--amber-ink);
+  }
+  .field-error[hidden] {
+    display: none;
+  }
+  .chips-l {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+  .chip {
+    font: inherit;
+    font-size: 0.98rem;
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 2px solid var(--green);
+    background: var(--surface);
+    color: var(--green);
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .chip:hover {
+    background: var(--green);
+    color: var(--on-green);
+  }
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .cf-turnstile {
+    margin-bottom: 1.25rem;
+    min-height: 65px;
+  }
+  .turnstile-dev {
+    border: 2px dashed var(--line);
+    border-radius: 9px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.25rem;
+    color: var(--ink-2);
+    font-size: 1rem;
+  }
+  .nojs {
+    border: 2px solid var(--amber-ink);
+    border-radius: 9px;
+    padding: 0.9rem 1.1rem;
+    color: var(--amber-ink);
+    font-weight: 700;
+  }
+  .nojs-status {
+    display: none;
+    border-radius: 9px;
+    padding: 0.9rem 1.1rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+  }
+  .nojs-status:target {
+    display: block;
+  }
+  .nojs-status.is-ok {
+    background: var(--green);
+    color: var(--on-green);
+  }
+  .nojs-status.is-err {
+    background: var(--amber-bg);
+    color: var(--amber-ink);
+  }
+  .form-status:empty {
+    display: none;
+  }
+  .form-status {
+    border-radius: 9px;
+    padding: 0.9rem 1.1rem;
+    font-weight: 700;
+  }
+  .form-status.is-ok {
+    background: var(--green);
+    color: var(--on-green);
+  }
+  .form-status.is-err {
+    background: var(--amber-bg);
+    color: var(--amber-ink);
+  }
+  .btn[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
 </style>
 
 <script>
@@ -191,7 +355,7 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
         if (res.ok && data.ok) {
           form.reset();
           // Keep the situation in step with the door that is still pressed.
-          const pressed = document.querySelector<HTMLElement>(".door[aria-pressed=\"true\"]");
+          const pressed = document.querySelector<HTMLElement>('.door[aria-pressed="true"]');
           (document.getElementById("f-situation") as HTMLInputElement).value = pressed?.dataset.case ?? "";
           resetCaptcha();
           show("ok", true);
@@ -208,6 +372,5 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
         send.textContent = m.send;
       }
     });
-
   }
 </script>

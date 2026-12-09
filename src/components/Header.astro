@@ -4,19 +4,23 @@ import type { Dict } from "../i18n/fr";
 interface Props {
   lang: "fr" | "en";
   dict: Dict;
+  /** Where the wordmark and the FR/EN switch point (defaults: the homepage). */
+  homeHref?: string;
+  hrefFr?: string;
+  hrefEn?: string;
 }
 
-const { lang, dict } = Astro.props;
+const { lang, dict, homeHref = "#haut", hrefFr = "/", hrefEn = "/en/" } = Astro.props;
 ---
 
 <header class="site-header">
   <div class="wrap">
-    <p class="wordmark"><a href="#haut">{dict.wordmark}</a></p>
+    <p class="wordmark"><a href={homeHref}>{dict.wordmark}</a></p>
     <nav aria-label={dict.langLabel}>
       <div class="lang-switch">
-        <a href="/" hreflang="fr" lang="fr" aria-current={lang === "fr" ? "page" : undefined}>FR</a>
+        <a href={hrefFr} hreflang="fr" lang="fr" aria-current={lang === "fr" ? "page" : undefined}>FR</a>
         <span class="lang-sep" aria-hidden="true">·</span>
-        <a href="/en/" hreflang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
+        <a href={hrefEn} hreflang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
         <button type="button" class="theme" id="theme" aria-pressed="false" aria-label={dict.themeLabel}
           ><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"
             ><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" fill="currentColor"></path></svg
@@ -28,20 +32,70 @@ const { lang, dict } = Astro.props;
 </header>
 
 <style>
-  .site-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
-  .wordmark{font-size:1.05rem;margin:0}
-  .wordmark a{color:var(--ink);text-decoration:none}
-  .lang-switch{display:flex;gap:0.25rem;align-items:center}
-  .lang-switch a,.lang-switch button{
-    font:inherit;font-size:1rem;min-height:48px;min-width:48px;padding:0.5rem 0.8rem;
-    border:2px solid transparent;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
   }
-  .lang-switch a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-  .lang-switch a:hover{color:var(--ink)}
-  .lang-switch a[aria-current="page"],.lang-switch button[aria-pressed="true"]{border-color:var(--green);color:var(--green);font-weight:700}
-  .lang-sep{color:var(--ink-2)}
-  .theme{display:inline-flex;align-items:center;justify-content:center;margin-left:.25rem}
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 64px;
+  }
+  .wordmark {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+  .wordmark a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .lang-switch {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+  }
+  .lang-switch a,
+  .lang-switch button {
+    font: inherit;
+    font-size: 1rem;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0.5rem 0.8rem;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .lang-switch a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .lang-switch a:hover {
+    color: var(--ink);
+  }
+  .lang-switch a[aria-current="page"],
+  .lang-switch button[aria-pressed="true"] {
+    border-color: var(--green);
+    color: var(--green);
+    font-weight: 700;
+  }
+  .lang-sep {
+    color: var(--ink-2);
+  }
+  .theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0.25rem;
+  }
 </style>
 
 <script>

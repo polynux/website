@@ -27,7 +27,9 @@ const minis = [
             </div>
             <h3>{w.title}</h3>
             <p>{w.desc}</p>
-            <p class="wl"><span>{w.layers}</span></p>
+            <p class="wl">
+              <span>{w.layers}</span>
+            </p>
           </article>
         ))
       }
@@ -36,9 +38,32 @@ const minis = [
 </section>
 
 <style>
-  .card.work-card{padding:1.6rem}
-  .mini{display:flex;flex-direction:column;gap:3px;width:120px;margin-bottom:.8rem}
-  .mini i{display:block;height:12px;border-radius:4px;background:var(--line);opacity:.6}
-  .mini i.on{background:var(--green);opacity:1}
-  .wl{font-size:.95rem;font-weight:700;color:var(--ink)!important;margin-top:auto!important;padding-top:.5rem}
+  .card.work-card {
+    padding: 1.6rem;
+  }
+  .mini {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 120px;
+    margin-bottom: 0.8rem;
+  }
+  .mini i {
+    display: block;
+    height: 12px;
+    border-radius: 4px;
+    background: var(--line);
+    opacity: 0.6;
+  }
+  .mini i.on {
+    background: var(--green);
+    opacity: 1;
+  }
+  .wl {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink) !important;
+    margin-top: auto !important;
+    padding-top: 0.5rem;
+  }
 </style>
