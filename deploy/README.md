@@ -110,21 +110,26 @@ un sel aléatoire gardé en mémoire et changé à minuit UTC. Les robots et les
 navigateurs qui envoient `DNT: 1` ou `Sec-GPC: 1` ne sont pas comptés.
 `ANALYTICS=off` désactive le journal.
 
-## Tester en local (mode dev)
+## Tester en local
 
-Sans `SMTP_USER` ni `TURNSTILE_SECRET`, le serveur enregistre les demandes
-sans envoyer de mail et sans vérifier le captcha (un avertissement s'affiche
-au démarrage).
+`pnpm dev` et `pnpm preview` ne servent que le site Astro : le formulaire y
+échoue toujours, faute d'API. Pour tout tester comme sur le VPS (site servi par
+le binaire Go, formulaire, captcha, statistiques) :
 
 ```sh
-pnpm build
-cd server && DIST_DIR=../dist DATA_DIR=/tmp/polynux-data go run .
-# dans un autre terminal
-curl -i -H 'Accept: application/json' \
-  -d name=Test -d email=test@example.fr -d message='Un message de test.' \
-  http://127.0.0.1:8080/api/contact
-ls /tmp/polynux-data/contact/
+pnpm serve                       # http://127.0.0.1:8080/
+PORT=8090 pnpm serve             # autre port
+TURNSTILE=fail pnpm serve        # captcha toujours refusé (tester le message d'erreur)
+TURNSTILE=off pnpm serve         # sans captcha
+SEND_MAIL=1 pnpm serve           # envoie vraiment le mail avec le SMTP de polynux.env
 ```
+
+Le script lit `polynux.env` s'il existe (mentions légales, SMTP), construit le
+site et le binaire, puis lance le serveur. Par défaut, il utilise les clés de
+test de Cloudflare (captcha toujours accepté, mais vraiment vérifié auprès de
+Cloudflare), n'envoie aucun mail et ne charge pas Plausible. Les demandes
+arrivent dans `data/contact/`, les statistiques dans `data/analytics/`
+(`server/polynux-site stats -data data`) ; `data/` est ignoré par git.
 
 Tests : `pnpm check`.
 
