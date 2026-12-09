@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Go server binary and local data
+/polynux-site
+/server/polynux-site
+/data/
