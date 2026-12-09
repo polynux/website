@@ -53,8 +53,8 @@ func (s *server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	}
 	sw := &statusWriter{ResponseWriter: w, code: http.StatusOK}
 	http.ServeContent(sw, r, name, info.ModTime(), rs)
-	// Count a page view only when the page was actually sent (not a 304 revalidation or a range).
-	if html && r.Method == http.MethodGet && s.analytics != nil && sw.code == http.StatusOK {
+	// A 200 or a 304 revalidation both mean the page is on screen; ranges and errors are not views.
+	if html && r.Method == http.MethodGet && s.analytics != nil && (sw.code == http.StatusOK || sw.code == http.StatusNotModified) {
 		s.analytics.record(r, pagePath(name), s.clientIP(r))
 	}
 }

@@ -36,7 +36,7 @@ func buildMail(from, to string, rec contactRecord, now time.Time) []byte {
 	name := crlf.Replace(rec.Name)
 	var id [8]byte
 	if _, err := rand.Read(id[:]); err != nil {
-		binary.BigEndian.PutUint64(id[:], uint64(time.Now().UnixNano()))
+		binary.BigEndian.PutUint64(id[:], uint64(now.UnixNano()))
 	}
 
 	var b bytes.Buffer

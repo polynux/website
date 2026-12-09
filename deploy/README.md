@@ -25,7 +25,7 @@ Les variables publiques Astro (`PUBLIC_TURNSTILE_SITEKEY`,
 ssh vps 'sudo install -d -o "$USER" -m 0755 /srv/polynux-site'
 
 scp polynux-site deploy/polynux-site.service deploy/polynux-site.env.example vps:/tmp/
-rsync -a --delete --mkpath dist/ vps:/srv/polynux-site/dist/
+rsync -a --delete dist/ vps:/srv/polynux-site/dist/
 
 # sur le VPS, en root
 install -m 0755 /tmp/polynux-site /usr/local/bin/polynux-site
@@ -73,7 +73,7 @@ grep -l '"mail_sent": false' /var/lib/polynux-site/contact/*.json   # mails non 
 ## Statistiques
 
 ```sh
-polynux-site stats -days 30 -data /var/lib/polynux-site
+sudo polynux-site stats -days 30 -data /var/lib/polynux-site
 ```
 
 Affiche pages vues, visiteurs uniques (comptés par jour), pages et sites

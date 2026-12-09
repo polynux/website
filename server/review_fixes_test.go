@@ -8,8 +8,9 @@ import (
 	"testing"
 )
 
-// A revalidation that ends in 304 must not count as a second page view.
-func TestAnalyticsSkipsNotModified(t *testing.T) {
+// A revalidation that ends in 304 is a returning visitor seeing the page: it counts.
+// A range request (206) does not.
+func TestAnalyticsCountsNotModifiedNotRanges(t *testing.T) {
 	f := newFixture(t, nil)
 	first := f.do("GET", "/", "", "", nil)
 	lm := first.Header().Get("Last-Modified")
@@ -20,8 +21,25 @@ func TestAnalyticsSkipsNotModified(t *testing.T) {
 	if again.Code != http.StatusNotModified {
 		t.Fatalf("revalidation status %d, want 304", again.Code)
 	}
-	if views, raw := readViews(t, f.data); len(views) != 1 {
-		t.Fatalf("got %d views, want 1: %s", len(views), raw)
+	part := f.do("GET", "/", "", "", map[string]string{"Range": "bytes=0-9"})
+	if part.Code != http.StatusPartialContent {
+		t.Fatalf("range status %d, want 206", part.Code)
+	}
+	if views, raw := readViews(t, f.data); len(views) != 2 {
+		t.Fatalf("got %d views, want 2 (200 + 304): %s", len(views), raw)
+	}
+}
+
+// An English honeypot hit still lands on the English page.
+func TestHoneypotKeepsLang(t *testing.T) {
+	f := newFixture(t, nil)
+	v := url.Values{"name": {"Bot"}, "email": {"bot@example.org"}, "message": {"Buy cheap things now please."}, "lang": {"en"}, "contact_confirm": {"ACME"}}
+	rec := f.do("POST", "/api/contact", "application/x-www-form-urlencoded", v.Encode(), nil)
+	if rec.Code != http.StatusSeeOther || rec.Header().Get("Location") != "/en/#contact-ok" {
+		t.Fatalf("got %d %q", rec.Code, rec.Header().Get("Location"))
+	}
+	if n := len(f.contactFiles(t)); n != 0 || f.mail.count() != 0 {
+		t.Fatalf("honeypot stored %d files, sent %d mails", n, f.mail.count())
 	}
 }
 

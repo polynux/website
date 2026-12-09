@@ -104,14 +104,14 @@ func (s *server) handleContact(w http.ResponseWriter, r *http.Request) {
 		reply(http.StatusBadRequest, "invalid", nil)
 		return
 	}
+	form.normalise()
+	if form.Lang == "en" {
+		lang = "en"
+	}
 	if strings.TrimSpace(form.Honeypot) != "" {
 		s.log.Info("contact honeypot filled, dropped", "ip", ip)
 		reply(http.StatusOK, "", nil)
 		return
-	}
-	form.normalise()
-	if form.Lang == "en" {
-		lang = "en"
 	}
 	if bad := form.invalidFields(); len(bad) > 0 {
 		reply(http.StatusBadRequest, "invalid", bad)
