@@ -13,8 +13,9 @@ trap 'rm -rf "$work"' EXIT
 root=$work/root
 mkdir -p "$root/usr/local/bin" "$root/etc/systemd/system" "$work/stubs"
 
-# Stubs: systemctl always succeeds; curl succeeds unless $work/curl-fails exists.
-printf '#!/bin/sh\nexit 0\n' >"$work/stubs/systemctl"
+# Stubs: systemctl succeeds unless restarting with $work/restart-fails present; curl succeeds unless
+# $work/curl-fails exists.
+printf '#!/bin/sh\n[ "$1" = restart ] && [ -e "%s/restart-fails" ] && exit 1\nexit 0\n' "$work" >"$work/stubs/systemctl"
 printf '#!/bin/sh\nexit 0\n' >"$work/stubs/journalctl"
 printf '#!/bin/sh\n[ -e "%s/curl-fails" ] && exit 7\nexit 0\n' "$work" >"$work/stubs/curl"
 printf '#!/bin/sh\nexit 0\n' >"$work/stubs/sleep"
@@ -36,7 +37,7 @@ live_page() { cat "$root/srv/polynux-site/dist/index.html"; }
 live_bin() { sh "$root/usr/local/bin/polynux-site"; }
 check() { [[ $2 == "$3" ]] || { echo "test-install : $1 : attendu « $3 », obtenu « $2 »" >&2; exit 1; }; }
 
-for v in v1 v2 v3 v4 v5; do release "$v"; done
+for v in v1 v2 v3 v4 v5 v6; do release "$v"; done
 
 run v1
 check "premier site" "$(live_page)" "page v1"
@@ -54,9 +55,15 @@ check "retour arrière du site" "$(live_page)" "page v2"
 check "retour arrière du binaire" "$(live_bin)" "v2"
 rm "$work/curl-fails"
 
+touch "$work/restart-fails"
+if run v6; then echo "test-install : un redémarrage en échec doit échouer" >&2; exit 1; fi
+check "retour arrière après redémarrage raté (site)" "$(live_page)" "page v2"
+check "retour arrière après redémarrage raté (binaire)" "$(live_bin)" "v2"
+rm "$work/restart-fails"
+
 run v4
 run v5
 check "dernière version" "$(live_page)" "page v5"
 check "versions gardées" "$(find "$root/srv/polynux-site/releases" -mindepth 1 -maxdepth 1 | wc -l)" "3"
 
-echo "test-install : ok (installation, mise à jour, retour arrière, nettoyage)"
+echo "test-install : ok (installation, mise à jour, retours arrière, nettoyage)"

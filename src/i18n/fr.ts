@@ -300,7 +300,7 @@ export const fr = {
       "Le site ne dépose aucun cookie. Votre navigateur garde seulement, de son côté, votre choix de thème sombre et le fait que l’animation d’accueil a déjà été jouée. Rien n’est transmis.",
     rightsH: "Vos droits",
     rights:
-      "Vous pouvez demander l’accès, la rectification, l’effacement ou la limitation de vos données, ou vous opposer à leur traitement, en écrivant à contact@polynux.dev. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (cnil.fr).",
+      "Vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, ou vous opposer à leur traitement, en écrivant à contact@polynux.dev. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (cnil.fr).",
     ipH: "Propriété intellectuelle",
     ip: "Les textes et visuels de ce site appartiennent à Guillaume Dorce. Les polices Archivo, Atkinson Hyperlegible et Schibsted Grotesk sont distribuées sous licence SIL Open Font License.",
   },

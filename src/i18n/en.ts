@@ -280,7 +280,7 @@ export const en: Dict = {
       "The site sets no cookies. Your browser only keeps, on its side, your dark theme choice and whether the welcome animation has already played. Nothing is sent.",
     rightsH: "Your rights",
     rights:
-      "You can ask to access, correct, erase or restrict your data, or object to its processing, by writing to contact@polynux.dev. If you believe your rights are not respected, you can complain to the CNIL, the French data protection authority (cnil.fr).",
+      "You can ask to access, correct, erase, restrict or port your data, or object to its processing, by writing to contact@polynux.dev. If you believe your rights are not respected, you can complain to the CNIL, the French data protection authority (cnil.fr).",
     ipH: "Intellectual property",
     ip: "The texts and visuals of this site belong to Guillaume Dorce. The Archivo, Atkinson Hyperlegible and Schibsted Grotesk fonts are distributed under the SIL Open Font License.",
   },

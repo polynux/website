@@ -23,8 +23,8 @@ install -d -m 0755 "$site" "$site/releases"
 
 # A plain dist/ left by a manual install becomes a release, so it can serve as the rollback.
 if [[ -d $site/dist && ! -L $site/dist ]]; then
-  mv "$site/dist" "$site/releases/manual-$stamp"
-  ln -s "releases/manual-$stamp" "$site/dist"
+  mv "$site/dist" "$site/releases/$stamp-manual"
+  ln -s "releases/$stamp-manual" "$site/dist"
 fi
 previous=$(readlink "$site/dist" || true)
 
@@ -62,21 +62,24 @@ healthy() {
   fi
 }
 
-systemctl daemon-reload
-systemctl enable --quiet polynux-site
-systemctl restart polynux-site
-sleep 1
-if ! healthy; then
+rollback() {
   journalctl -u polynux-site -n 30 --no-pager >&2 || true
   if [[ -n $previous ]]; then
-    echo "install : la nouvelle version ne répond pas, retour à la précédente ($previous)" >&2
+    echo "install : la nouvelle version ne démarre pas ou ne répond pas, retour à la précédente ($previous)" >&2
     switch_dist "$previous"
     if [[ -f $bin.prev ]]; then mv -f "$bin.prev" "$bin"; fi
     if [[ -f $envfile.prev ]]; then mv -f "$envfile.prev" "$envfile"; fi
     systemctl restart polynux-site || true
   fi
   fail "échec de l'installation (journal ci-dessus)"
+}
+
+# Every way the new version can fail to come up goes through the same rollback.
+if ! { systemctl daemon-reload && systemctl enable --quiet polynux-site && systemctl restart polynux-site; }; then
+  rollback
 fi
+sleep 1
+if ! healthy; then rollback; fi
 
 # Keep the three most recent releases; the live one is always among them.
 find "$site/releases" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -r | tail -n +4 |
