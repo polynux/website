@@ -2,7 +2,7 @@
 // Palette switcher for trying colour options on the real pages. Rendered in <head> by Layout,
 // only in `pnpm dev` or with PUBLIC_PALETTE_LAB=1; never in a release (scripts/build.sh unsets it).
 // Choice: ?palette=<id> in the URL, else the last one picked (localStorage), else the live palette.
-import { palettes, paletteCss } from "../styles/palettes";
+import { LIVE, palettes, paletteCss } from "../styles/palettes";
 
 const list = palettes.map((p) => ({
   id: p.id,
@@ -13,15 +13,15 @@ const list = palettes.map((p) => ({
 ---
 
 <style is:inline set:html={paletteCss()}></style>
-<script is:inline define:vars={{ list }}>
+<script is:inline define:vars={{ list, live: LIVE }}>
   (() => {
     const ids = list.map((p) => p.id);
     const fromUrl = new URLSearchParams(location.search).get("palette");
-    let cur = "sapin";
+    let cur = live;
     try {
       const stored = localStorage.getItem("palette");
       if (fromUrl && ids.includes(fromUrl)) localStorage.setItem("palette", fromUrl);
-      cur = fromUrl && ids.includes(fromUrl) ? fromUrl : stored && ids.includes(stored) ? stored : "sapin";
+      cur = fromUrl && ids.includes(fromUrl) ? fromUrl : stored && ids.includes(stored) ? stored : live;
     } catch (e) {
       if (fromUrl && ids.includes(fromUrl)) cur = fromUrl;
     }

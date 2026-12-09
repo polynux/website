@@ -127,7 +127,7 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
   }
   .contact-mail a {
     color: var(--ink);
-    text-decoration-color: var(--green);
+    text-decoration-color: var(--accent);
   }
   form.contact-form {
     background: var(--surface);
@@ -167,8 +167,8 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
   }
   .field input:focus,
   .field textarea:focus {
-    border-color: var(--green);
-    outline: 3px solid var(--green);
+    border-color: var(--accent);
+    outline: 3px solid var(--accent);
     outline-offset: 1px;
   }
   .field input[aria-invalid="true"],
@@ -205,15 +205,15 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
     min-height: 44px;
     padding: 0.45rem 0.9rem;
     border-radius: 999px;
-    border: 2px solid var(--green);
+    border: 2px solid var(--accent);
     background: var(--surface);
-    color: var(--green);
+    color: var(--accent);
     cursor: pointer;
     font-weight: 700;
   }
   .chip:hover {
-    background: var(--green);
-    color: var(--on-green);
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .hp {
     position: absolute;
@@ -252,8 +252,8 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
     display: block;
   }
   .nojs-status.is-ok {
-    background: var(--green);
-    color: var(--on-green);
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .nojs-status.is-err {
     background: var(--amber-bg);
@@ -268,8 +268,8 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
     font-weight: 700;
   }
   .form-status.is-ok {
-    background: var(--green);
-    color: var(--on-green);
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .form-status.is-err {
     background: var(--amber-bg);

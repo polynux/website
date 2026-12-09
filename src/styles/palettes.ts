@@ -1,6 +1,6 @@
 // Palette lab: alternative colour palettes to try on the real pages.
 // Only loaded in `pnpm dev`, or in a build with PUBLIC_PALETTE_LAB=1 (see PaletteLab.astro);
-// scripts/build.sh never ships it. The live palette is the one in global.css ("sapin").
+// scripts/build.sh never ships it. The live palette is the one in global.css (LIVE below).
 // Every pair used for text passes WCAG AA (4.5:1) in both themes.
 
 type Base = {
@@ -8,7 +8,7 @@ type Base = {
   surface: string;
   ink: string;
   ink2: string;
-  /** Main accent: buttons, links, the line (token --green, whatever its hue). */
+  /** Main accent: buttons, links, the line (token --accent, whatever its hue). */
   accent: string;
   accentDark: string;
   onAccent: string;
@@ -22,14 +22,48 @@ type Base = {
   stack?: [string, string, string, string, string];
 };
 
+/** The palette global.css holds; its entry here only feeds the switcher and the drift check. */
+export const LIVE = "signal";
+
 export type Palette = { id: string; name: string; note: string; light: Base; dark: Base };
 
 export const palettes: Palette[] = [
   {
+    id: "signal",
+    name: "Signal",
+    note: "Actuelle : noir et blanc, orange",
+    light: {
+      bg: "#f4f4f1",
+      surface: "#ffffff",
+      ink: "#111111",
+      ink2: "#4f4f4c",
+      accent: "#c2410c",
+      accentDark: "#9a3412",
+      onAccent: "#ffffff",
+      line: "#d4d4ce",
+      amberInk: "#7a4a00",
+      amberBg: "#f3e9d8",
+      orange: "#c2410c",
+      stackTint: "#111111",
+    },
+    dark: {
+      bg: "#121212",
+      surface: "#1c1c1b",
+      ink: "#f2f2ee",
+      ink2: "#b0b0aa",
+      accent: "#ff7a2e",
+      accentDark: "#ff9a5c",
+      onAccent: "#1a0a00",
+      line: "#333331",
+      amberInk: "#f2b35e",
+      amberBg: "#3a2a14",
+      orange: "#ff7a2e",
+    },
+  },
+  {
     id: "sapin",
     name: "Sapin",
-    note: "Actuelle : vert profond, ardoise",
-    // Swatches only: this palette is global.css itself.
+    note: "Première version : vert profond, ardoise",
     light: {
       bg: "#f3f6f4",
       surface: "#ffffff",
@@ -42,6 +76,7 @@ export const palettes: Palette[] = [
       amberInk: "#8a4b00",
       amberBg: "#f7ede1",
       orange: "#c2410c",
+      stack: ["#ffffff", "#e7eeea", "#d3dfda", "#2a4048", "#12202b"],
     },
     dark: {
       bg: "#0f1a1f",
@@ -55,6 +90,7 @@ export const palettes: Palette[] = [
       amberInk: "#f2b35e",
       amberBg: "#3a2a14",
       orange: "#ff7a2e",
+      stack: ["#22343c", "#1c2d34", "#17262c", "#0d171c", "#070e12"],
     },
   },
   {
@@ -176,38 +212,6 @@ export const palettes: Palette[] = [
       accentDark: "#ecaee3",
       onAccent: "#2a0f25",
       line: "#3a2c3e",
-      amberInk: "#f2b35e",
-      amberBg: "#3a2a14",
-      orange: "#ff7a2e",
-    },
-  },
-  {
-    id: "signal",
-    name: "Signal",
-    note: "Noir et blanc, orange",
-    light: {
-      bg: "#f4f4f1",
-      surface: "#ffffff",
-      ink: "#111111",
-      ink2: "#4f4f4c",
-      accent: "#c2410c",
-      accentDark: "#9a3412",
-      onAccent: "#ffffff",
-      line: "#d4d4ce",
-      amberInk: "#7a4a00",
-      amberBg: "#f3e9d8",
-      orange: "#c2410c",
-      stackTint: "#111111",
-    },
-    dark: {
-      bg: "#121212",
-      surface: "#1c1c1b",
-      ink: "#f2f2ee",
-      ink2: "#b0b0aa",
-      accent: "#ff7a2e",
-      accentDark: "#ff9a5c",
-      onAccent: "#1a0a00",
-      line: "#333331",
       amberInk: "#f2b35e",
       amberBg: "#3a2a14",
       orange: "#ff7a2e",
@@ -418,9 +422,9 @@ const tokens = (b: Base) =>
     `--surface:${b.surface}`,
     `--ink:${b.ink}`,
     `--ink-2:${b.ink2}`,
-    `--green:${b.accent}`,
-    `--green-dark:${b.accentDark}`,
-    `--on-green:${b.onAccent}`,
+    `--accent:${b.accent}`,
+    `--accent-dark:${b.accentDark}`,
+    `--on-accent:${b.onAccent}`,
     `--line:${b.line}`,
     `--amber-ink:${b.amberInk}`,
     `--amber-bg:${b.amberBg}`,
@@ -459,13 +463,13 @@ const stackTokens = (b: Base) => {
 };
 
 // Without an explicit stack, the 3D stack's layers and slab edges are derived from the base colours.
-const ALT = 'html[data-palette]:not([data-palette="sapin"])';
+const ALT = `html[data-palette]:not([data-palette="${LIVE}"])`;
 const derived = `
-${ALT}{--l1:var(--surface);--l2:color-mix(in oklab,var(--surface),var(--tint) 9%);--l3:color-mix(in oklab,var(--surface),var(--tint) 18%);--l4:color-mix(in oklab,var(--ink),var(--surface) 14%);--l5:var(--ink);--e1:color-mix(in oklab,var(--l1),var(--ink) 20%);--e2:color-mix(in oklab,var(--l2),var(--ink) 22%);--e3:color-mix(in oklab,var(--l3),var(--ink) 26%);--e4:color-mix(in oklab,var(--l4),black 35%);--e5:color-mix(in oklab,var(--l5),black 45%);--on-dark:#fff;--on-dark-2:color-mix(in oklab,#fff 88%,var(--green))}
+${ALT}{--l1:var(--surface);--l2:color-mix(in oklab,var(--surface),var(--tint) 9%);--l3:color-mix(in oklab,var(--surface),var(--tint) 18%);--l4:color-mix(in oklab,var(--ink),var(--surface) 14%);--l5:var(--ink);--e1:color-mix(in oklab,var(--l1),var(--ink) 20%);--e2:color-mix(in oklab,var(--l2),var(--ink) 22%);--e3:color-mix(in oklab,var(--l3),var(--ink) 26%);--e4:color-mix(in oklab,var(--l4),black 35%);--e5:color-mix(in oklab,var(--l5),black 45%);--on-dark:#fff;--on-dark-2:color-mix(in oklab,#fff 88%,var(--accent))}
 ${ALT}[data-theme="dark"]{--l1:color-mix(in oklab,var(--surface),var(--ink) 9%);--l2:color-mix(in oklab,var(--surface),var(--ink) 5%);--l3:var(--surface);--l4:color-mix(in oklab,var(--bg),black 30%);--l5:color-mix(in oklab,var(--bg),black 55%);--e1:color-mix(in oklab,var(--l1),black 40%);--e2:color-mix(in oklab,var(--l2),black 40%);--e3:color-mix(in oklab,var(--l3),black 40%);--e4:color-mix(in oklab,var(--l4),black 40%);--e5:color-mix(in oklab,var(--l5),black 40%)}`;
 
 export function paletteCss(): string {
-  const alt = palettes.filter((p) => p.id !== "sapin");
+  const alt = palettes.filter((p) => p.id !== LIVE);
   // Explicit stacks come after the derived rules and match them in specificity, so they win.
   const stacks = alt
     .map((p) => {

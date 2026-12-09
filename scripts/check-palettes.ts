@@ -1,7 +1,7 @@
 // Checks the palette lab (src/styles/palettes.ts): every text/background pair passes WCAG AA (4.5:1)
-// in both themes, and the "sapin" swatches match the live tokens in global.css.
+// in both themes, and the live palette's entry matches the tokens in global.css.
 import { readFileSync } from "node:fs";
-import { contrast as ratio, palettes, stackText } from "../src/styles/palettes.ts";
+import { contrast as ratio, LIVE, palettes, stackText } from "../src/styles/palettes.ts";
 
 const pairs = [
   ["ink", "bg"],
@@ -34,7 +34,7 @@ for (const p of palettes) {
   }
 }
 
-// global.css is the live palette; its "sapin" copy in palettes.ts must not drift.
+// global.css is the live palette; its copy in palettes.ts must not drift.
 const css = readFileSync(new URL("../src/styles/global.css", import.meta.url), "utf8");
 const block = (sel: string) => css.slice(css.indexOf(sel), css.indexOf("}", css.indexOf(sel)));
 const names = {
@@ -42,17 +42,17 @@ const names = {
   surface: "surface",
   ink: "ink",
   ink2: "ink-2",
-  accent: "green",
-  accentDark: "green-dark",
-  onAccent: "on-green",
+  accent: "accent",
+  accentDark: "accent-dark",
+  onAccent: "on-accent",
   line: "line",
   amberInk: "amber-ink",
   amberBg: "amber-bg",
   orange: "orange",
 } as const;
 const long = (h: string) => (h.length === 4 ? "#" + [...h.slice(1)].map((c) => c + c).join("") : h).toLowerCase();
-const sapin = palettes.find((p) => p.id === "sapin");
-if (!sapin) errors.push("palette sapin absente");
+const live = palettes.find((p) => p.id === LIVE);
+if (!live) errors.push(`palette ${LIVE} absente`);
 else
   for (const [theme, sel] of [
     ["light", ":root {"],
@@ -61,10 +61,10 @@ else
     const b = block(sel);
     for (const [key, token] of Object.entries(names)) {
       const m = b.match(new RegExp(`--${token}:\\s*(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3})\\s*;`));
-      const want = sapin[theme][key as keyof typeof names];
+      const want = live[theme][key as keyof typeof names];
       if (!m) errors.push(`global.css ${theme} : --${token} introuvable`);
       else if (long(m[1]) !== want.toLowerCase())
-        errors.push(`sapin ${theme} : ${key} = ${want} dans palettes.ts, ${m[1]} dans global.css`);
+        errors.push(`${LIVE} ${theme} : ${key} = ${want} dans palettes.ts, ${m[1]} dans global.css`);
     }
   }
 
@@ -72,4 +72,4 @@ if (errors.length) {
   console.error("palettes :\n  " + errors.join("\n  "));
   process.exit(1);
 }
-console.log(`palettes : ok (${palettes.length} palettes, contraste AA, sapin = global.css)`);
+console.log(`palettes : ok (${palettes.length} palettes, contraste AA, ${LIVE} = global.css)`);

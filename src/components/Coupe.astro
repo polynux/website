@@ -120,7 +120,7 @@ const { dict } = Astro.props;
   .layer:focus-within {
     transform: translateX(6px);
     box-shadow: 0 12px 26px -18px rgba(18, 32, 43, 0.55);
-    border-color: var(--green);
+    border-color: var(--accent);
   }
   .lh {
     margin: 0;
@@ -140,7 +140,7 @@ const { dict } = Astro.props;
     border-radius: 12px;
   }
   .layer-btn:focus-visible {
-    outline: 3px solid var(--green);
+    outline: 3px solid var(--accent);
     outline-offset: 2px;
   }
   .layer-name {
@@ -190,15 +190,15 @@ const { dict } = Astro.props;
     font-weight: 400;
   }
   .coupe-end strong {
-    color: var(--green);
+    color: var(--accent);
     font-weight: 800;
   }
   .layers.focus .layer:not(.hit) {
     opacity: 0.42;
   }
   .layer.hit {
-    border-color: var(--green);
-    box-shadow: 0 0 0 2px var(--green);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
   }
 
   .iso {
@@ -265,7 +265,7 @@ const { dict } = Astro.props;
   }
   .slab.on {
     transform: translateZ(calc(var(--z) * var(--gap) + 26px));
-    outline-color: var(--green);
+    outline-color: var(--accent);
   }
   .iso.hov .slab:not(.on):not(.hit) {
     filter: saturate(0.6) opacity(0.55);
@@ -290,7 +290,7 @@ const { dict } = Astro.props;
   }
   .slab.hit {
     transform: translateZ(calc(var(--z) * var(--gap) + 26px));
-    outline-color: var(--green);
+    outline-color: var(--accent);
   }
   .iso.picked .slab:not(.hit) {
     filter: saturate(0.6) opacity(0.45);

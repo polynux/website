@@ -1,29 +1,32 @@
 /* Design tokens and shared styles. Component-specific rules live in the components. */
+
+/* Palette "Signal": black and white, orange accent (chosen 2026-12-09; alternatives in palettes.ts). */
 :root {
-  --bg: #f3f6f4;
+  --bg: #f4f4f1;
   --surface: #ffffff;
-  --ink: #12202b;
-  --ink-2: #4a5561;
-  --green: #0b6656;
-  --green-dark: #08493e;
-  --amber-ink: #8a4b00;
-  --amber-bg: #f7ede1;
+  --ink: #111111;
+  --ink-2: #4f4f4c;
+  --accent: #c2410c;
+  --accent-dark: #9a3412;
+  --on-accent: #ffffff;
+  --line: #d4d4ce;
+  --amber-ink: #7a4a00;
+  --amber-bg: #f3e9d8;
   --orange: #c2410c;
-  --line: #c7d2cc;
-  --on-green: #fff;
+  /* The five layers of the 3D stack, top to bottom */
   --l1: #ffffff;
-  --l2: #e7eeea;
-  --l3: #d3dfda;
-  --l4: #2a4048;
-  --l5: #12202b;
+  --l2: #e6e6e6;
+  --l3: #cecece;
+  --l4: #2c2c2c;
+  --l5: #111111;
   /* Edges of the 3D stack slabs, and text on its dark layers */
-  --e1: #c9d6d0;
-  --e2: #bccbc4;
-  --e3: #a9bcb4;
-  --e4: #1a2b31;
-  --e5: #09121a;
-  --on-dark: #fff;
-  --on-dark-2: #e6ecea;
+  --e1: #c9c9c9;
+  --e2: #b1b1b1;
+  --e3: #979797;
+  --e4: #141414;
+  --e5: #030303;
+  --on-dark: #ffffff;
+  --on-dark-2: #fbe9e3;
   /* Text on each stack layer: title (--tN) and description (--dN) */
   --t1: var(--ink);
   --t2: var(--ink);
@@ -41,27 +44,28 @@
   --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
 }
 html[data-theme="dark"] {
-  --bg: #0f1a1f;
-  --surface: #16242b;
-  --ink: #e9f0ed;
-  --ink-2: #a8b6b0;
-  --green: #3dbe96;
-  --green-dark: #62d3af;
-  --on-green: #062219;
-  --line: #2b3b42;
-  --l1: #22343c;
-  --l2: #1c2d34;
-  --l3: #17262c;
-  --l4: #0d171c;
-  --l5: #070e12;
-  --e1: #152229;
-  --e2: #111d23;
-  --e3: #0d171c;
-  --e4: #050a0d;
-  --e5: #020507;
+  --bg: #121212;
+  --surface: #1c1c1b;
+  --ink: #f2f2ee;
+  --ink-2: #b0b0aa;
+  --accent: #ff7a2e;
+  --accent-dark: #ff9a5c;
+  --on-accent: #1a0a00;
+  --line: #333331;
   --amber-ink: #f2b35e;
   --amber-bg: #3a2a14;
   --orange: #ff7a2e;
+  --l1: #2c2c2b;
+  --l2: #252524;
+  --l3: #1c1c1b;
+  --l4: #070707;
+  --l5: #020202;
+  --e1: #111110;
+  --e2: #0d0d0c;
+  --e3: #080808;
+  --e4: #010101;
+  --e5: #000000;
+  --on-dark-2: #fff0e8;
   color-scheme: dark;
 }
 
@@ -86,7 +90,7 @@ body {
   overflow-x: clip;
 }
 ::selection {
-  background: var(--green);
+  background: var(--accent);
   color: #fff;
 }
 h1,
@@ -119,14 +123,14 @@ p {
   max-width: 60ch;
 }
 a {
-  color: var(--green);
+  color: var(--accent);
   text-underline-offset: 0.15em;
 }
 a:hover {
-  color: var(--green-dark);
+  color: var(--accent-dark);
 }
 :focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -187,26 +191,26 @@ a:hover {
   font-size: 1.05rem;
   text-decoration: none;
   cursor: pointer;
-  background: var(--green);
-  color: var(--on-green);
-  border: 2px solid var(--green);
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 2px solid var(--accent);
   border-radius: 12px;
   padding: 0.85rem 1.5rem;
   min-height: 48px;
 }
 .btn:hover {
-  background: var(--green-dark);
-  border-color: var(--green-dark);
-  color: var(--on-green);
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: var(--on-accent);
 }
 .btn-secondary {
   background: var(--surface);
-  color: var(--green);
-  border: 2px solid var(--green);
+  color: var(--accent);
+  border: 2px solid var(--accent);
 }
 .btn-secondary:hover {
-  background: var(--green);
-  color: var(--on-green);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* Sections */
@@ -298,7 +302,7 @@ section.block {
     pointer-events: none;
   }
   .fil main > .wrap::after {
-    background: var(--green);
+    background: var(--accent);
     transform-origin: top;
     transform: scaleY(1);
   }
@@ -316,7 +320,7 @@ section.block {
     height: 10px;
     border-radius: 50%;
     background: var(--bg);
-    border: 2px solid var(--green);
+    border: 2px solid var(--accent);
     box-sizing: border-box;
   }
 }
