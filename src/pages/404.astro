@@ -197,6 +197,8 @@ const t = pick(fr);
   // The header switch translates this page in place instead of leaving for a homepage.
   langLinks.forEach((a) =>
     a.addEventListener("click", (e) => {
+      // A modified click (new tab or window) keeps the link's own behaviour.
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       setLang(a.hreflang === "en" ? "en" : "fr");
     }),

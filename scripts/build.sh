@@ -58,7 +58,7 @@ server_env=$(
 # dependencies' install scripts.
 unset TURNSTILE_SECRET SMTP_USER SMTP_PASS
 # The palette lab is a local tool; a release never carries it.
-unset PUBLIC_PALETTE_LAB
+export PUBLIC_PALETTE_LAB= # empty, so a .env file cannot turn it back on
 
 echo "==> Dépendances"
 pnpm install --frozen-lockfile --config.confirmModulesPurge=false
@@ -69,6 +69,9 @@ fi
 
 echo "==> Site (Astro)"
 pnpm build
+if grep -rqs 'palette-lab' dist; then
+  fail "le sélecteur de palettes s'est retrouvé dans dist/ : une release ne doit jamais l'embarquer"
+fi
 if grep -rqs 'data-legal-todo' dist; then
   if [[ ${ALLOW_INCOMPLETE_LEGAL:-0} == 1 ]]; then
     echo "attention : mentions légales incomplètes (ALLOW_INCOMPLETE_LEGAL=1)" >&2

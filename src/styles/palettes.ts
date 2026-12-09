@@ -432,8 +432,10 @@ const tokens = (b: Base) =>
     `--tint:${b.stackTint ?? b.accent}`,
   ].join(";");
 
-// WCAG contrast ratio between two #rrggbb colours (also used by scripts/check-palettes.ts).
-const lum = (hex: string) => {
+// WCAG contrast ratio between two #rgb or #rrggbb colours (also used by scripts/check-palettes.ts).
+const lum = (color: string) => {
+  const hex = color.length === 4 ? "#" + [...color.slice(1)].map((c) => c + c).join("") : color;
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex)) throw new Error(`palette colour must be #rgb or #rrggbb: ${color}`);
   const [r, g, b] = [1, 3, 5]
     .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
     .map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));

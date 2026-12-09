@@ -26,7 +26,7 @@ const minis: Record<Id, boolean[]> = {
       {
         dict.work.map((w) => (
           <article class="card work-card">
-            <a class="shot" href={w.href} tabindex="-1" aria-hidden="true">
+            <div class="shot">
               <Image
                 src={shots[w.id]}
                 alt=""
@@ -34,7 +34,7 @@ const minis: Record<Id, boolean[]> = {
                 sizes="(min-width: 1120px) 520px, (min-width: 760px) 45vw, 92vw"
                 loading="lazy"
               />
-            </a>
+            </div>
             <h3>
               <a href={w.href}>{w.title}</a>
             </h3>

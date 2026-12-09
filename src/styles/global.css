@@ -91,7 +91,7 @@ body {
 }
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 h1,
 h2,
@@ -139,7 +139,7 @@ a:hover {
   left: 1rem;
   top: -4rem;
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
   padding: 0.75rem 1.25rem;
   border-radius: 8px;
   z-index: 50;
@@ -149,7 +149,7 @@ a:hover {
 }
 .skip:focus {
   top: 1rem;
-  color: #fff;
+  color: var(--bg);
 }
 .sr {
   position: absolute !important;
