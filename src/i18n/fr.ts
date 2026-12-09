@@ -302,7 +302,16 @@ export const fr = {
     rights:
       "Vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, ou vous opposer à leur traitement, en écrivant à contact@polynux.dev. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (cnil.fr).",
     ipH: "Propriété intellectuelle",
-    ip: "Les textes et visuels de ce site appartiennent à Guillaume Dorce. Les polices Archivo, Atkinson Hyperlegible et Schibsted Grotesk sont distribuées sous licence SIL Open Font License.",
+    ip: "Les textes et visuels de ce site appartiennent à Guillaume Dorce. Les polices Archivo et Atkinson Hyperlegible sont distribuées sous licence SIL Open Font License.",
+  },
+  notFound: {
+    title: "Page introuvable · Polynux Développement",
+    code: "Erreur 404",
+    fix: "Cette page est cassée.",
+    sub: "Pas de panique, réparer c’est mon métier. La page que vous cherchez n’existe pas, ou plus. Passez la souris sur le titre si vous voulez la casser encore un peu.",
+    home: "Retour à l’accueil",
+    rep: "Signaler le lien cassé",
+    repHref: "mailto:contact@polynux.dev?subject=Lien%20cass%C3%A9",
   },
 };
 

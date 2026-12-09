@@ -282,6 +282,15 @@ export const en: Dict = {
     rights:
       "You can ask to access, correct, erase, restrict or port your data, or object to its processing, by writing to contact@polynux.dev. If you believe your rights are not respected, you can complain to the CNIL, the French data protection authority (cnil.fr).",
     ipH: "Intellectual property",
-    ip: "The texts and visuals of this site belong to Guillaume Dorce. The Archivo, Atkinson Hyperlegible and Schibsted Grotesk fonts are distributed under the SIL Open Font License.",
+    ip: "The texts and visuals of this site belong to Guillaume Dorce. The Archivo and Atkinson Hyperlegible fonts are distributed under the SIL Open Font License.",
+  },
+  notFound: {
+    title: "Page not found · Polynux Développement",
+    code: "Error 404",
+    fix: "This page is broken.",
+    sub: "Don’t panic, fixing things is my job. The page you’re looking for doesn’t exist, or not anymore. Hover the title if you’d like to break it a bit more.",
+    home: "Back to the homepage",
+    rep: "Report the broken link",
+    repHref: "mailto:contact@polynux.dev?subject=Broken%20link",
   },
 };

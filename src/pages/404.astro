@@ -1,163 +1,76 @@
 ---
-import "@fontsource-variable/schibsted-grotesk/wght.css";
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import { fr } from "../i18n/fr";
+import { en } from "../i18n/en";
 
-// One 404 file serves both languages: French by default, English through the switch (client-side).
-const fr = {
-  title: "Page introuvable · Polynux Développement",
-  code: "Erreur 404",
-  fix: "Cette page est cassée.",
-  sub: "Pas de panique, réparer c’est mon métier. La page que vous cherchez n’existe pas, ou plus. Passez la souris sur le titre si vous voulez la casser encore un peu.",
-  home: "Retour à l’accueil",
-  rep: "Signaler le lien cassé",
-  homeHref: "/",
-  repHref: "mailto:contact@polynux.dev?subject=Lien%20cass%C3%A9",
-};
-const en: typeof fr = {
-  title: "Page not found · Polynux Développement",
-  code: "Error 404",
-  fix: "This page is broken.",
-  sub: "Don’t panic, fixing things is my job. The page you’re looking for doesn’t exist, or not anymore. Hover the title if you’d like to break it a bit more.",
-  home: "Back to the homepage",
-  rep: "Report the broken link",
-  homeHref: "/en/",
-  repHref: "mailto:contact@polynux.dev?subject=Broken%20link",
-};
+// One 404 file serves both languages: French by default, English when the missing URL is under /en/
+// or through the header switch (client-side; without JavaScript the switch links to each homepage).
+const pick = (d: typeof fr) => ({
+  ...d.notFound,
+  skip: d.skip,
+  themeLabel: d.themeLabel,
+  homeHref: d === en ? "/en/" : "/",
+});
+const t = pick(fr);
 ---
 
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fr.title}</title>
-    <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body>
-    <header>
-      <a class="brand" href="/" data-href>Guillaume Dorce <span>· Polynux Développement</span></a>
-      <div class="lang" role="group" aria-label="Langue / Language">
-        <button type="button" aria-pressed="true" data-lang="fr">FR</button><button
-          type="button"
-          aria-pressed="false"
-          data-lang="en">EN</button
-        >
+<Layout lang="fr" dict={fr} title={t.title} noindex>
+  <a class="skip" href="#contenu" data-i="skip">{t.skip}</a>
+  <Header lang="fr" dict={fr} homeHref="/" />
+  <main id="contenu" data-fr={JSON.stringify(t)} data-en={JSON.stringify(pick(en))}>
+    <div class="nf">
+      <div class="wrap">
+        <p class="code" data-i="code">{t.code}</p>
+        <h1 class="fix" id="fix">{t.fix}</h1>
+        <p class="sub" data-i="sub">{t.sub}</p>
+        <div class="act">
+          <a class="btn" href="/" data-i="home" data-href>{t.home}</a>
+          <a class="btn btn-secondary" href={t.repHref} data-i="rep" id="rep">{t.rep}</a>
+        </div>
       </div>
-    </header>
-    <main data-fr={JSON.stringify(fr)} data-en={JSON.stringify(en)}>
-      <p class="code" data-i="code">{fr.code}</p>
-      <h1 class="fix" id="fix">{fr.fix}</h1>
-      <p class="sub" data-i="sub">{fr.sub}</p>
-      <div class="act">
-        <a class="btn" href="/" data-i="home" data-href>{fr.home}</a><a
-          class="alt"
-          href={fr.repHref}
-          data-i="rep"
-          id="rep">{fr.rep}</a
-        >
-      </div>
-    </main>
-  </body>
-</html>
+    </div>
+  </main>
+</Layout>
 
-<style is:global>
-  :root {
-    --bg: #fff;
-    --ink: #0c0f14;
-    --ink-2: #4e5661;
-    --ok: #0a8f5a;
-    --ok-ink: #06784b;
-    --hot: #d4382f;
-    --mint: #e6f5ed;
-    --g: clamp(16px, 4vw, 64px);
-  }
-  * {
-    box-sizing: border-box;
-  }
-  body {
-    margin: 0;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Schibsted Grotesk Variable", "Schibsted Grotesk", sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  ::selection {
-    background: var(--ok);
-    color: #fff;
-  }
-  a {
-    color: inherit;
-  }
-  :focus-visible {
-    outline: 3px solid var(--ok);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px var(--g);
-  }
-  .brand {
-    font-weight: 800;
-    text-decoration: none;
-  }
-  .brand span {
-    font-weight: 500;
-    color: var(--ink-2);
-  }
-  .lang {
-    display: flex;
-    border: 1px solid #e1e4e2;
-    border-radius: 999px;
-    padding: 3px;
-  }
-  .lang button {
-    all: unset;
-    cursor: pointer;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.82rem;
-    color: var(--ink-2);
-  }
-  .lang button[aria-pressed="true"] {
-    background: var(--ink);
-    color: #fff;
-  }
-  main {
-    flex: 1;
+<style>
+  /* Not `main > .wrap`: the page has no left line. */
+  .nf {
+    min-height: calc(100svh - 65px);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: clamp(24px, 6vh, 64px) var(--g) clamp(48px, 10vh, 120px);
+    padding: clamp(2.5rem, 8vh, 5rem) 0 clamp(3.5rem, 12vh, 7rem);
+  }
+  .nf .wrap {
+    width: 100%;
+  }
+  @media (min-width: 960px) {
+    .nf .wrap {
+      padding-left: clamp(2rem, 8vw, 8rem);
+    }
   }
   .code {
-    margin: 0 0 12px;
+    margin: 0 0 0.9rem;
+    font-family: var(--font-display);
+    font-stretch: 112%;
     font-weight: 800;
-    color: var(--hot);
+    color: var(--amber-ink);
     font-variant-numeric: tabular-nums;
   }
   .fix {
     margin: 0;
-    font-weight: 900;
-    font-size: clamp(3.2rem, 11vw, 10rem);
-    line-height: 0.92;
-    letter-spacing: -0.04em;
+    font-size: clamp(2.9rem, 8.5vw, 7rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
     max-width: 12ch;
     cursor: default;
   }
-  .fix .w {
+  .fix :global(.w) {
     display: inline-block;
     white-space: nowrap;
   }
-  .fix .ch {
+  .fix :global(.ch) {
     display: inline-block;
     transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r, 0deg)) scaleX(var(--sx, 1));
     transition:
@@ -165,49 +78,27 @@ const en: typeof fr = {
       color 0.4s;
     will-change: transform;
   }
-  .fix .ch.b {
+  .fix :global(.ch.b) {
     transition:
       transform 0.22s cubic-bezier(0.3, 1.4, 0.5, 1),
       color 0.15s;
   }
-  .fix .ch.k {
-    color: var(--hot);
+  .fix :global(.ch.k) {
+    color: var(--amber-ink);
   }
-  .fix .dot {
-    color: var(--ok);
+  .fix :global(.dot) {
+    color: var(--green);
   }
   .sub {
-    margin: clamp(24px, 4vw, 40px) 0 28px;
+    margin: clamp(1.5rem, 3vw, 2.25rem) 0 1.75rem;
     max-width: 46ch;
-    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    font-size: clamp(1.1rem, 1.6vw, 1.25rem);
     color: var(--ink-2);
   }
   .act {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 24px;
-    align-items: center;
-  }
-  .btn {
-    display: inline-flex;
-    background: var(--ok);
-    color: #fff;
-    font-weight: 700;
-    padding: 0.9em 1.35em;
-    border-radius: 10px;
-    text-decoration: none;
-  }
-  .btn:hover {
-    background: var(--ok-ink);
-  }
-  .alt {
-    font-weight: 700;
-    text-underline-offset: 0.25em;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .fix .ch {
-      transition: none !important;
-    }
+    gap: 0.75rem;
   }
 </style>
 
@@ -215,13 +106,16 @@ const en: typeof fr = {
   // The headline arrives out of true and is set straight; hovering knocks it out again.
   type Letter = HTMLSpanElement & { _t?: number; _broken?: boolean };
   type Strings = Record<string, string>;
+  type Lang = "fr" | "en";
   const main = document.querySelector("main") as HTMLElement;
   const fix = document.getElementById("fix") as HTMLElement;
   const rep = document.getElementById("rep") as HTMLAnchorElement;
-  const strings: Record<"fr" | "en", Strings> = {
+  const theme = document.getElementById("theme");
+  const strings: Record<Lang, Strings> = {
     fr: JSON.parse(main.dataset.fr ?? "{}"),
     en: JSON.parse(main.dataset.en ?? "{}"),
   };
+  const langLinks = [...document.querySelectorAll<HTMLAnchorElement>(".lang-switch a[hreflang]")];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let chars: Letter[] = [];
 
@@ -276,15 +170,17 @@ const en: typeof fr = {
     });
   }
 
-  function setLang(lang: "fr" | "en") {
+  function setLang(lang: Lang) {
     const t = strings[lang];
     document.documentElement.lang = lang;
     document.title = t.title;
-    document
-      .querySelectorAll("[data-lang]")
-      .forEach((x) => x.setAttribute("aria-pressed", String((x as HTMLElement).dataset.lang === lang)));
+    langLinks.forEach((a) => {
+      if (a.hreflang === lang) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
     document.querySelectorAll<HTMLElement>("[data-i]").forEach((n) => (n.textContent = t[n.dataset.i ?? ""] ?? ""));
-    document.querySelectorAll<HTMLAnchorElement>("[data-href]").forEach((a) => (a.href = t.homeHref));
+    document.querySelectorAll<HTMLAnchorElement>("[data-href], .wordmark a").forEach((a) => (a.href = t.homeHref));
+    theme?.setAttribute("aria-label", t.themeLabel);
     rep.href = t.repHref;
     setText(t.fix);
     measure();
@@ -298,6 +194,13 @@ const en: typeof fr = {
     measure();
     intro();
   }
+  // The header switch translates this page in place instead of leaving for a homepage.
+  langLinks.forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      setLang(a.hreflang === "en" ? "en" : "fr");
+    }),
+  );
   addEventListener("resize", measure);
   document.fonts?.ready.then(measure);
   if (!reduce) {
@@ -345,7 +248,4 @@ const en: typeof fr = {
       }),
     );
   }
-  document
-    .querySelectorAll<HTMLElement>("[data-lang]")
-    .forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang === "en" ? "en" : "fr")));
 </script>

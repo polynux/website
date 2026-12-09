@@ -13,9 +13,11 @@ interface Props {
   /** Paths of this page in each language, for canonical and hreflang (default: the homepage). */
   pathFr?: string;
   pathEn?: string;
+  /** Error pages: not indexed, no canonical or alternates (they have no URL of their own). */
+  noindex?: boolean;
 }
 
-const { lang, dict, pathFr = "/", pathEn = "/en/" } = Astro.props;
+const { lang, dict, pathFr = "/", pathEn = "/en/", noindex = false } = Astro.props;
 const title = Astro.props.title ?? dict.meta.title;
 const description = Astro.props.description ?? dict.meta.description;
 const site = Astro.site ?? new URL("https://polynux.dev");
@@ -38,17 +40,25 @@ const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="fr" href={urlFr} />
-    <link rel="alternate" hreflang="en" href={urlEn} />
-    <link rel="alternate" hreflang="x-default" href={urlFr} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:locale" content={dict.meta.ogLocale} />
-    <meta property="og:locale:alternate" content={lang === "en" ? "fr_FR" : "en_GB"} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={canonical} />
+          <link rel="alternate" hreflang="fr" href={urlFr} />
+          <link rel="alternate" hreflang="en" href={urlEn} />
+          <link rel="alternate" hreflang="x-default" href={urlFr} />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:locale" content={dict.meta.ogLocale} />
+          <meta property="og:locale:alternate" content={lang === "en" ? "fr_FR" : "en_GB"} />
+        </>
+      )
+    }
     {plausibleSrc && plausibleDomain && <script is:inline defer data-domain={plausibleDomain} src={plausibleSrc} />}
     <slot name="head" />
   </head>
