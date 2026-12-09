@@ -1,0 +1,160 @@
+---
+// Palette switcher for trying colour options on the real pages. Rendered in <head> by Layout,
+// only in `pnpm dev` or with PUBLIC_PALETTE_LAB=1; never in a release (scripts/build.sh unsets it).
+// Choice: ?palette=<id> in the URL, else the last one picked (localStorage), else the live palette.
+import { palettes, paletteCss } from "../styles/palettes";
+
+const list = palettes.map((p) => ({
+  id: p.id,
+  name: p.name,
+  note: p.note,
+  sw: [p.light.bg, p.light.ink, p.light.accent, p.dark.bg, p.dark.accent],
+}));
+---
+
+<style is:inline set:html={paletteCss()}></style>
+<script is:inline define:vars={{ list }}>
+  (() => {
+    const ids = list.map((p) => p.id);
+    const fromUrl = new URLSearchParams(location.search).get("palette");
+    let cur = "sapin";
+    try {
+      const stored = localStorage.getItem("palette");
+      if (fromUrl && ids.includes(fromUrl)) localStorage.setItem("palette", fromUrl);
+      cur = fromUrl && ids.includes(fromUrl) ? fromUrl : stored && ids.includes(stored) ? stored : "sapin";
+    } catch (e) {
+      if (fromUrl && ids.includes(fromUrl)) cur = fromUrl;
+    }
+    const root = document.documentElement;
+    root.setAttribute("data-palette", cur);
+
+    const build = () => {
+      const box = document.createElement("div");
+      box.className = "palette-lab";
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", "Palette (labo)");
+      box.innerHTML =
+        '<button type="button" class="pl-toggle" aria-expanded="false">Palette</button><div class="pl-list" hidden></div>';
+      const toggle = box.querySelector(".pl-toggle");
+      const panel = box.querySelector(".pl-list");
+      const label = () => (toggle.textContent = "Palette : " + list.find((p) => p.id === cur).name);
+      list.forEach((p) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.id = p.id;
+        b.title = p.note;
+        b.setAttribute("aria-pressed", String(p.id === cur));
+        b.innerHTML =
+          '<span class="pl-sw">' +
+          p.sw.map((c) => '<i style="background:' + c + '"></i>').join("") +
+          "</span><span><b>" +
+          p.name +
+          "</b><small>" +
+          p.note +
+          "</small></span>";
+        b.addEventListener("click", () => {
+          cur = p.id;
+          root.setAttribute("data-palette", cur);
+          try {
+            localStorage.setItem("palette", cur);
+          } catch (e) {}
+          const url = new URL(location.href);
+          url.searchParams.set("palette", cur);
+          history.replaceState(null, "", url);
+          panel.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          label();
+        });
+        panel.appendChild(b);
+      });
+      toggle.addEventListener("click", () => {
+        const open = panel.hidden;
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+      label();
+      document.body.appendChild(box);
+    };
+    if (document.body) build();
+    else document.addEventListener("DOMContentLoaded", build);
+  })();
+</script>
+<style is:inline>
+  .palette-lab {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 1000;
+    font:
+      600 14px/1.3 system-ui,
+      sans-serif;
+    color: #111;
+  }
+  .palette-lab button {
+    font: inherit;
+    cursor: pointer;
+  }
+  .palette-lab .pl-toggle {
+    background: #111;
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 14px;
+    box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.5);
+  }
+  .palette-lab .pl-list {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);
+    width: min(300px, calc(100vw - 24px));
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.45);
+    display: grid;
+    gap: 2px;
+  }
+  .palette-lab .pl-list[hidden] {
+    display: none;
+  }
+  .palette-lab .pl-list button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    background: transparent;
+    color: #111;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    padding: 6px 8px;
+  }
+  .palette-lab .pl-list button:hover {
+    background: #f2f2f2;
+  }
+  .palette-lab .pl-list button[aria-pressed="true"] {
+    border-color: #111;
+  }
+  .palette-lab .pl-sw {
+    display: flex;
+    flex: none;
+  }
+  .palette-lab .pl-sw i {
+    width: 14px;
+    height: 28px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+  }
+  .palette-lab .pl-sw i:first-child {
+    border-radius: 6px 0 0 6px;
+  }
+  .palette-lab .pl-sw i:last-child {
+    border-radius: 0 6px 6px 0;
+  }
+  .palette-lab .pl-list b {
+    display: block;
+  }
+  .palette-lab .pl-list small {
+    display: block;
+    font-weight: 400;
+    color: #555;
+  }
+</style>

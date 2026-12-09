@@ -57,6 +57,8 @@ server_env=$(
 # The server secrets are in $server_env now; keep them out of the environment of pnpm and its
 # dependencies' install scripts.
 unset TURNSTILE_SECRET SMTP_USER SMTP_PASS
+# The palette lab is a local tool; a release never carries it.
+unset PUBLIC_PALETTE_LAB
 
 echo "==> Dépendances"
 pnpm install --frozen-lockfile --config.confirmModulesPurge=false

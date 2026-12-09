@@ -98,17 +98,17 @@ const { dict } = Astro.props;
   }
   .layer[data-n="4"] {
     --lb: var(--l4);
-    --lc: #fff;
+    --lc: var(--on-dark);
     border-color: var(--l4);
   }
   .layer[data-n="5"] {
     --lb: var(--l5);
-    --lc: #fff;
+    --lc: var(--on-dark);
     border-color: var(--l5);
   }
   .layer[data-n="4"] .layer-desc,
   .layer[data-n="5"] .layer-desc {
-    color: #e6ecea;
+    color: var(--on-dark-2);
   }
   .layer:hover,
   .layer:focus-within {
@@ -238,24 +238,24 @@ const { dict } = Astro.props;
   }
   .slab[data-n="1"] {
     --sb: var(--l1);
-    --se: #c9d6d0;
-    outline-color: #c7d2cc;
+    --se: var(--e1);
+    outline-color: var(--line);
   }
   .slab[data-n="2"] {
     --sb: var(--l2);
-    --se: #bccbc4;
+    --se: var(--e2);
   }
   .slab[data-n="3"] {
     --sb: var(--l3);
-    --se: #a9bcb4;
+    --se: var(--e3);
   }
   .slab[data-n="4"] {
     --sb: var(--l4);
-    --se: #1a2b31;
+    --se: var(--e4);
   }
   .slab[data-n="5"] {
     --sb: var(--l5);
-    --se: #09121a;
+    --se: var(--e5);
   }
   .slab.on {
     transform: translateZ(calc(var(--z) * var(--gap) + 26px));
@@ -264,23 +264,9 @@ const { dict } = Astro.props;
   .iso.hov .slab:not(.on):not(.hit) {
     filter: saturate(0.6) opacity(0.55);
   }
-  :global(html[data-theme="dark"]) .slab[data-n="1"] {
-    --se: #152229;
-    outline-color: #2b3b42;
-  }
-  :global(html[data-theme="dark"]) .slab[data-n="2"] {
-    --se: #111d23;
-  }
-  :global(html[data-theme="dark"]) .slab[data-n="3"] {
-    --se: #0d171c;
-  }
-  :global(html[data-theme="dark"]) .slab[data-n="4"] {
-    --se: #050a0d;
-    outline-color: #2b3b42;
-  }
+  :global(html[data-theme="dark"]) .slab[data-n="4"],
   :global(html[data-theme="dark"]) .slab[data-n="5"] {
-    --se: #020507;
-    outline-color: #2b3b42;
+    outline-color: var(--line);
   }
   @property --gap {
     syntax: "<length>";

@@ -8,6 +8,8 @@ interface ImportMetaEnv {
   readonly PUBLIC_LEGAL_HOST_NAME?: string;
   readonly PUBLIC_LEGAL_HOST_ADDRESS?: string;
   readonly PUBLIC_LEGAL_HOST_PHONE?: string;
+  /** "1": palette switcher in a local build (always on in `pnpm dev`, never in a release). */
+  readonly PUBLIC_PALETTE_LAB?: string;
 }
 
 interface ImportMeta {

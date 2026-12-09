@@ -10,6 +10,9 @@ pnpm exec prettier --check .
 echo "==> Types (astro check)"
 pnpm exec astro check
 
+echo "==> Palettes (contraste, cohérence avec global.css)"
+node scripts/check-palettes.ts
+
 echo "==> Go (gofmt, vet, tests)"
 (
   cd server

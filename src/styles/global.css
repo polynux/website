@@ -16,6 +16,14 @@
   --l3: #d3dfda;
   --l4: #2a4048;
   --l5: #12202b;
+  /* Edges of the 3D stack slabs, and text on its dark layers */
+  --e1: #c9d6d0;
+  --e2: #bccbc4;
+  --e3: #a9bcb4;
+  --e4: #1a2b31;
+  --e5: #09121a;
+  --on-dark: #fff;
+  --on-dark-2: #e6ecea;
   --radius: 14px;
   --max: 1120px;
   --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -35,6 +43,11 @@ html[data-theme="dark"] {
   --l3: #17262c;
   --l4: #0d171c;
   --l5: #070e12;
+  --e1: #152229;
+  --e2: #111d23;
+  --e3: #0d171c;
+  --e4: #050a0d;
+  --e5: #020507;
   --amber-ink: #f2b35e;
   --amber-bg: #3a2a14;
   --orange: #ff7a2e;

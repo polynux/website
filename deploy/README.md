@@ -156,6 +156,21 @@ arrivent dans `data/contact/`, les statistiques dans `data/analytics/`
 
 Tests : `pnpm check`.
 
+## Tester des palettes de couleurs
+
+`pnpm dev` affiche en bas à gauche un sélecteur de palettes : la palette
+actuelle (« Sapin ») et des variantes, en clair et en sombre, appliquées au
+vrai site. Le choix est gardé d'une page à l'autre et visible dans l'URL
+(`?palette=encre`), pour partager un lien. Avec le binaire Go :
+`PUBLIC_PALETTE_LAB=1 pnpm serve`. Une release n'embarque jamais le sélecteur
+(`build.sh` retire la variable).
+
+Les palettes sont dans `src/styles/palettes.ts` : une dizaine de couleurs de
+base par thème, le reste (couches et tranches de la coupe) en est dérivé.
+`pnpm check` vérifie le contraste AA de chaque palette. Pour adopter une
+palette, recopier ses valeurs dans `global.css` (et dans l'entrée « sapin »,
+que `pnpm check` compare à `global.css`).
+
 ## À faire
 
 - La CSP autorise encore `'unsafe-inline'` pour les scripts et styles
