@@ -56,7 +56,7 @@ export const fr = {
     },
     abandonne: {
       text: "C'est abandonné : je le reprends. Je commence par un audit, puis je remets à jour et j'entretiens chaque mois.",
-      price: "Audit dès 150 €, entretien dès 40 €/mois.",
+      price: "Audit dès 100 €, entretien dès 40 €/mois.",
       cta: "Pré-remplir le message",
       msg: "Bonjour, mon site est abandonné par mon ancien prestataire.\nAdresse du site : \nCe que je sais : ",
     },
@@ -67,7 +67,7 @@ export const fr = {
       msg: "Bonjour, je n'ai pas encore de site.\nMon activité : \nCe qu'il me faut (présentation, boutique, prise de contact) : ",
     },
   },
-  heroPrices: "Dépannage 60 €/h · Audit dès 150 € · Entretien dès 40 €/mois",
+  heroPrices: "Dépannage 60 €/h · Audit dès 100 € · Entretien dès 40 €/mois",
   cta: "Me parler de votre site",
   agencyQ: "Vous êtes une agence ou un recruteur ?",
   agencyLink: "Voir la fiche technique",
@@ -94,7 +94,7 @@ export const fr = {
     {
       t: "Audit",
       d: "Sécurité, versions, mobile, référencement, cookies et RGPD : un état des lieux clair, en français.",
-      p: "dès 150 €",
+      p: "dès 100 €",
     },
     {
       t: "Dépannage",
@@ -136,14 +136,23 @@ export const fr = {
   ],
 
   workH: "Réalisations",
+  workVisit: "Voir le site",
   work: [
     {
+      id: "afps" as const,
       title: "AFPS · Association Former Pour Sauver",
+      href: "https://assoformersauver.fr/",
+      site: "assoformersauver.fr",
+      shotAlt: "Page d’accueil du site de l’AFPS",
       desc: "Association de formation aux premiers secours : site WordPress, transfert du nom de domaine, identité visuelle complète (logo, flyers, QR codes).",
       layers: "Couches : la page, le domaine.",
     },
     {
-      title: "Pinatonphotos · pinatonphotos.fr",
+      id: "pinatonphotos" as const,
+      title: "Pinatonphotos",
+      href: "https://pinatonphotos.fr/",
+      site: "pinatonphotos.fr",
+      shotAlt: "Page d’accueil du site Pinaton Photographie",
       desc: "Photographe professionnel : application Laravel sur mesure avec galeries privées protégées par mot de passe pour chaque client, environ 74 Go de photos. Je l'héberge, je la maintiens, sauvegardes chiffrées.",
       layers: "Couches : la page, le code, l’hébergement, les sauvegardes.",
     },
@@ -188,19 +197,20 @@ export const fr = {
   projH: "Ce que je construis pour moi",
   projects: [
     {
-      name: "staging",
-      desc: "Crée en une commande une copie de test d’un site client, pour essayer sans toucher au vrai.",
+      name: "gsb",
+      desc: "Sauvegarde les parties de jeux sous Linux dès qu’on quitte le jeu : un dépôt Borg par jeu, une copie hors site, des archives mensuelles jamais effacées.",
       tag: "Go",
     },
     {
-      name: "tarteauxmyrtilles",
-      desc: "Bandeau de cookies léger et conforme au RGPD, utilisé sur les sites clients.",
-      tag: "JavaScript",
+      name: "codemode-mcp",
+      desc: "Serveur MCP qui permet à un agent IA d’enchaîner, de filtrer et de répéter des appels d’outils en un seul aller-retour.",
+      tag: "TypeScript",
     },
     {
       name: "platypus-launcher",
       desc: "Lanceur de jeux pour Linux, avec extensions Steam, Epic, GOG et Amazon.",
       tag: "Go",
+      href: "https://github.com/polynux/platypus-launcher",
     },
     {
       name: "jellyfin-lite · plex-lite",

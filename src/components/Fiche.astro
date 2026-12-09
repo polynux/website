@@ -48,7 +48,7 @@ const { dict } = Astro.props;
         {
           dict.projects.map((p) => (
             <li>
-              <b>{p.name}</b>
+              <b>{"href" in p && p.href ? <a href={p.href}>{p.name}</a> : p.name}</b>
               <span>{p.desc}</span>
               <em>{p.tag}</em>
             </li>

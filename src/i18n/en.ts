@@ -55,7 +55,7 @@ export const en: Dict = {
     },
     abandonne: {
       text: "It's abandoned: I'll take it over. I start with an audit, then update and maintain it every month.",
-      price: "Audit from €150, maintenance from €40/month.",
+      price: "Audit from €100, maintenance from €40/month.",
       cta: "Pre-fill the message",
       msg: "Hello, my website was abandoned by my previous provider.\nWebsite address: \nWhat I know: ",
     },
@@ -66,7 +66,7 @@ export const en: Dict = {
       msg: "Hello, I don't have a website yet.\nMy business: \nWhat I need (presentation, shop, contact): ",
     },
   },
-  heroPrices: "Repairs €60/h · Audit from €150 · Maintenance from €40/month",
+  heroPrices: "Repairs €60/h · Audit from €100 · Maintenance from €40/month",
   cta: "Tell me about your website",
   agencyQ: "Are you an agency or a recruiter?",
   agencyLink: "See the technical sheet",
@@ -89,7 +89,7 @@ export const en: Dict = {
     {
       t: "Audit",
       d: "Security, versions, mobile, search, cookies and GDPR: a clear report in plain language.",
-      p: "from €150",
+      p: "from €100",
     },
     { t: "Repairs", d: "Checkout stuck, blank page, silent form: I find the cause and fix it.", p: "€60 per hour" },
     {
@@ -119,14 +119,23 @@ export const en: Dict = {
   ],
 
   workH: "Selected work",
+  workVisit: "Visit the site",
   work: [
     {
+      id: "afps",
       title: "AFPS · Association Former Pour Sauver",
+      href: "https://assoformersauver.fr/",
+      site: "assoformersauver.fr",
+      shotAlt: "Homepage of the AFPS website",
       desc: "First-aid training non-profit: WordPress website, domain transfer, full visual identity (logo, flyers, QR codes).",
       layers: "Layers: the page, the domain.",
     },
     {
-      title: "Pinatonphotos · pinatonphotos.fr",
+      id: "pinatonphotos",
+      title: "Pinatonphotos",
+      href: "https://pinatonphotos.fr/",
+      site: "pinatonphotos.fr",
+      shotAlt: "Homepage of the Pinaton Photographie website",
       desc: "Professional photographer: custom Laravel app with password-protected private galleries for each client, about 74 GB of photos. I host it, I maintain it, encrypted backups.",
       layers: "Layers: the page, the code, hosting, backups.",
     },
@@ -168,19 +177,20 @@ export const en: Dict = {
   projH: "What I build for myself",
   projects: [
     {
-      name: "staging",
-      desc: "Creates a test copy of a client site in one command, to try things without touching the real one.",
+      name: "gsb",
+      desc: "Backs up Linux game saves as soon as you quit the game: one Borg repository per game, an off-site copy, monthly archives that are never deleted.",
       tag: "Go",
     },
     {
-      name: "tarteauxmyrtilles",
-      desc: "A lightweight, GDPR-compliant cookie banner, used on client sites.",
-      tag: "JavaScript",
+      name: "codemode-mcp",
+      desc: "An MCP server that lets an AI agent chain, filter and repeat tool calls in a single round trip.",
+      tag: "TypeScript",
     },
     {
       name: "platypus-launcher",
       desc: "A game launcher for Linux, with Steam, Epic, GOG and Amazon plugins.",
       tag: "Go",
+      href: "https://github.com/polynux/platypus-launcher",
     },
     { name: "jellyfin-lite · plex-lite", desc: "Native apps that bring an old iPad back to life.", tag: "Objective-C" },
     {

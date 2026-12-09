@@ -1,16 +1,22 @@
 ---
+import { Image } from "astro:assets";
 import type { Dict } from "../i18n/fr";
+import afps from "../assets/work/afps.jpg";
+import pinatonphotos from "../assets/work/pinatonphotos.jpg";
 
 interface Props {
   dict: Dict;
 }
 
 const { dict } = Astro.props;
-// Which of the five layers each project touched (page, code, hosting, domain, backups).
-const minis = [
-  [true, false, false, true, false],
-  [true, true, true, false, true],
-];
+type Id = Dict["work"][number]["id"];
+// Homepage screenshots (1440×900, taken 2026-12-09) and which of the five layers each project
+// touched (page, code, hosting, domain, backups).
+const shots = { afps, pinatonphotos } satisfies Record<Id, ImageMetadata>;
+const minis: Record<Id, boolean[]> = {
+  afps: [true, false, false, true, false],
+  pinatonphotos: [true, true, true, false, true],
+};
 ---
 
 <section class="block" aria-labelledby="h-work">
@@ -18,17 +24,33 @@ const minis = [
   <div class="block-body">
     <div class="cards c2">
       {
-        dict.work.map((w, i) => (
+        dict.work.map((w) => (
           <article class="card work-card">
-            <div class="mini" aria-hidden="true">
-              {minis[i].map((on) => (
-                <i class:list={{ on }} />
-              ))}
-            </div>
-            <h3>{w.title}</h3>
+            <a class="shot" href={w.href} tabindex="-1" aria-hidden="true">
+              <Image
+                src={shots[w.id]}
+                alt=""
+                widths={[480, 720, 1080]}
+                sizes="(min-width: 1120px) 520px, (min-width: 760px) 45vw, 92vw"
+                loading="lazy"
+              />
+            </a>
+            <h3>
+              <a href={w.href}>{w.title}</a>
+            </h3>
             <p>{w.desc}</p>
             <p class="wl">
+              <span class="mini" aria-hidden="true">
+                {minis[w.id].map((on) => (
+                  <i class:list={{ on }} />
+                ))}
+              </span>
               <span>{w.layers}</span>
+            </p>
+            <p class="visit">
+              <a href={w.href}>
+                {dict.workVisit} · {w.site} <span aria-hidden="true">↗</span>
+              </a>
             </p>
           </article>
         ))
@@ -39,31 +61,64 @@ const minis = [
 
 <style>
   .card.work-card {
-    padding: 1.6rem;
+    padding: 0 0 1.4rem;
+    overflow: hidden;
+  }
+  .work-card > :not(.shot) {
+    padding-inline: 1.4rem;
+  }
+  .shot {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 0.6rem;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .work-card:hover .shot img {
+    transform: scale(1.03);
+  }
+  .work-card h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .work-card h3 a:hover {
+    color: var(--accent);
   }
   .mini {
-    display: flex;
+    display: inline-flex;
     flex-direction: column;
-    gap: 3px;
-    width: 120px;
-    margin-bottom: 0.8rem;
+    gap: 2px;
+    width: 44px;
+    flex: none;
   }
   .mini i {
     display: block;
-    height: 12px;
-    border-radius: 4px;
+    height: 5px;
+    border-radius: 2px;
     background: var(--line);
-    opacity: 0.6;
   }
   .mini i.on {
-    background: var(--green);
-    opacity: 1;
+    background: var(--accent);
   }
   .wl {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     font-size: 0.95rem;
     font-weight: 700;
     color: var(--ink) !important;
     margin-top: auto !important;
     padding-top: 0.5rem;
+  }
+  .visit {
+    font-weight: 700;
   }
 </style>
