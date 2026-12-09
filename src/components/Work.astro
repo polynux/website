@@ -1,0 +1,44 @@
+---
+import type { Dict } from "../i18n/fr";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+// Which of the five layers each project touched (page, code, hosting, domain, backups).
+const minis = [
+  [true, false, false, true, false],
+  [true, true, true, false, true],
+];
+---
+
+<section class="block" aria-labelledby="h-work">
+  <div class="block-head"><h2 id="h-work">{dict.workH}</h2></div>
+  <div class="block-body">
+    <div class="cards c2">
+      {
+        dict.work.map((w, i) => (
+          <article class="card work-card">
+            <div class="mini" aria-hidden="true">
+              {minis[i].map((on) => (
+                <i class:list={{ on }} />
+              ))}
+            </div>
+            <h3>{w.title}</h3>
+            <p>{w.desc}</p>
+            <p class="wl"><span>{w.layers}</span></p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .card.work-card{padding:1.6rem}
+  .mini{display:flex;flex-direction:column;gap:3px;width:120px;margin-bottom:.8rem}
+  .mini i{display:block;height:12px;border-radius:4px;background:var(--line);opacity:.6}
+  .mini i.on{background:var(--green);opacity:1}
+  .wl{font-size:.95rem;font-weight:700;color:var(--ink)!important;margin-top:auto!important;padding-top:.5rem}
+</style>

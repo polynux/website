@@ -1,0 +1,38 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import Services from "./Services.astro";
+import Changes from "./Changes.astro";
+import Work from "./Work.astro";
+import Steps from "./Steps.astro";
+import Fiche from "./Fiche.astro";
+import Contact from "./Contact.astro";
+import Footer from "./Footer.astro";
+import { fr } from "../i18n/fr";
+import { en } from "../i18n/en";
+
+interface Props {
+  lang: "fr" | "en";
+}
+
+const { lang } = Astro.props;
+const dict = lang === "en" ? en : fr;
+---
+
+<Layout lang={lang} dict={dict}>
+  <a class="skip" href="#contenu">{dict.skip}</a>
+  <Header lang={lang} dict={dict} />
+  <main id="contenu">
+    <div class="wrap">
+      <Hero dict={dict} />
+      <Services dict={dict} />
+      <Changes dict={dict} />
+      <Work dict={dict} />
+      <Steps dict={dict} />
+      <Fiche dict={dict} />
+      <Contact lang={lang} dict={dict} />
+    </div>
+  </main>
+  <Footer dict={dict} />
+</Layout>

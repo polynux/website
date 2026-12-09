@@ -1,5 +1,5 @@
 {
-  "name": "grossebeuteu",
+  "name": "polynux-website",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -9,13 +9,15 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@webtui/css": "^0.1.1",
-    "@webtui/plugin-nf": "^0.1.1",
-    "@webtui/theme-catppuccin": "^0.0.3",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "astro": "^5.8.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "prettier": "^3.5.3",
-    "prettier-plugin-astro": "0.14.1"
+    "prettier-plugin-astro": "0.14.1",
+    "typescript": "^5.9.3"
   }
 }

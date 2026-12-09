@@ -1,0 +1,219 @@
+---
+import "@fontsource-variable/schibsted-grotesk/wght.css";
+
+// One 404 file serves both languages: French by default, English through the switch (client-side).
+const fr = {
+  title: "Page introuvable · Polynux Développement",
+  code: "Erreur 404",
+  fix: "Cette page est cassée.",
+  sub: "Pas de panique, réparer c’est mon métier. La page que vous cherchez n’existe pas, ou plus. Passez la souris sur le titre si vous voulez la casser encore un peu.",
+  home: "Retour à l’accueil",
+  rep: "Signaler le lien cassé",
+  homeHref: "/",
+  repHref: "mailto:contact@polynux.dev?subject=Lien%20cass%C3%A9",
+};
+const en: typeof fr = {
+  title: "Page not found · Polynux Développement",
+  code: "Error 404",
+  fix: "This page is broken.",
+  sub: "Don’t panic, fixing things is my job. The page you’re looking for doesn’t exist, or not anymore. Hover the title if you’d like to break it a bit more.",
+  home: "Back to the homepage",
+  rep: "Report the broken link",
+  homeHref: "/en/",
+  repHref: "mailto:contact@polynux.dev?subject=Broken%20link",
+};
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fr.title}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" data-href>Guillaume Dorce <span>· Polynux Développement</span></a>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" aria-pressed="true" data-lang="fr">FR</button><button type="button" aria-pressed="false" data-lang="en"
+          >EN</button
+        >
+      </div>
+    </header>
+    <main data-fr={JSON.stringify(fr)} data-en={JSON.stringify(en)}>
+      <p class="code" data-i="code">{fr.code}</p>
+      <h1 class="fix" id="fix">{fr.fix}</h1>
+      <p class="sub" data-i="sub">{fr.sub}</p>
+      <div class="act">
+        <a class="btn" href="/" data-i="home" data-href>{fr.home}</a><a class="alt" href={fr.repHref} data-i="rep" id="rep"
+          >{fr.rep}</a
+        >
+      </div>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root{--bg:#fff;--ink:#0c0f14;--ink-2:#4e5661;--ok:#0a8f5a;--ok-ink:#06784b;--hot:#d4382f;--mint:#e6f5ed;--g:clamp(16px,4vw,64px)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:"Schibsted Grotesk Variable","Schibsted Grotesk",sans-serif;font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--ok);color:#fff}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--ok);outline-offset:3px;border-radius:4px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:20px var(--g)}
+  .brand{font-weight:800;text-decoration:none}
+  .brand span{font-weight:500;color:var(--ink-2)}
+  .lang{display:flex;border:1px solid #e1e4e2;border-radius:999px;padding:3px}
+  .lang button{all:unset;cursor:pointer;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.82rem;color:var(--ink-2)}
+  .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,6vh,64px) var(--g) clamp(48px,10vh,120px)}
+  .code{margin:0 0 12px;font-weight:800;color:var(--hot);font-variant-numeric:tabular-nums}
+  .fix{margin:0;font-weight:900;font-size:clamp(3.2rem,11vw,10rem);line-height:.92;letter-spacing:-.04em;max-width:12ch;cursor:default}
+  .fix .w{display:inline-block;white-space:nowrap}
+  .fix .ch{display:inline-block;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg)) scaleX(var(--sx,1));transition:transform .7s cubic-bezier(.16,1,.3,1),color .4s;will-change:transform}
+  .fix .ch.b{transition:transform .22s cubic-bezier(.3,1.4,.5,1),color .15s}
+  .fix .ch.k{color:var(--hot)}
+  .fix .dot{color:var(--ok)}
+  .sub{margin:clamp(24px,4vw,40px) 0 28px;max-width:46ch;font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--ink-2)}
+  .act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+  .btn{display:inline-flex;background:var(--ok);color:#fff;font-weight:700;padding:.9em 1.35em;border-radius:10px;text-decoration:none}
+  .btn:hover{background:var(--ok-ink)}
+  .alt{font-weight:700;text-underline-offset:.25em}
+  @media (prefers-reduced-motion:reduce){.fix .ch{transition:none!important}}
+</style>
+
+<script>
+  // The headline arrives out of true and is set straight; hovering knocks it out again.
+  type Letter = HTMLSpanElement & { _t?: number; _broken?: boolean };
+  type Strings = Record<string, string>;
+  const main = document.querySelector("main") as HTMLElement;
+  const fix = document.getElementById("fix") as HTMLElement;
+  const rep = document.getElementById("rep") as HTMLAnchorElement;
+  const strings: Record<"fr" | "en", Strings> = {
+    fr: JSON.parse(main.dataset.fr ?? "{}"),
+    en: JSON.parse(main.dataset.en ?? "{}"),
+  };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let chars: Letter[] = [];
+
+  function setText(t: string) {
+    fix.innerHTML = "";
+    chars = [];
+    t.split(" ").forEach((w, wi, arr) => {
+      const ws = document.createElement("span");
+      ws.className = "w";
+      [...w].forEach((c) => {
+        const s = document.createElement("span") as Letter;
+        s.className = "ch" + (c === "." ? " dot" : "");
+        s.textContent = c;
+        ws.appendChild(s);
+        chars.push(s);
+      });
+      fix.appendChild(ws);
+      if (wi < arr.length - 1) fix.appendChild(document.createTextNode(" "));
+    });
+    fix.setAttribute("aria-label", t);
+  }
+  function knock(s: Letter, amt: number) {
+    s.style.setProperty("--sx", (1 + (Math.random() * 2 - 1) * 0.35 * amt).toFixed(2));
+    s.style.setProperty("--dy", ((Math.random() * 2 - 1) * 0.16 * amt).toFixed(3) + "em");
+    s.style.setProperty("--dx", ((Math.random() * 2 - 1) * 0.04 * amt).toFixed(3) + "em");
+    s.style.setProperty("--r", ((Math.random() * 2 - 1) * 16 * amt).toFixed(1) + "deg");
+    s.classList.toggle("k", amt > 0.5 && Math.random() < 0.4);
+  }
+  function settle(s: Letter) {
+    ["--sx", "--dy", "--dx", "--r"].forEach((p) => s.style.removeProperty(p));
+    s.classList.remove("k", "b");
+    s._broken = false;
+  }
+  // Letter centres measured at rest: transforms never reflow, so these stay valid while letters move.
+  let centres: [number, number][] = [];
+  function measure() {
+    centres = chars.map((s) => {
+      const b = s.getBoundingClientRect();
+      return [b.left + b.width / 2 + scrollX, b.top + b.height / 2 + scrollY];
+    });
+  }
+  function intro() {
+    if (reduce) return;
+    chars.forEach((s) => {
+      s.style.transition = "none";
+      knock(s, 1);
+    });
+    void fix.offsetWidth;
+    chars.forEach((s, i) => {
+      s.style.transition = "";
+      setTimeout(() => settle(s), 350 + i * 35);
+    });
+  }
+
+  function setLang(lang: "fr" | "en") {
+    const t = strings[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelectorAll("[data-lang]").forEach((x) => x.setAttribute("aria-pressed", String((x as HTMLElement).dataset.lang === lang)));
+    document.querySelectorAll<HTMLElement>("[data-i]").forEach((n) => (n.textContent = t[n.dataset.i ?? ""] ?? ""));
+    document.querySelectorAll<HTMLAnchorElement>("[data-href]").forEach((a) => (a.href = t.homeHref));
+    rep.href = t.repHref;
+    setText(t.fix);
+    measure();
+    intro();
+  }
+
+  // Arriving from an English page (/en/…): start in English.
+  if (location.pathname.startsWith("/en/")) setLang("en");
+  else {
+    setText(fix.textContent ?? "");
+    measure();
+    intro();
+  }
+  addEventListener("resize", measure);
+  document.fonts?.ready.then(measure);
+  if (!reduce) {
+    const R = 120;
+    let raf = 0;
+    let px = 0;
+    let py = 0;
+    const tick = () => {
+      raf = 0;
+      chars.forEach((s, i) => {
+        const [cx, cy] = centres[i];
+        const d = Math.hypot(px - cx, py - cy);
+        if (d < R) {
+          clearTimeout(s._t);
+          s._t = 0;
+          if (!s._broken) {
+            s._broken = true;
+            s.classList.add("b");
+            knock(s, Math.max(0.35, 1 - d / R));
+          }
+        } else if (s._broken && !s._t) {
+          s._t = window.setTimeout(() => {
+            s._t = 0;
+            settle(s);
+          }, 260);
+        }
+      });
+    };
+    fix.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      px = e.pageX;
+      py = e.pageY;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    fix.addEventListener("pointerleave", () =>
+      chars.forEach((s, i) => {
+        clearTimeout(s._t);
+        s._t = window.setTimeout(() => {
+          s._t = 0;
+          settle(s);
+        }, 120 + i * 14);
+      }),
+    );
+  }
+  document.querySelectorAll<HTMLElement>("[data-lang]").forEach((b) =>
+    b.addEventListener("click", () => setLang(b.dataset.lang === "en" ? "en" : "fr")),
+  );
+</script>
