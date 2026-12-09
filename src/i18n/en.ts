@@ -171,6 +171,7 @@ export const en: Dict = {
     honeypot: "Leave this field empty",
     send: "Send the message",
     sending: "Sending…",
+    noJs: "This form needs JavaScript for its anti-robot check. Without JavaScript, write to me directly at contact@polynux.dev.",
     turnstileDev: "Turnstile (development): no key configured",
     fieldErrors: {
       name: "Please enter your name.",

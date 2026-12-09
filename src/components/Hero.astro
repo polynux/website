@@ -257,11 +257,17 @@ const t = dict.intro;
       sessionStorage.setItem("pdIntro", "1");
     } catch (e) {}
   }
+  // While the 2011 curtain plays over the hero, its links and buttons stay out of the tab order.
+  const heroGrid = document.querySelector<HTMLElement>(".hero-grid");
+  const cover = (on: boolean) => {
+    if (heroGrid) heroGrid.inert = on;
+  };
   function stop() {
     token++;
     dlg.classList.remove("show");
     cur.style.opacity = "0";
     skip.hidden = true;
+    cover(false);
   }
   function finish() {
     stop();
@@ -309,6 +315,7 @@ const t = dict.intro;
     const my = ++token;
     set(100);
     skip.hidden = false;
+    cover(true);
     wait(my, 300)
       .then((ok) => {
         if (!ok) return false;

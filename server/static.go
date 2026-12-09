@@ -51,10 +51,23 @@ func (s *server) handleStatic(w http.ResponseWriter, r *http.Request) {
 	default:
 		w.Header().Set("Cache-Control", "public, max-age=3600")
 	}
-	if html && r.Method == http.MethodGet && s.analytics != nil {
+	sw := &statusWriter{ResponseWriter: w, code: http.StatusOK}
+	http.ServeContent(sw, r, name, info.ModTime(), rs)
+	// Count a page view only when the page was actually sent (not a 304 revalidation or a range).
+	if html && r.Method == http.MethodGet && s.analytics != nil && sw.code == http.StatusOK {
 		s.analytics.record(r, pagePath(name), s.clientIP(r))
 	}
-	http.ServeContent(w, r, name, info.ModTime(), rs)
+}
+
+// statusWriter remembers the status code written through it.
+type statusWriter struct {
+	http.ResponseWriter
+	code int
+}
+
+func (s *statusWriter) WriteHeader(code int) {
+	s.code = code
+	s.ResponseWriter.WriteHeader(code)
 }
 
 // resolve maps a URL path to a regular file inside dist.
@@ -123,7 +136,9 @@ func (s *server) securityHeaders(next http.Handler) http.Handler {
 // Range requests are passed through untouched so byte ranges stay valid.
 func gzipHandler(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if !acceptsGzip(r.Header.Get("Accept-Encoding")) || r.Header.Get("Range") != "" {
+		// Every response varies on Accept-Encoding, compressed or not, so shared caches keep them apart.
+		w.Header().Add("Vary", "Accept-Encoding")
+		if r.Method == http.MethodHead || !acceptsGzip(r.Header.Get("Accept-Encoding")) || r.Header.Get("Range") != "" {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -174,7 +189,6 @@ func (g *gzipWriter) WriteHeader(code int) {
 			h.Get("Content-Encoding") == "" && compressible(h.Get("Content-Type")) {
 			g.enabled = true
 			h.Set("Content-Encoding", "gzip")
-			h.Add("Vary", "Accept-Encoding")
 			h.Del("Content-Length")
 		}
 	}

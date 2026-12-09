@@ -96,6 +96,15 @@ const { dict } = Astro.props;
     const slabs = new Map<string, HTMLElement>();
     iso.querySelectorAll<HTMLElement>(".slab").forEach((s) => slabs.set(s.dataset.n ?? "", s));
 
+    // Collapsed bodies leave the accessibility tree, so screen readers match what aria-expanded says.
+    const syncInert = () =>
+      btns.forEach((b) => {
+        const body = document.getElementById(b.getAttribute("aria-controls") ?? "");
+        if (body) body.inert = b.getAttribute("aria-expanded") !== "true";
+      });
+    new MutationObserver(syncInert).observe(layers, { subtree: true, attributeFilter: ["aria-expanded"] });
+    syncInert();
+
     btns.forEach((b) =>
       b.addEventListener("click", () => {
         b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") === "true" ? "false" : "true");

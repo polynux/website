@@ -172,6 +172,7 @@ export const fr = {
     honeypot: "Ne pas remplir ce champ",
     send: "Envoyer le message",
     sending: "Envoi…",
+    noJs: "Ce formulaire a besoin de JavaScript pour sa vérification anti-robot. Sans JavaScript, écrivez-moi directement à contact@polynux.dev.",
     turnstileDev: "Turnstile (développement) : pas de clé configurée",
     fieldErrors: {
       name: "Indiquez votre nom.",

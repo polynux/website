@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"crypto/rand"
 	"crypto/tls"
+	"encoding/binary"
 	"encoding/hex"
 	"errors"
 	"fmt"
@@ -34,7 +35,9 @@ func buildMail(from, to string, rec contactRecord, now time.Time) []byte {
 	}
 	name := crlf.Replace(rec.Name)
 	var id [8]byte
-	rand.Read(id[:])
+	if _, err := rand.Read(id[:]); err != nil {
+		binary.BigEndian.PutUint64(id[:], uint64(time.Now().UnixNano()))
+	}
 
 	var b bytes.Buffer
 	header := func(key, value string) {

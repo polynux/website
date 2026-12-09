@@ -18,12 +18,15 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
   </div>
   <div class="block-body">
     <p class="contact-mail"><a href="mailto:contact@polynux.dev">contact@polynux.dev</a></p>
+    {sitekey && <noscript><p class="nojs">{f.noJs}</p></noscript>}
+    <p class="nojs-status is-ok" id="contact-ok">{f.status.ok}</p>
+    <p class="nojs-status is-err" id="contact-erreur">{f.status.error}</p>
     <form class="contact-form" id="contact-form" action="/api/contact" method="post" data-messages={JSON.stringify(messages)}>
       <input type="hidden" name="lang" value={lang} />
       <input type="hidden" name="situation" id="f-situation" value="" />
-      <div class="hp" aria-hidden="true">
-        <label for="f-company">{f.honeypot}</label>
-        <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+      <div class="hp" inert>
+        <label for="f-confirm">{f.honeypot}</label>
+        <input id="f-confirm" name="contact_confirm" type="text" tabindex="-1" autocomplete="off" />
       </div>
       <div class="field">
         <label for="f-name">{f.name}</label>
@@ -51,8 +54,8 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
         <p class="field-error" id="e-site" hidden></p>
       </div>
       <div class="field">
-        <p class="chips-l">{f.chipsL}</p>
-        <div class="chips">{f.chips.map((c) => <button type="button" class="chip">{c}</button>)}</div>
+        <p class="chips-l" id="chips-l">{f.chipsL}</p>
+        <div class="chips" role="group" aria-labelledby="chips-l">{f.chips.map((c) => <button type="button" class="chip">{c}</button>)}</div>
         <label for="f-message">{f.message}</label>
         <textarea
           id="f-message"
@@ -102,6 +105,11 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
   .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
   .cf-turnstile{margin-bottom:1.25rem;min-height:65px}
   .turnstile-dev{border:2px dashed var(--line);border-radius:9px;padding:0.8rem 1rem;margin-bottom:1.25rem;color:var(--ink-2);font-size:1rem}
+  .nojs{border:2px solid var(--amber-ink);border-radius:9px;padding:.9rem 1.1rem;color:var(--amber-ink);font-weight:700}
+  .nojs-status{display:none;border-radius:9px;padding:0.9rem 1.1rem;font-weight:700;margin:0 0 1rem}
+  .nojs-status:target{display:block}
+  .nojs-status.is-ok{background:var(--green);color:var(--on-green)}
+  .nojs-status.is-err{background:var(--amber-bg);color:var(--amber-ink)}
   .form-status:empty{display:none}
   .form-status{border-radius:9px;padding:0.9rem 1.1rem;font-weight:700}
   .form-status.is-ok{background:var(--green);color:var(--on-green)}
@@ -182,7 +190,9 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
         } catch (e) {}
         if (res.ok && data.ok) {
           form.reset();
-          (document.getElementById("f-situation") as HTMLInputElement).value = "";
+          // Keep the situation in step with the door that is still pressed.
+          const pressed = document.querySelector<HTMLElement>(".door[aria-pressed=\"true\"]");
+          (document.getElementById("f-situation") as HTMLInputElement).value = pressed?.dataset.case ?? "";
           resetCaptcha();
           show("ok", true);
         } else {
@@ -199,15 +209,5 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
       }
     });
 
-    // No-JS path: the server redirected back here with ?contact=ok|error.
-    const result = new URLSearchParams(location.search).get("contact");
-    if (result === "ok" || result === "error") {
-      show(result, result === "ok");
-      try {
-        const url = new URL(location.href);
-        url.searchParams.delete("contact");
-        history.replaceState(null, "", url.pathname + url.search + url.hash);
-      } catch (e) {}
-    }
   }
 </script>

@@ -31,7 +31,7 @@ type contactForm struct {
 	Lang      string `json:"lang"`
 	Situation string `json:"situation"`
 	Token     string `json:"cf-turnstile-response"`
-	Company   string `json:"company"` // honeypot
+	Honeypot  string `json:"contact_confirm"` // must stay empty; the name is not an autofill token
 }
 
 // contactRecord is what lands in $DATA_DIR/contact/*.json.
@@ -72,9 +72,10 @@ func (s *server) handleContact(w http.ResponseWriter, r *http.Request) {
 			json.NewEncoder(w).Encode(apiReply{OK: status == http.StatusOK, Error: code, Fields: fields})
 			return
 		}
-		target := "/?contact=ok#contact"
+		// The no-JS page shows the matching message with CSS :target.
+		target := "/#contact-ok"
 		if status != http.StatusOK {
-			target = "/?contact=error#contact"
+			target = "/#contact-erreur"
 		}
 		if lang == "en" {
 			target = "/en" + target
@@ -103,15 +104,15 @@ func (s *server) handleContact(w http.ResponseWriter, r *http.Request) {
 		reply(http.StatusBadRequest, "invalid", nil)
 		return
 	}
-	if form.Lang == "en" {
-		lang = "en"
-	}
-	if strings.TrimSpace(form.Company) != "" {
+	if strings.TrimSpace(form.Honeypot) != "" {
 		s.log.Info("contact honeypot filled, dropped", "ip", ip)
 		reply(http.StatusOK, "", nil)
 		return
 	}
 	form.normalise()
+	if form.Lang == "en" {
+		lang = "en"
+	}
 	if bad := form.invalidFields(); len(bad) > 0 {
 		reply(http.StatusBadRequest, "invalid", bad)
 		return
@@ -187,7 +188,7 @@ func parseContact(contentType string, body []byte) (contactForm, error) {
 		Lang:      values.Get("lang"),
 		Situation: values.Get("situation"),
 		Token:     values.Get("cf-turnstile-response"),
-		Company:   values.Get("company"),
+		Honeypot:  values.Get("contact_confirm"),
 	}
 	return f, nil
 }
@@ -196,7 +197,7 @@ func (f *contactForm) normalise() {
 	f.Name = strings.TrimSpace(f.Name)
 	f.Email = strings.TrimSpace(f.Email)
 	f.Site = strings.TrimSpace(f.Site)
-	f.Message = strings.TrimSpace(strings.ReplaceAll(f.Message, "\r\n", "\n"))
+	f.Message = strings.TrimSpace(strings.NewReplacer("\r\n", "\n", "\r", "\n").Replace(f.Message))
 	f.Lang = strings.TrimSpace(f.Lang)
 	if f.Lang == "" {
 		f.Lang = "fr"

@@ -21,8 +21,11 @@ Les variables publiques Astro (`PUBLIC_TURNSTILE_SITEKEY`,
 ## Installer sur le VPS
 
 ```sh
+# une seule fois : créer le dossier du site, à votre nom pour que rsync puisse y écrire
+ssh vps 'sudo install -d -o "$USER" -m 0755 /srv/polynux-site'
+
 scp polynux-site deploy/polynux-site.service deploy/polynux-site.env.example vps:/tmp/
-rsync -a --delete dist/ vps:/srv/polynux-site/dist/
+rsync -a --delete --mkpath dist/ vps:/srv/polynux-site/dist/
 
 # sur le VPS, en root
 install -m 0755 /tmp/polynux-site /usr/local/bin/polynux-site
@@ -32,6 +35,9 @@ systemctl daemon-reload
 systemctl enable --now polynux-site
 journalctl -u polynux-site -f                                          # journaux
 ```
+
+systemd crée lui-même `/var/lib/polynux-site` (`StateDirectory`), où sont rangés
+les messages du formulaire et les statistiques.
 
 Pour une mise à jour : recopier `dist/` et/ou le binaire, puis
 `systemctl restart polynux-site`.

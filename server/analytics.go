@@ -5,6 +5,8 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
+	"io/fs"
 	"log/slog"
 	"net"
 	"net/http"
@@ -75,6 +77,9 @@ func (a *analytics) record(r *http.Request, page, ip string) {
 	if isBot(ua) || r.Header.Get("DNT") == "1" || r.Header.Get("Sec-GPC") == "1" {
 		return
 	}
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	// The clock is read under the lock so the day, the salt and the file always agree, even at midnight.
 	now := a.now().UTC()
 	day := now.Format("2006-01-02")
 	v := pageView{
@@ -91,8 +96,6 @@ func (a *analytics) record(r *http.Request, page, ip string) {
 		v.Device = "mobile"
 	}
 
-	a.mu.Lock()
-	defer a.mu.Unlock()
 	if a.saltDay != day {
 		a.salt = make([]byte, 32)
 		if _, err := rand.Read(a.salt); err != nil {
@@ -106,11 +109,13 @@ func (a *analytics) record(r *http.Request, page, ip string) {
 	v.Visitor = hex.EncodeToString(sum[:])[:16]
 
 	line, _ := json.Marshal(v)
-	if err := os.MkdirAll(a.dir, 0o700); err != nil {
-		a.log.Error("analytics dir", "err", err)
-		return
+	name := filepath.Join(a.dir, day+".jsonl")
+	f, err := os.OpenFile(name, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
+	if errors.Is(err, fs.ErrNotExist) { // first view ever: create the directory once
+		if err = os.MkdirAll(a.dir, 0o700); err == nil {
+			f, err = os.OpenFile(name, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
+		}
 	}
-	f, err := os.OpenFile(filepath.Join(a.dir, day+".jsonl"), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
 	if err != nil {
 		a.log.Error("analytics open", "err", err)
 		return

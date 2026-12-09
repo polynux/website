@@ -231,7 +231,7 @@ func TestContactInvalidFields(t *testing.T) {
 func TestContactHoneypot(t *testing.T) {
 	f := newFixture(t, nil)
 	v := validValues()
-	v.Set("company", "Spam SARL")
+	v.Set("contact_confirm", "Spam SARL")
 	res := f.do("POST", "/api/contact", "application/x-www-form-urlencoded", v.Encode(), jsonAccept)
 	if res.Code != http.StatusOK || !decodeReply(t, res).OK {
 		t.Fatalf("status %d, body %s", res.Code, res.Body)
@@ -382,11 +382,11 @@ func TestContactRedirects(t *testing.T) {
 		message  string
 		location string
 	}{
-		{"fr ok", "fr", "Un message assez long.", "/?contact=ok#contact"},
-		{"en ok", "en", "A message long enough.", "/en/?contact=ok#contact"},
-		{"fr error", "fr", "court", "/?contact=error#contact"},
-		{"en error", "en", "short", "/en/?contact=error#contact"},
-		{"no lang", "", "Un message assez long.", "/?contact=ok#contact"},
+		{"fr ok", "fr", "Un message assez long.", "/#contact-ok"},
+		{"en ok", "en", "A message long enough.", "/en/#contact-ok"},
+		{"fr error", "fr", "court", "/#contact-erreur"},
+		{"en error", "en", "short", "/en/#contact-erreur"},
+		{"no lang", "", "Un message assez long.", "/#contact-ok"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

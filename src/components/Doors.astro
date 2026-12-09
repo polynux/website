@@ -89,6 +89,9 @@ const doors = [
         doors.forEach((o) => o.setAttribute("aria-pressed", "false"));
         const key = wasActive ? null : (d.dataset.case ?? null);
         if (key) d.setAttribute("aria-pressed", "true");
+        // The form carries the situation as soon as a door is picked, not only after "Pré-remplir".
+        const sit = document.getElementById("f-situation") as HTMLInputElement | null;
+        if (sit) sit.value = key ?? "";
         render(key);
         document.dispatchEvent(new CustomEvent("pd:case", { detail: key }));
       }),
