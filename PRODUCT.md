@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (already in the repo, user keeps it), built as a static site served from Guillaume's own VPS. A small API on the same VPS is acceptable for the contact form and its captcha. Captcha: Cloudflare Turnstile. Analytics: Plausible (decided 2026-12-09).
+Astro (already in the repo, user keeps it), built as a static site served from Guillaume's own VPS. A small API on the same VPS is acceptable for the contact form and its captcha. Captcha: Cloudflare Turnstile. Analytics: his own self-hosted Plausible instance (to be re-hosted; the site must take its URL as configuration). Contact form: sends through his Proton Mail SMTP account (Pro plan) and also stores every request on disk (decided 2026-12-09).
 
 ## Users
 
