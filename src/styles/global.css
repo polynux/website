@@ -8,6 +8,7 @@
   --green-dark: #08493e;
   --amber-ink: #8a4b00;
   --amber-bg: #f7ede1;
+  --orange: #c2410c;
   --line: #c7d2cc;
   --on-green: #fff;
   --l1: #ffffff;
@@ -36,6 +37,7 @@ html[data-theme="dark"] {
   --l5: #070e12;
   --amber-ink: #f2b35e;
   --amber-bg: #3a2a14;
+  --orange: #ff7a2e;
   color-scheme: dark;
 }
 
