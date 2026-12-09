@@ -70,19 +70,42 @@ journalctl -u polynux-site -f        # journaux du service
 
 ## Reverse proxy (Caddy)
 
+polynux.dev passe par le proxy de Cloudflare : Caddy reçoit donc les requêtes
+des serveurs de Cloudflare, pas des visiteurs. Pour que le binaire voie la
+vraie IP (limite de 5 envois par IP, comptage des visiteurs), Caddy doit faire
+confiance à Cloudflare, et à lui seul, pour l'en-tête `CF-Connecting-IP` :
+
 ```caddy
+{
+	servers {
+		# Plages de Cloudflare : https://www.cloudflare.com/ips/ (à revoir de temps en temps)
+		trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
 polynux.dev {
-	reverse_proxy 127.0.0.1:8080
+	reverse_proxy 127.0.0.1:8080 {
+		header_up X-Real-IP {client_ip}
+	}
 }
 www.polynux.dev {
 	redir https://polynux.dev{uri} permanent
 }
 ```
 
-Avec `TRUST_PROXY=1` (valeur par défaut de `polynux.env`), l'IP du visiteur est lue
-dans le premier `X-Forwarded-For`. Caddy remplace cet en-tête par l'IP réelle
-du client (il ignore celui envoyé par le client), donc il n'est pas falsifiable.
-Ne mettez pas `TRUST_PROXY=1` si le binaire est exposé directement.
+`{client_ip}` vaut `CF-Connecting-IP` seulement quand la requête vient d'une
+plage de Cloudflare ; sinon (accès direct au VPS), c'est l'adresse de la
+connexion, et un en-tête forgé est ignoré. Avec `TRUST_PROXY=1` (valeur par
+défaut de `polynux.env`), le binaire lit uniquement `X-Real-IP`, que Caddy
+remplace toujours ; il ne lit jamais `X-Forwarded-For`, dont le premier
+élément vient du visiteur quand Cloudflare est devant. La ligne `header_up`
+est indispensable : sans elle, Caddy transmet tel quel un `X-Real-IP` envoyé
+par le visiteur, qui choisirait alors son IP (et contournerait la limite
+d'envois). Ne mettez pas `TRUST_PROXY=1` si le binaire est exposé directement.
+
+Le bloc global `servers` s'applique à tous les sites de ce Caddy : leurs
+journaux verront aussi la vraie IP des visiteurs passant par Cloudflare.
 
 ## Demandes de contact
 

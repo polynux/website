@@ -60,12 +60,12 @@ func (s *server) handler() http.Handler {
 	})))
 }
 
-// clientIP is the TCP peer, or the first X-Forwarded-For hop when the binary
-// sits behind a trusted reverse proxy.
+// clientIP is the TCP peer, or, behind the reverse proxy (TRUST_PROXY=1), the
+// X-Real-IP header it sets from {client_ip}. X-Forwarded-For is never read:
+// behind Cloudflare its first hop is whatever the visitor sent.
 func (s *server) clientIP(r *http.Request) string {
 	if s.cfg.TrustProxy {
-		first, _, _ := strings.Cut(r.Header.Get("X-Forwarded-For"), ",")
-		if ip := net.ParseIP(strings.TrimSpace(first)); ip != nil {
+		if ip := net.ParseIP(strings.TrimSpace(r.Header.Get("X-Real-IP"))); ip != nil {
 			return ip.String()
 		}
 	}

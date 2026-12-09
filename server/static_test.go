@@ -229,24 +229,31 @@ func TestOriginOf(t *testing.T) {
 
 func TestClientIP(t *testing.T) {
 	cases := []struct {
-		trust bool
-		xff   string
-		want  string
+		trust  bool
+		realIP string
+		xff    string
+		want   string
 	}{
-		{false, "198.51.100.1", testIP},
-		{true, "198.51.100.1, 10.0.0.1", "198.51.100.1"},
-		{true, "", testIP},
-		{true, "garbage", testIP},
+		{false, "198.51.100.1", "", testIP},
+		{true, "198.51.100.1", "203.0.113.9, 10.0.0.1", "198.51.100.1"},
+		{true, " 2001:db8::1 ", "", "2001:db8::1"},
+		// X-Forwarded-For alone is never trusted: its first hop comes from the visitor.
+		{true, "", "203.0.113.9, 198.51.100.1", testIP},
+		{true, "198.51.100.1, 10.0.0.1", "", testIP},
+		{true, "garbage", "", testIP},
 	}
 	for _, tc := range cases {
 		s := &server{cfg: config{TrustProxy: tc.trust}}
 		req := httptest.NewRequest("GET", "/", nil)
 		req.RemoteAddr = testIP + ":1234"
+		if tc.realIP != "" {
+			req.Header.Set("X-Real-IP", tc.realIP)
+		}
 		if tc.xff != "" {
 			req.Header.Set("X-Forwarded-For", tc.xff)
 		}
 		if got := s.clientIP(req); got != tc.want {
-			t.Errorf("trust=%v xff=%q: %q, want %q", tc.trust, tc.xff, got, tc.want)
+			t.Errorf("trust=%v real=%q xff=%q: %q, want %q", tc.trust, tc.realIP, tc.xff, got, tc.want)
 		}
 	}
 }
