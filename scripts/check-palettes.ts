@@ -63,7 +63,7 @@ else
       const m = b.match(new RegExp(`--${token}:\\s*(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3})\\s*;`));
       const want = live[theme][key as keyof typeof names];
       if (!m) errors.push(`global.css ${theme} : --${token} introuvable`);
-      else if (long(m[1]) !== want.toLowerCase())
+      else if (long(m[1]) !== long(want))
         errors.push(`${LIVE} ${theme} : ${key} = ${want} dans palettes.ts, ${m[1]} dans global.css`);
     }
   }
