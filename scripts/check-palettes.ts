@@ -1,17 +1,8 @@
 // Checks the palette lab (src/styles/palettes.ts): every text/background pair passes WCAG AA (4.5:1)
 // in both themes, and the "sapin" swatches match the live tokens in global.css.
 import { readFileSync } from "node:fs";
-import { palettes } from "../src/styles/palettes.ts";
+import { contrast as ratio, palettes, stackText } from "../src/styles/palettes.ts";
 
-const lum = (hex: string) => {
-  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  const [r, g, b] = c.map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const ratio = (a: string, b: string) => {
-  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
-  return (x + 0.05) / (y + 0.05);
-};
 const pairs = [
   ["ink", "bg"],
   ["ink2", "bg"],
@@ -34,6 +25,12 @@ for (const p of palettes) {
       const r = ratio(t[fg], t[bg]);
       if (r < 4.5) errors.push(`${p.id} ${theme}: ${fg} ${t[fg]} sur ${bg} ${t[bg]} = ${r.toFixed(2)} (< 4.5)`);
     }
+    const text = stackText(t);
+    (t.stack ?? []).forEach((layer, i) => {
+      const r = ratio(text[i], layer);
+      if (r < 4.5)
+        errors.push(`${p.id} ${theme}: texte ${text[i]} sur la couche ${i + 1} ${layer} = ${r.toFixed(2)} (< 4.5)`);
+    });
   }
 }
 

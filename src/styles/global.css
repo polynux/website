@@ -24,6 +24,17 @@
   --e5: #09121a;
   --on-dark: #fff;
   --on-dark-2: #e6ecea;
+  /* Text on each stack layer: title (--tN) and description (--dN) */
+  --t1: var(--ink);
+  --t2: var(--ink);
+  --t3: var(--ink);
+  --t4: var(--on-dark);
+  --t5: var(--on-dark);
+  --d1: var(--t1);
+  --d2: var(--t2);
+  --d3: var(--t3);
+  --d4: var(--on-dark-2);
+  --d5: var(--on-dark-2);
   --radius: 14px;
   --max: 1120px;
   --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;

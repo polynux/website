@@ -79,7 +79,8 @@ const { dict } = Astro.props;
   }
   .layer {
     --lb: var(--l1);
-    --lc: var(--ink);
+    --lc: var(--t1);
+    --ld: var(--d1);
     background: var(--lb);
     color: var(--lc);
     border: 1px solid var(--line);
@@ -92,23 +93,28 @@ const { dict } = Astro.props;
   }
   .layer[data-n="2"] {
     --lb: var(--l2);
+    --lc: var(--t2);
+    --ld: var(--d2);
   }
   .layer[data-n="3"] {
     --lb: var(--l3);
+    --lc: var(--t3);
+    --ld: var(--d3);
   }
   .layer[data-n="4"] {
     --lb: var(--l4);
-    --lc: var(--on-dark);
+    --lc: var(--t4);
+    --ld: var(--d4);
     border-color: var(--l4);
   }
   .layer[data-n="5"] {
     --lb: var(--l5);
-    --lc: var(--on-dark);
+    --lc: var(--t5);
+    --ld: var(--d5);
     border-color: var(--l5);
   }
-  .layer[data-n="4"] .layer-desc,
-  .layer[data-n="5"] .layer-desc {
-    color: var(--on-dark-2);
+  .layer .layer-desc {
+    color: var(--ld);
   }
   .layer:hover,
   .layer:focus-within {
