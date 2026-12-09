@@ -184,6 +184,7 @@ export const en: Dict = {
       name: "gsb",
       desc: "Backs up Linux game saves as soon as you quit the game: one Borg repository per game, an off-site copy, monthly archives that are never deleted.",
       tag: "Go",
+      href: "https://github.com/polynux/gsb",
     },
     {
       name: "codemode-mcp",

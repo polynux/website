@@ -204,6 +204,7 @@ export const fr = {
       name: "gsb",
       desc: "Sauvegarde les parties de jeux sous Linux dès qu’on quitte le jeu : un dépôt Borg par jeu, une copie hors site, des archives mensuelles jamais effacées.",
       tag: "Go",
+      href: "https://github.com/polynux/gsb",
     },
     {
       name: "codemode-mcp",
