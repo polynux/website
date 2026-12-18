@@ -28,17 +28,12 @@
   --e5: #030303;
   --on-dark: #ffffff;
   --on-dark-2: #fbe9e3;
-  /* Text on each stack layer: title (--tN) and description (--dN) */
+  /* Text on each stack layer */
   --t1: var(--ink);
   --t2: var(--ink);
   --t3: var(--ink);
   --t4: var(--on-dark);
   --t5: var(--on-dark);
-  --d1: var(--t1);
-  --d2: var(--t2);
-  --d3: var(--t3);
-  --d4: var(--on-dark-2);
-  --d5: var(--on-dark-2);
   /* The set-in dark panels (steps, contact) */
   --panel-bg: #111111;
   --panel-ink: #f4f4f1;
@@ -85,6 +80,10 @@ html[data-theme="dark"] {
 
 * {
   box-sizing: border-box;
+}
+/* hidden wins over any display a class sets (a hidden .btn stayed visible) */
+[hidden] {
+  display: none !important;
 }
 html {
   scroll-behavior: smooth;

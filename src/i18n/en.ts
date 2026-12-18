@@ -81,7 +81,6 @@ export const en: Dict = {
   ],
 
   workH: "Sites I still look after",
-  workVisit: "Visit the site",
   work: [
     {
       id: "pinatonphotos",

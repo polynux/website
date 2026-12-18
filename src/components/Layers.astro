@@ -223,9 +223,7 @@ const glyphs: Record<string, string> = {
     align-items: baseline;
     padding: 1rem 1.25rem;
     border-radius: var(--radius);
-    transition:
-      background-color 0.3s,
-      opacity 0.3s;
+    transition: background-color 0.3s;
   }
   .list b {
     font-weight: 500;
@@ -244,12 +242,11 @@ const glyphs: Record<string, string> = {
   .list li.on span {
     color: var(--ink);
   }
-  .stage.is-open .list li:not(.on) {
-    opacity: 0.55;
+  .stage.is-open .list li:not(.on) b {
+    color: var(--ink-2);
   }
   .list li:hover {
     background: var(--surface);
-    opacity: 1 !important;
   }
 
   .answer {

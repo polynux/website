@@ -82,7 +82,6 @@ export const fr = {
   ],
 
   workH: "Des sites que je suis encore",
-  workVisit: "Voir le site",
   work: [
     {
       id: "pinatonphotos" as const,

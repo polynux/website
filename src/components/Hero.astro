@@ -874,7 +874,7 @@ const icons: Record<string, string> = {
     dlg.classList.remove("show");
     cur.style.opacity = "0";
     skip.hidden = true;
-    cover(false);
+    cover(curX > 50);
   }
   function finish() {
     stop();
@@ -963,12 +963,19 @@ const icons: Record<string, string> = {
       set(+r.value);
     });
     k.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
       stop();
       k.setPointerCapture(e.pointerId);
       const b = w.getBoundingClientRect();
       const mv = (ev: PointerEvent) => set(((ev.clientX - b.left) / b.width) * 100);
+      // Released, cancelled by the system or capture lost: stop following, and say where the curtain stands.
+      const end = () => {
+        k.removeEventListener("pointermove", mv);
+        k.removeEventListener("lostpointercapture", end);
+        cover(curX > 50);
+      };
       k.addEventListener("pointermove", mv);
-      k.addEventListener("pointerup", () => k.removeEventListener("pointermove", mv), { once: true });
+      k.addEventListener("lostpointercapture", end);
     });
     addEventListener("resize", () => set(curX));
     split();

@@ -70,8 +70,12 @@ const shots = { afps, pinatonphotos, polynux, polynux404 } satisfies Record<Id, 
     max-width: 14ch;
   }
   .count {
+    display: none;
     color: var(--ink-2);
     font-variant-numeric: tabular-nums;
+  }
+  .work.is-sideways .count {
+    display: block;
   }
   /* Without the scroll-driven chapter: a row the visitor swipes or scrolls sideways */
   .row {
@@ -183,7 +187,8 @@ const shots = { afps, pinatonphotos, polynux, polynux404 } satisfies Record<Id, 
       if (!wide.matches) return;
       const i = panels.findIndex((p) => p.contains(e.target as Node));
       if (i < 0) return;
-      const y = sec.offsetTop + (span * i) / Math.max(1, panels.length - 1);
+      const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 72;
+      const y = sec.offsetTop - nav + (span * i) / Math.max(1, panels.length - 1);
       scrollTo({ top: y });
     });
     addEventListener("scroll", move, { passive: true });

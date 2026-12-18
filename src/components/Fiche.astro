@@ -110,6 +110,8 @@ const { dict } = Astro.props;
 <script>
   const mission = document.getElementById("mission");
   mission?.addEventListener("click", () => {
+    // Release the case picked above (this also hides the "situation" line beside the form).
+    document.querySelector<HTMLButtonElement>('.door[aria-pressed="true"]')?.click();
     const msg = document.getElementById("f-message") as HTMLTextAreaElement | null;
     const sit = document.getElementById("f-situation") as HTMLInputElement | null;
     if (msg) msg.value = mission.dataset.msg ?? "";

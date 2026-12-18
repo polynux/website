@@ -11,6 +11,7 @@ const pick = (d: typeof fr) => ({
   skip: d.skip,
   themeLabel: d.themeLabel,
   homeHref: d === en ? "/en/" : "/",
+  description: d.meta.description,
   nav: [d.nav.work, d.nav.layers, d.nav.prices, d.nav.fiche],
   write: d.nav.write,
   navLabel: d.nav.label,
@@ -149,6 +150,7 @@ const t = pick(fr);
       [...w].forEach((c) => {
         const s = document.createElement("span") as Letter;
         s.className = "ch" + (c === "." ? " dot" : "");
+        s.setAttribute("aria-hidden", "true");
         s.textContent = c;
         ws.appendChild(s);
         chars.push(s);
@@ -195,6 +197,7 @@ const t = pick(fr);
     const t = strings[lang];
     document.documentElement.lang = lang;
     document.title = t.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", t.description);
     langLinks.forEach((a) => {
       if (a.hreflang === lang) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
