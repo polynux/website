@@ -25,7 +25,7 @@ const home = lang === "en" ? "/en/" : "/";
   pathEn={en.legal.path}
 >
   <a class="skip" href="#contenu">{dict.skip}</a>
-  <Header lang={lang} dict={dict} homeHref={home} hrefFr={fr.legal.path} hrefEn={en.legal.path} />
+  <Header lang={lang} dict={dict} homeHref={home} sectionBase={home} hrefFr={fr.legal.path} hrefEn={en.legal.path} />
   <main id="contenu">
     <div class="wrap legal">
       <p class="back"><a href={home}>{t.back}</a></p>
@@ -116,52 +116,65 @@ const home = lang === "en" ? "/en/" : "/";
 
 <style>
   .legal {
-    max-width: calc(70ch + 4rem);
-    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-block: clamp(48px, 7vw, 112px) clamp(32px, 4vw, 64px);
+  }
+  .legal > * {
+    max-width: 46rem;
   }
   .legal h1 {
-    font-size: clamp(2.2rem, 5vw, 3.2rem);
-    margin: 0.5rem 0 1rem;
+    font-size: clamp(2.6rem, 1rem + 4vw, 4.5rem);
+    line-height: 1;
+    margin: 1rem 0 1.5rem;
   }
   .legal h2 {
-    margin: 2.75rem 0 0.6rem;
+    font-size: clamp(1.6rem, 1rem + 1.4vw, 2.2rem);
+    margin: 3.5rem 0 0.9rem;
   }
   .legal h3 {
-    font-size: 1.15rem;
-    margin: 1.6rem 0 0.35rem;
+    margin: 2rem 0 0.5rem;
   }
   .legal p {
-    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .legal p,
+  .legal dd {
+    color: var(--ink-2);
   }
   .legal dl {
     display: grid;
     grid-template-columns: max-content 1fr;
-    gap: 0.4rem 1.25rem;
-    margin: 1rem 0;
+    gap: 0;
+    margin: 1rem 0 1.5rem;
+    border-top: 1px solid var(--line);
   }
-  .legal dt {
-    font-weight: 700;
-  }
+  .legal dt,
   .legal dd {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
     margin: 0;
   }
+  .legal dt {
+    font-weight: 500;
+    padding-right: 2rem;
+  }
   .back a {
-    font-weight: 700;
+    color: var(--ink);
+    font-weight: 500;
   }
   .todo {
     background: var(--amber-bg);
     color: var(--amber-ink);
-    font-weight: 700;
+    font-weight: 600;
     border-radius: 6px;
     padding: 0.05rem 0.45rem;
   }
   @media (max-width: 520px) {
     .legal dl {
       grid-template-columns: 1fr;
-      gap: 0.1rem;
     }
-    .legal dd {
-      margin-bottom: 0.6rem;
+    .legal dt {
+      border-bottom: 0;
+      padding-bottom: 0;
     }
   }
 </style>

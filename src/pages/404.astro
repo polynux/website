@@ -11,60 +11,85 @@ const pick = (d: typeof fr) => ({
   skip: d.skip,
   themeLabel: d.themeLabel,
   homeHref: d === en ? "/en/" : "/",
+  nav: [d.nav.work, d.nav.layers, d.nav.prices, d.nav.fiche],
+  write: d.nav.write,
+  navLabel: d.nav.label,
 });
 const t = pick(fr);
 ---
 
 <Layout lang="fr" dict={fr} title={t.title} noindex>
   <a class="skip" href="#contenu" data-i="skip">{t.skip}</a>
-  <Header lang="fr" dict={fr} homeHref="/" />
+  <Header lang="fr" dict={fr} homeHref="/" sectionBase="/" />
   <main id="contenu" data-fr={JSON.stringify(t)} data-en={JSON.stringify(pick(en))}>
-    <div class="nf">
-      <div class="wrap">
-        <p class="code" data-i="code">{t.code}</p>
-        <h1 class="fix" id="fix">{t.fix}</h1>
-        <p class="sub" data-i="sub">{t.sub}</p>
-        <div class="act">
-          <a class="btn" href="/" data-i="home" data-href>{t.home}</a>
-          <a class="btn btn-secondary" href={t.repHref} data-i="rep" id="rep">{t.rep}</a>
+    <section class="nf">
+      <span class="ground-mark" aria-hidden="true">P</span>
+      <div class="wrap nf-in">
+        <p class="figure" aria-hidden="true">404</p>
+        <div class="text">
+          <p class="sr" data-i="code">{t.code}</p>
+          <h1 class="fix" id="fix">{t.fix}</h1>
+          <p class="sub" data-i="sub">{t.sub}</p>
+          <div class="btn-row">
+            <a class="btn" href="/" data-i="home" data-href>{t.home}</a>
+            <a class="btn-link" href={t.repHref} data-i="rep" id="rep">{t.rep}</a>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   </main>
 </Layout>
 
 <style>
-  /* Not `main > .wrap`: the page has no left line. */
   .nf {
-    min-height: calc(100svh - 65px);
+    position: relative;
+    overflow: clip;
+    min-height: calc(100svh - var(--nav-h));
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: clamp(2.5rem, 8vh, 5rem) 0 clamp(3.5rem, 12vh, 7rem);
+    align-items: center;
+    padding-block: clamp(40px, 8vh, 96px);
   }
-  .nf .wrap {
-    width: 100%;
+  .ground-mark {
+    position: absolute;
+    right: -14vw;
+    bottom: -34vh;
+    font: 400 min(150vh, 120vw) / 0.8 var(--font-display);
+    letter-spacing: -0.06em;
+    color: color-mix(in srgb, var(--accent) 9%, var(--bg));
+    pointer-events: none;
+    user-select: none;
   }
-  @media (min-width: 960px) {
-    .nf .wrap {
-      padding-left: clamp(2rem, 8vw, 8rem);
-    }
+  .nf-in {
+    position: relative;
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
   }
-  .code {
-    margin: 0 0 0.9rem;
-    font-family: var(--font-display);
-    font-stretch: 112%;
-    font-weight: 800;
-    color: var(--orange);
-    font-variant-numeric: tabular-nums;
+  .figure {
+    font-size: min(30vw, 40svh, 420px);
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+    font-variant-numeric: lining-nums;
+    text-box: trim-both cap alphabetic;
   }
   .fix {
     margin: 0;
-    font-size: clamp(2.9rem, 8.5vw, 7rem);
-    line-height: 0.98;
-    letter-spacing: -0.02em;
-    max-width: 12ch;
+    font-size: clamp(2.4rem, 1rem + 4.5vw, 5rem);
+    line-height: 1;
+    max-width: 14ch;
     cursor: default;
+  }
+  @media (min-width: 1024px) {
+    .nf-in {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      align-items: end;
+    }
+    .figure {
+      grid-column: 1 / span 6;
+    }
+    .text {
+      grid-column: 7 / -1;
+    }
   }
   .fix :global(.w) {
     display: inline-block;
@@ -90,15 +115,10 @@ const t = pick(fr);
     color: var(--accent);
   }
   .sub {
-    margin: clamp(1.5rem, 3vw, 2.25rem) 0 1.75rem;
+    margin: clamp(1.25rem, 2.5vw, 2rem) 0 1.75rem;
     max-width: 46ch;
-    font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
     color: var(--ink-2);
-  }
-  .act {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
   }
 </style>
 
@@ -106,12 +126,13 @@ const t = pick(fr);
   // The headline arrives out of true and is set straight; hovering knocks it out again.
   type Letter = HTMLSpanElement & { _t?: number; _broken?: boolean };
   type Strings = Record<string, string>;
+  type Page = Strings & { nav: string[] };
   type Lang = "fr" | "en";
   const main = document.querySelector("main") as HTMLElement;
   const fix = document.getElementById("fix") as HTMLElement;
   const rep = document.getElementById("rep") as HTMLAnchorElement;
   const theme = document.getElementById("theme");
-  const strings: Record<Lang, Strings> = {
+  const strings: Record<Lang, Page> = {
     fr: JSON.parse(main.dataset.fr ?? "{}"),
     en: JSON.parse(main.dataset.en ?? "{}"),
   };
@@ -179,7 +200,18 @@ const t = pick(fr);
       else a.removeAttribute("aria-current");
     });
     document.querySelectorAll<HTMLElement>("[data-i]").forEach((n) => (n.textContent = t[n.dataset.i ?? ""] ?? ""));
-    document.querySelectorAll<HTMLAnchorElement>("[data-href], .wordmark a").forEach((a) => (a.href = t.homeHref));
+    document.querySelectorAll<HTMLAnchorElement>("[data-href], a.wordmark").forEach((a) => (a.href = t.homeHref));
+    // The header's section links lead to the homepage of the chosen language.
+    document.querySelectorAll<HTMLAnchorElement>(".site-header .links a").forEach((a, i) => {
+      a.href = t.homeHref + a.hash;
+      if (t.nav[i]) a.textContent = t.nav[i];
+    });
+    document.querySelector(".site-header .links")?.setAttribute("aria-label", t.navLabel);
+    const write = document.querySelector<HTMLAnchorElement>(".site-header a.write");
+    if (write) {
+      write.href = t.homeHref + "#contact";
+      write.textContent = t.write;
+    }
     theme?.setAttribute("aria-label", t.themeLabel);
     rep.href = t.repHref;
     setText(t.fix);
