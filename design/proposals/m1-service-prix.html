@@ -87,19 +87,20 @@
 .hero--number-led .hero__bars > li > b { font-weight: 400; color: var(--muted); }
 .hero--number-led .hero__bars > li.is-own > b { color: var(--ink); font-weight: 500; }
 
-/* the work peeks in at the foot of the first screen and leads into #work */
-.hero--number-led .hero__peek { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
-.hero--number-led .hero__peek a { display: grid; gap: 10px; color: var(--ink); text-decoration: none; }
-.hero--number-led .hero__peek img { display: block; width: 100%; height: clamp(120px, 17vh, 210px); object-fit: cover; object-position: top; border-radius: 12px; box-shadow: 0 0 0 1px #0000000f; transition: transform .4s cubic-bezier(.22, .8, .3, 1); }
-.hero--number-led .hero__peek a:hover img { transform: translateY(-4px); }
-.hero--number-led .hero__peek span { font-size: var(--t-small); color: var(--muted); }
-.hero--number-led .hero__peek b { color: var(--ink); font-weight: 500; margin-right: 6px; }
+/* what the 40 € a month covers, along the foot of the first screen */
+.hero--number-led .hero__incl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.hero--number-led .hero__incl li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px var(--s-4); align-content: start; padding-top: var(--s-5); border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+.hero--number-led .hero__incl li:first-child { border-top-color: var(--accent); }
+.hero--number-led .hero__incl svg { grid-row: 1 / span 2; width: 40px; height: 40px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero--number-led .hero__incl b { font-weight: 500; font-size: clamp(17px, 1.25vw, 19px); }
+.hero--number-led .hero__incl span { color: var(--muted); font-size: var(--t-small); line-height: 1.45; }
 @media (min-width: 1024px) {
   :root main > .hero.hero--number-led { padding-top: calc(var(--nav, 72px) + clamp(32px, 6vh, 72px)); padding-bottom: clamp(28px, 4vh, 48px); }
   .hero--number-led .hero__in { grid-template-rows: minmax(0, 1fr) auto auto; row-gap: clamp(36px, 5vh, 64px); }
-  .hero--number-led .hero__peek { grid-column: 1 / -1; grid-row: 3; }
+  .hero--number-led .hero__incl { grid-column: 1 / -1; grid-row: 3; }
 }
-@media (max-width: 639px) { .hero--number-led .hero__peek { grid-template-columns: repeat(3, 1fr); gap: 8px; } .hero--number-led .hero__peek img { height: 84px; border-radius: 8px; } .hero--number-led .hero__peek span { display: none; } }
+@media (max-width: 1023px) { .hero--number-led .hero__incl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); } }
+@media (max-width: 520px) { .hero--number-led .hero__incl { grid-template-columns: 1fr; } }
 
 /* #layers, the signature: three situations, then the stack opens and each layer says what I do there */
 [data-own="coupe"] .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-8); }
@@ -245,10 +246,11 @@ header.nav { --bg: var(--p-bg) !important; --surface: var(--p-surface) !importan
         <div class="btn-row"><a class="btn btn--primary" href="#contact">Me parler de votre site</a><a class="btn btn--secondary" href="#layers">Où en est le vôtre ?</a></div>
       </div>
       <p class="hero__source">Guillaume Dorce, développeur indépendant en Lozère. WordPress, PrestaShop ou sur mesure. TVA non applicable.</p>
-      <ul class="hero__peek" aria-label="Des sites que je suis encore">
-        <li><a href="#work"><img src="l-assets/pinatonphotos.webp" alt="" width="1440" height="900"><span><b>Pinatonphotos</b> Laravel sur mesure, hébergé par moi</span></a></li>
-        <li><a href="#work"><img src="l-assets/afps.webp" alt="" width="1440" height="900"><span><b>AFPS</b> WordPress, domaine, identité visuelle</span></a></li>
-        <li><a href="#work"><img src="l-assets/polynux.webp" alt="" width="1440" height="900"><span><b>Ce site</b> sur mon serveur, sans cookie</span></a></li>
+      <ul class="hero__incl" aria-label="Ce que comprend l’entretien mensuel">
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 22a12 12 0 0 0 23 4M32 18A12 12 0 0 0 9 14M32 8v10H22M8 32V22h10"/></svg><b>Mises à jour</b><span>WordPress, extensions et PHP, testés avant d’être mis en ligne.</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="10" rx="12" ry="4"/><path d="M8 10v20c0 2.2 5.4 4 12 4s12-1.8 12-4V10M8 20c0 2.2 5.4 4 12 4s12-1.8 12-4"/></svg><b>Sauvegardes</b><span>Chiffrées, hors site, et une restauration testée.</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22h7l4-10 6 18 5-12 3 4h7"/></svg><b>Surveillance</b><span>Si le site tombe, c’est moi qui le vois en premier.</span></li>
+        <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32l2-8L26 8l6 6-16 16zM22 12l6 6"/></svg><b>Petites évolutions</b><span>Un texte, une photo, une page à changer : vous me l’envoyez.</span></li>
       </ul>
     </div></div>
   </section>
