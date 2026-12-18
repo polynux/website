@@ -805,6 +805,8 @@ const icons: Record<string, string> = {
     w.style.setProperty("--x", v + "%");
     // At rest the curtain is fully open: keep the knob to pull 2011 back, drop the divider line.
     w.classList.toggle("rest", v <= 0.5);
+    // While the 2011 curtain covers most of the hero, its links and buttons stay out of reach.
+    cover(v > 50);
     r.value = String(v);
     const px = (v / 100) * w.clientWidth;
     // Keep the 52px knob inside the viewport at both ends (half width + 4px margin).
@@ -874,7 +876,6 @@ const icons: Record<string, string> = {
     dlg.classList.remove("show");
     cur.style.opacity = "0";
     skip.hidden = true;
-    cover(curX > 50);
   }
   function finish() {
     stop();
@@ -922,7 +923,6 @@ const icons: Record<string, string> = {
     const my = ++token;
     set(100);
     skip.hidden = false;
-    cover(true);
     wait(my, 300)
       .then((ok) => {
         if (!ok) return false;
@@ -972,7 +972,6 @@ const icons: Record<string, string> = {
       const end = () => {
         k.removeEventListener("pointermove", mv);
         k.removeEventListener("lostpointercapture", end);
-        cover(curX > 50);
       };
       k.addEventListener("pointermove", mv);
       k.addEventListener("lostpointercapture", end);
