@@ -538,6 +538,9 @@ const icons: Record<string, string> = {
     width: 3px;
     background: var(--ink);
   }
+  .oldwrap.rest .handle2::before {
+    opacity: 0;
+  }
   .knob2 {
     position: absolute;
     bottom: 56px;
@@ -800,6 +803,8 @@ const icons: Record<string, string> = {
     v = Math.max(0, Math.min(100, v));
     curX = v;
     w.style.setProperty("--x", v + "%");
+    // At rest the curtain is fully open: keep the knob to pull 2011 back, drop the divider line.
+    w.classList.toggle("rest", v <= 0.5);
     r.value = String(v);
     const px = (v / 100) * w.clientWidth;
     // Keep the 52px knob inside the viewport at both ends (half width + 4px margin).
