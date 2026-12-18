@@ -167,6 +167,15 @@
 #work .ar-plate img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 #work .ar-panel__text a { color: var(--accent); }
 
+/* the bar keeps the page's colours over the set-in dark panels (the kit would paint it dark from edge to edge) */
+header.nav { --bg: var(--p-bg) !important; --surface: var(--p-surface) !important; --ink: var(--p-ink) !important; --muted: var(--p-muted) !important; --heading-ink: var(--p-ink) !important;
+  --accent: var(--p-accent) !important; --accent-ink: var(--p-accent-ink) !important; --action: var(--p-action) !important; --action-ink: var(--p-action-ink) !important; }
+/* the dark ground as two set-in panels with the page ground between them, so the end of the page breathes */
+.panel-dark { margin-inline: clamp(10px, 1.6vw, 28px); border-radius: clamp(20px, 2.4vw, 36px); }
+.panel-dark + .section, .section + .panel-dark { margin-top: clamp(12px, 1.6vw, 28px); }
+#steps.panel-dark { margin-top: clamp(24px, 3vw, 48px); }
+#contact.panel-dark { margin-bottom: clamp(10px, 1.6vw, 28px); }
+
 /* #steps on the dark ground */
 [data-own="steps"] ol { list-style: none; margin: var(--s-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); counter-reset: s; }
 [data-own="steps"] li { border-top: 2px solid color-mix(in srgb, var(--ink) 30%, transparent); padding-top: var(--s-5); display: grid; gap: var(--s-3); align-content: start; }
@@ -202,7 +211,7 @@
 <body>
 <!-- type: service
      plan: palette brand (site Signal colours, start.mjs brand), type rethink, hero number-led, entrance still, nav nav-centre, mark initial,
-     footer footer-dark, buttons block, action colour accent, grounds --p-bg #top to #prices then --p-inv-bg #steps to #contact,
+     footer footer-dark, buttons block, action colour accent, grounds --p-bg, with #steps and #contact as set-in dark panels and #fiche back on --p-bg between them,
      architecture sideways-chapter on #work, story catalogue-argued, signature #layers (the five layers lifting apart).
      Maquette M1, tour 9 : rien n’est envoyé. -->
 <p class="mock-tag">Maquette M1 · <a href="index.html">toutes les directions</a></p>
@@ -306,7 +315,7 @@
     </div>
   </section>
 
-  <section class="section own ground-inverse" id="steps" data-own="steps" data-scene="bleed" data-ground="inv" data-bleed aria-labelledby="steps-h">
+  <section class="section own ground-inverse panel-dark" id="steps" data-own="steps" data-scene="bleed" data-ground="inv" data-bleed aria-labelledby="steps-h">
     <div class="wrap">
       <div class="section-head"><h2 id="steps-h">Comment ça commence</h2></div>
       <ol>
@@ -317,7 +326,7 @@
     </div>
   </section>
 
-  <section class="section ground-inverse" id="fiche" data-scene="quiet" data-ground="inv" aria-labelledby="fiche-h">
+  <section class="section" id="fiche" data-scene="quiet" data-ground="bg" aria-labelledby="fiche-h">
     <div class="wrap">
       <div class="section-head"><h2 id="fiche-h">Pour les agences</h2><p>Sous-traitance : reprise, maintenance, développement, 400 €/jour.</p></div>
       <div class="cols">
@@ -339,7 +348,7 @@
     </div>
   </section>
 
-  <section class="section ground-inverse" id="contact" data-scene="practical" data-ground="inv" aria-labelledby="contact-h">
+  <section class="section ground-inverse panel-dark" id="contact" data-scene="practical" data-ground="inv" aria-labelledby="contact-h">
     <div class="wrap">
       <div class="section-head"><h2 id="contact-h" class="h-statement">40 €, et vous n’y pensez plus</h2></div>
       <div class="grid2">
@@ -359,7 +368,7 @@
     </div>
   </section>
 </main>
-<footer class="footer footer--dark ground-inverse" aria-label="Pied de page"><div class="wrap">
+<footer class="footer" aria-label="Pied de page"><div class="wrap">
   <div class="footer__legal"><span>Polynux Développement · Guillaume Dorce · La Canourgue (48)</span><span>Statistiques sans cookie · <a href="#">Mentions légales</a></span></div>
 </div></footer>
 <script>
