@@ -96,6 +96,24 @@ const { lang, dict, homeHref = "#haut", hrefFr = "/", hrefEn = "/en/" } = Astro.
     justify-content: center;
     margin-left: 0.25rem;
   }
+  /* Phones under 400px: the wordmark and the three 48px controls did not fit (27px too wide at 320px). */
+  @media (max-width: 400px) {
+    .site-header .wrap {
+      gap: 0.5rem;
+    }
+    .lang-switch {
+      gap: 0;
+    }
+    .lang-switch a,
+    .lang-switch button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.4rem 0.5rem;
+    }
+    .theme {
+      margin-left: 0;
+    }
+  }
 </style>
 
 <script>

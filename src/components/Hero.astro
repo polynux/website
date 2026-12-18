@@ -146,6 +146,8 @@ const t = dict.intro;
     margin-left: -50vw;
     z-index: 5;
     pointer-events: none;
+    /* At --x: 100% the 3px seam line sits half outside: keep it from widening the page. */
+    overflow-x: clip;
   }
   .old {
     position: absolute;
@@ -512,7 +514,9 @@ const t = dict.intro;
     w.style.setProperty("--x", v + "%");
     r.value = String(v);
     const px = (v / 100) * w.clientWidth;
-    w.style.setProperty("--kx", Math.max(0, 30 - px) + "px");
+    // Keep the 52px knob inside the viewport at both ends (half width + 4px margin).
+    const right = w.clientWidth - px;
+    w.style.setProperty("--kx", Math.max(0, 30 - px) - Math.max(0, 30 - right) + "px");
     if (!reduceMotion) syncLetters();
   }
   function tween(my: number, dur: number, fn: (p: number) => void) {
