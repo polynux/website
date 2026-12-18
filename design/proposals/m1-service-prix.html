@@ -36,24 +36,46 @@
 <script>(()=>{const d=document.documentElement,touch=matchMedia('(pointer: coarse)').matches;let w=innerWidth,held=false;const read=()=>{const h=innerHeight;d.style.setProperty('--vh100',h+'px');for(const n of [800,720,700])d.classList.toggle('vh-'+n,h<=n)};d.classList.add('vh-js');read();addEventListener('resize',()=>{if(!touch||!held||innerWidth!==w){w=innerWidth;read()}});if(touch)addEventListener('scroll',()=>{held=true},{once:true,passive:true})})()</script>
 <script src="m-kit/backgrounds/backgrounds.js"></script>
 <style data-section>
-/* sec-pricing-open-columns-one-accent (kit), on the page ground as the plan deals */
-[data-pattern="sec-pricing-open-columns-one-accent"] .head { max-width: 46rem; margin-bottom: var(--s-8); }
-[data-pattern="sec-pricing-open-columns-one-accent"] .head p { color: var(--muted); margin-top: var(--s-4); }
-[data-pattern="sec-pricing-open-columns-one-accent"] .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
-[data-pattern="sec-pricing-open-columns-one-accent"] .plan { display: flex; flex-direction: column; gap: var(--s-4); }
-[data-pattern="sec-pricing-open-columns-one-accent"] .plan h3 { font-size: var(--t-h3); font-weight: 500; }
-[data-pattern="sec-pricing-open-columns-one-accent"] .price { display: flex; align-items: baseline; gap: var(--s-3); margin: 0; }
-[data-pattern="sec-pricing-open-columns-one-accent"] .price b { font: var(--display-weight) clamp(48px, 5vw, 72px)/1 var(--font-display); letter-spacing: -.02em; font-weight: 400; }
-[data-pattern="sec-pricing-open-columns-one-accent"] .price span { color: var(--muted); }
-[data-pattern="sec-pricing-open-columns-one-accent"] .plan--pick .price b { color: var(--accent); }
-[data-pattern="sec-pricing-open-columns-one-accent"] .plan > p:not(.price) { color: var(--muted); max-width: 32ch; }
-[data-pattern="sec-pricing-open-columns-one-accent"] .inc { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; gap: var(--s-3); }
-[data-pattern="sec-pricing-open-columns-one-accent"] .inc li { display: flex; gap: var(--s-3); align-items: baseline; }
-[data-pattern="sec-pricing-open-columns-one-accent"] .inc .i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); transform: translateY(-2px); }
-[data-pattern="sec-pricing-open-columns-one-accent"] .plan--pick .inc .i { background: var(--accent); }
-[data-pattern="sec-pricing-open-columns-one-accent"] .more { margin-top: var(--s-8); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; color: var(--muted); }
-[data-pattern="sec-pricing-open-columns-one-accent"] .more b { display: block; color: var(--ink); font-weight: 500; }
-@media (max-width: 860px) { [data-pattern="sec-pricing-open-columns-one-accent"] :is(.plans, .more) { grid-template-columns: 1fr; gap: var(--s-8); } }
+[data-pattern="sec-pricing-expandable-plan-rows"] {
+  & .head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: start; }
+  & .head h2 { grid-column: 1 / span 7; }
+  & .head p { grid-column: 8 / -1; margin: 0; font-size: var(--t-lead); line-height: 1.5; color: var(--muted); }
+  & .rows { margin-top: var(--head-gap, 56px); display: grid; gap: var(--s-3); }
+  & details { border-radius: var(--r-lg); background: var(--surface); }
+  & summary { --col: calc((100% - 11 * var(--gutter)) / 12); list-style: none; display: flex; gap: var(--gutter); align-items: center; min-height: 112px; padding: var(--s-5) var(--s-6); cursor: pointer; border-radius: inherit; }
+  & summary::-webkit-details-marker { display: none; }
+  & summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  & .nm, & .pr b { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: clamp(28px, 2.8vw, 40px); line-height: 1.05; }
+  & .nm, & .for { flex: none; width: calc(4 * var(--col) + 3 * var(--gutter)); }
+  & .for { color: var(--muted); padding-right: var(--s-6); }
+  & .pr { flex: none; width: calc(3 * var(--col) + 2 * var(--gutter)); display: flex; align-items: baseline; gap: var(--s-2); }
+  & .pr b { font-variant-numeric: lining-nums tabular-nums; }
+  & .pr span { color: var(--muted); font-size: var(--t-small); }
+  & .tg { flex: none; margin-left: auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--bg); }
+  & .tg .v { transform-box: fill-box; transform-origin: center; transition: rotate .3s, opacity .3s; }
+  & details[open] .tg .v { rotate: 90deg; opacity: 0; }
+  & .body { display: block; padding: 0 var(--s-6) var(--s-6) calc(var(--s-6) + 4 * (100% - 2 * var(--s-6) - 11 * var(--gutter)) / 12 + 4 * var(--gutter)); }
+  & .body ul { columns: 2; column-gap: var(--s-5); max-width: 44rem; list-style: none; padding: 0; margin: 0; }
+  & .body li { display: flex; gap: var(--s-3); break-inside: avoid; padding-bottom: var(--s-3); }
+  & .body li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: calc(.775em - 3px); background: currentColor; }
+  & .body .btn { margin-top: var(--s-5); }
+  & .after { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); color: var(--muted); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-pattern="sec-pricing-expandable-plan-rows"] details[open] .body { animation: xr-open 360ms cubic-bezier(.16, 1, .3, 1) both; }
+}
+@keyframes xr-open { from { opacity: 0; translate: 0 -8px; } }
+@media (max-width: 1023px) { [data-pattern="sec-pricing-expandable-plan-rows"] .body ul { columns: 1; } }
+@media (max-width: 767px) {
+  [data-pattern="sec-pricing-expandable-plan-rows"] .head h2, [data-pattern="sec-pricing-expandable-plan-rows"] .head p { grid-column: 1 / -1; }
+  [data-pattern="sec-pricing-expandable-plan-rows"] summary { display: grid; grid-template-columns: minmax(0, 1fr) 44px; column-gap: var(--s-4); row-gap: var(--s-2); min-height: 0; padding: var(--s-5); }
+  [data-pattern="sec-pricing-expandable-plan-rows"] :is(.nm, .for, .pr) { width: auto; padding-right: 0; }
+  [data-pattern="sec-pricing-expandable-plan-rows"] .nm { grid-column: 1; grid-row: 1; }
+  [data-pattern="sec-pricing-expandable-plan-rows"] .pr { grid-column: 1; grid-row: 2; }
+  [data-pattern="sec-pricing-expandable-plan-rows"] .tg { grid-column: 2; grid-row: 1; margin: 0; }
+  [data-pattern="sec-pricing-expandable-plan-rows"] .for { grid-column: 1 / -1; grid-row: 3; }
+  [data-pattern="sec-pricing-expandable-plan-rows"] .body { padding: 0 var(--s-5) var(--s-5); }
+}
 </style>
 <style id="own-css">
 /* Hero: the ground mark, the initial larger than the screen, bleeding off the right and the bottom */
@@ -64,33 +86,66 @@
 .hero--number-led .hero__bars > li > b { font-weight: 400; color: var(--muted); }
 .hero--number-led .hero__bars > li.is-own > b { color: var(--ink); font-weight: 500; }
 
-/* #layers, the signature: the five layers of a site, lifting apart when a situation is chosen */
-[data-own="coupe"] .coupe { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); align-items: center; margin-top: var(--s-8); }
-[data-own="coupe"] .doors { display: grid; gap: var(--s-3); }
-[data-own="coupe"] .doors button { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); width: 100%; text-align: left; font: inherit; font-size: clamp(18px, 1.5vw, 22px); padding: var(--s-5) var(--s-5); background: var(--surface); color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: var(--r-md, 10px); cursor: pointer; transition: border-color .2s, background .2s; }
+/* #layers, the signature: three situations, then the stack opens and each layer says what I do there */
+[data-own="coupe"] .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-8); }
+[data-own="coupe"] .doors button { display: grid; gap: 4px; text-align: left; font: inherit; padding: var(--s-5); background: var(--surface); color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 12px; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+[data-own="coupe"] .doors button b { font: var(--display-weight) clamp(20px, 1.7vw, 26px)/1.15 var(--font-display); letter-spacing: -.015em; }
 [data-own="coupe"] .doors button span { color: var(--muted); font-size: var(--t-small); }
 [data-own="coupe"] .doors button:hover { border-color: var(--ink); }
 [data-own="coupe"] .doors button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-[data-own="coupe"] .doors button[aria-pressed="true"] span { color: color-mix(in srgb, var(--bg) 75%, transparent); }
-[data-own="coupe"] .answer { margin-top: var(--s-6); min-height: 7.5em; }
-[data-own="coupe"] .answer p:first-child { font-size: clamp(18px, 1.4vw, 21px); }
-[data-own="coupe"] .answer .p { margin-top: var(--s-3); font-weight: 500; }
-[data-own="coupe"] .answer .p b { color: var(--accent); font-weight: 500; }
-[data-own="coupe"] .answer a { display: inline-block; margin-top: var(--s-4); }
-[data-own="coupe"] .stack { position: relative; height: clamp(360px, 40vw, 540px); perspective: 1600px; }
-[data-own="coupe"] .plate { position: absolute; left: 50%; top: 50%; width: min(78%, 440px); aspect-ratio: 1; transform-style: preserve-3d;
-  transform: translate(-50%, -50%) rotateX(58deg) rotateZ(-38deg) translateZ(calc((2 - var(--i)) * var(--gap, 34px)));
-  transition: transform .7s cubic-bezier(.22, .8, .3, 1), background .3s, box-shadow .3s; border-radius: 18px; background: var(--c); box-shadow: 0 1px 0 var(--e), 0 2px 0 var(--e), 0 3px 0 var(--e), 0 4px 0 var(--e), 0 5px 0 var(--e), 0 6px 0 var(--e), 0 30px 40px -20px #0004; }
-[data-own="coupe"] .stack.is-open .plate { --gap: 70px; }
-[data-own="coupe"] .plate.on { --c: var(--accent) !important; --e: #8a2e08 !important; }
-[data-own="coupe"] .plate b { position: absolute; left: 8%; top: 8%; font-weight: 500; font-size: 15px; color: var(--t, var(--ink)); transform: translateZ(1px); }
-[data-own="coupe"] .plate.on b { color: #fff; }
-[data-own="coupe"] .legend { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: grid; grid-template-columns: repeat(5, auto); gap: var(--s-2) var(--s-5); justify-content: center; font-size: var(--t-small); color: var(--muted); }
-[data-own="coupe"] .legend li.on { color: var(--accent); font-weight: 500; }
-[data-own="coupe"] .end { margin-top: var(--s-8); font: var(--display-weight) clamp(28px, 3vw, 44px)/1.1 var(--font-display); letter-spacing: -.02em; }
+[data-own="coupe"] .doors button[aria-pressed="true"] span { color: color-mix(in srgb, var(--bg) 78%, transparent); }
+
+[data-own="coupe"] .cstage { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); align-items: center; margin-top: var(--s-8); }
+[data-own="coupe"] .cleaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+[data-own="coupe"] .cleaders path { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 1; transition: stroke .3s; }
+[data-own="coupe"] .cleaders path.on { stroke: var(--accent); stroke-width: 1.5; }
+
+/* the stack: five plates seen from above, a drawing on each */
+[data-own="coupe"] .cstack { position: relative; height: 520px; perspective: 1800px; }
+[data-own="coupe"] .cplate { position: absolute; left: 50%; top: 50%; width: 230px; z-index: calc(10 - var(--i)); aspect-ratio: 1; transform-style: preserve-3d; border-radius: 16px;
+  background: var(--c); color: var(--g);
+  box-shadow: 0 1px 0 var(--e), 0 2px 0 var(--e), 0 3px 0 var(--e), 0 4px 0 var(--e), 0 5px 0 var(--e), 0 22px 30px -18px #0005;
+  transform: translate(-50%, -50%) rotateX(56deg) rotateZ(-42deg) translateZ(calc((2 - var(--i)) * var(--gap, 40px))) translate(var(--dx, 0), var(--dy, 0));
+  transition: transform .7s cubic-bezier(.22, .8, .3, 1), background .35s, color .35s, opacity .35s, box-shadow .35s; }
+[data-own="coupe"] .cplate svg { position: absolute; left: 9%; bottom: 9%; width: 46%; height: 46%; }
+[data-own="coupe"] .cstack:not(.is-open) .cplate svg { left: 22%; bottom: 22%; width: 56%; height: 56%; transition: all .5s; }
+[data-own="coupe"] .cplate svg * { fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+[data-own="coupe"] .cstack.is-open .cplate { --gap: 92px; }
+[data-own="coupe"] .cstack.is-open .cplate:not(.on) { --c: #e4e4df !important; --e: #c9c9c3 !important; --g: #a3a39c !important; }
+[data-own="coupe"] .cplate.on { --c: var(--accent) !important; --e: #8a2e08 !important; --g: #fff !important; --dx: -14px; --dy: -14px; }
+[data-own="coupe"] .cplate.hot { --dx: -26px; --dy: -26px; }
+
+/* the layer list: one row per plate, joined by a leader */
+[data-own="coupe"] .clist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+[data-own="coupe"] .clist li { display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); gap: var(--s-1) var(--s-5); align-items: baseline; padding: var(--s-4) var(--s-5); border-radius: 12px; background: transparent; transition: background .3s, opacity .3s; cursor: default; }
+[data-own="coupe"] .clist li b { hyphens: manual; font-weight: 500; font-size: clamp(17px, 1.3vw, 19px); }
+[data-own="coupe"] .clist li span { color: var(--muted); }
+[data-own="coupe"] .clist li.on { background: var(--surface); }
+[data-own="coupe"] .clist li.on b { color: var(--accent); }
+[data-own="coupe"] .clist li.on span { color: var(--ink); }
+[data-own="coupe"] .cstage.is-open .clist li:not(.on) { opacity: .5; }
+[data-own="coupe"] .clist li:hover { background: var(--surface); opacity: 1 !important; }
+
+[data-own="coupe"] .canswer { margin-top: var(--s-7); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-4) var(--gutter); padding-top: var(--s-6); border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); min-height: 4.5em; }
+[data-own="coupe"] .canswer p { font-size: clamp(18px, 1.4vw, 21px); max-width: 52ch; }
+[data-own="coupe"] .canswer p b { color: var(--accent); font-weight: 500; }
+[data-own="coupe"] .end { margin-top: var(--s-9); font: var(--display-weight) clamp(28px, 3vw, 44px)/1.1 var(--font-display); letter-spacing: -.02em; }
 [data-own="coupe"] .end span { color: var(--accent); }
-@media (prefers-reduced-motion: reduce) { [data-own="coupe"] .plate { transition: none; } }
-@media (max-width: 900px) { [data-own="coupe"] .coupe { grid-template-columns: 1fr; } [data-own="coupe"] .legend { grid-template-columns: repeat(2, auto); justify-content: start; } }
+@media (prefers-reduced-motion: reduce) { [data-own="coupe"] :is(.cplate, .clist li, .cleaders path) { transition: none; } }
+@media (max-width: 1023px) {
+  [data-own="coupe"] .cstage { grid-template-columns: 1fr; }
+  [data-own="coupe"] .cleaders { display: none; }
+  [data-own="coupe"] .cstack { height: 330px; }
+  [data-own="coupe"] .cplate { width: 180px; }
+  [data-own="coupe"] .cstack.is-open .cplate { --gap: 52px; }
+}
+@media (max-width: 700px) {
+  [data-own="coupe"] .doors { grid-template-columns: 1fr; }
+  [data-own="coupe"] .clist li { grid-template-columns: 1fr; padding: var(--s-4); }
+  [data-own="coupe"] .cstack { height: 280px; }
+  [data-own="coupe"] .cplate { width: 150px; }
+  [data-own="coupe"] .cstack.is-open .cplate { --gap: 42px; }
+}
 
 /* the sideways chapter's plates: the client sites, framed as screens */
 #work .ar-plate { margin: 0; background: var(--inv-surface, #2d2d2c); border-radius: 12px; overflow: hidden; }
@@ -134,7 +189,7 @@
      plan: palette brand (site Signal colours, start.mjs brand), type rethink, hero number-led, entrance still, nav nav-centre, mark initial,
      footer footer-dark, buttons block, action colour accent, grounds --p-bg #top to #prices then --p-inv-bg #steps to #contact,
      architecture sideways-chapter on #work, story catalogue-argued, signature #layers (the five layers lifting apart).
-     Maquette M1, tour 8 : rien n’est envoyé. -->
+     Maquette M1, tour 9 : rien n’est envoyé. -->
 <p class="mock-tag">Maquette M1 · <a href="index.html">toutes les directions</a></p>
 <header class="nav nav--centre" data-part="menu-sheet">
   <div class="wrap nav__bar">
@@ -186,45 +241,48 @@
 
   <section class="section own" id="layers" data-own="coupe" data-signature data-scene="object" data-ground="bg" aria-labelledby="layers-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="layers-h" class="h-statement">Où en est votre site ?</h2><p>Choisissez votre cas : la pile s’ouvre sur les couches que je reprends.</p></div>
-      <div class="coupe">
-        <div>
-          <div class="doors" role="group" aria-label="Votre situation">
-            <button type="button" data-case="casse" aria-pressed="false">Il est cassé <span>60 €/h</span></button>
-            <button type="button" data-case="abandonne" aria-pressed="false">Il est abandonné <span>dès 100 €</span></button>
-            <button type="button" data-case="nexiste" aria-pressed="false">Il n’existe pas encore <span>sur devis</span></button>
-          </div>
-          <div class="answer" aria-live="polite"><p id="say">Un site, c’est cinq couches. Quand l’une lâche, tout le site tombe.</p><p class="p" id="price"></p><a id="go" href="#contact" hidden>Le message est prêt en bas de page</a></div>
-        </div>
-        <div>
-          <div class="stack" id="stack" aria-hidden="true">
-            <div class="plate" data-l="page" style="--i:0;--c:#ffffff;--e:#c9c9c9"><b>La page</b></div>
-            <div class="plate" data-l="code" style="--i:1;--c:#e6e6e6;--e:#b1b1b1"><b>Le code</b></div>
-            <div class="plate" data-l="host" style="--i:2;--c:#cecece;--e:#979797"><b>L’hébergement</b></div>
-            <div class="plate" data-l="dns" style="--i:3;--c:#2c2c2c;--e:#141414;--t:#fff"><b>Le domaine et les e-mails</b></div>
-            <div class="plate" data-l="backup" style="--i:4;--c:#111111;--e:#030303;--t:#fff"><b>Les sauvegardes</b></div>
-          </div>
-          <ul class="legend" id="legend" aria-label="Les cinq couches">
-            <li data-l="page">La page</li><li data-l="code">Le code</li><li data-l="host">L’hébergement</li><li data-l="dns">Domaine et e-mails</li><li data-l="backup">Sauvegardes</li>
-          </ul>
-        </div>
+      <div class="section-head"><h2 id="layers-h" class="h-statement">Où en est votre site ?</h2><p>Un site, c’est cinq couches. Choisissez votre cas : je vous montre ce que je fais sur chacune.</p></div>
+      <div class="doors" role="group" aria-label="Votre situation">
+        <button type="button" data-case="casse" aria-pressed="false"><b>Il est cassé</b><span>Dépannage 60 €/h</span></button>
+        <button type="button" data-case="abandonne" aria-pressed="false"><b>Il est abandonné</b><span>Audit dès 100 €, puis entretien</span></button>
+        <button type="button" data-case="nexiste" aria-pressed="false"><b>Il n’existe pas encore</b><span>Sur devis, 400 €/jour</span></button>
       </div>
+      <div class="cstage" id="stage">
+        <div class="cstack" id="stack" aria-hidden="true">
+          <div class="cplate" data-l="page" style="--i:0;--c:#ffffff;--e:#c9c9c9;--g:#111"><svg viewBox="0 0 100 100"><rect x="8" y="12" width="84" height="76" rx="6"/><path d="M8 28h84M20 44h40M20 58h60M20 70h48"/></svg></div>
+          <div class="cplate" data-l="code" style="--i:1;--c:#e6e6e6;--e:#b1b1b1;--g:#111"><svg viewBox="0 0 100 100"><path d="M34 26 12 50l22 24M66 26l22 24-22 24M58 18 42 82"/></svg></div>
+          <div class="cplate" data-l="host" style="--i:2;--c:#cecece;--e:#979797;--g:#111"><svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="20" rx="4"/><rect x="14" y="40" width="72" height="20" rx="4"/><rect x="14" y="66" width="72" height="20" rx="4"/><path d="M72 24h2M72 50h2M72 76h2"/></svg></div>
+          <div class="cplate" data-l="dns" style="--i:3;--c:#2c2c2c;--e:#141414;--g:#f4f4f1"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36"/><path d="M14 50h72M50 14c-20 20-20 52 0 72M50 14c20 20 20 52 0 72"/></svg></div>
+          <div class="cplate" data-l="backup" style="--i:4;--c:#111111;--e:#030303;--g:#f4f4f1"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="24" rx="34" ry="10"/><path d="M16 24v52c0 6 15 10 34 10s34-4 34-10V24M16 50c0 6 15 10 34 10s34-4 34-10"/></svg></div>
+        </div>
+        <ol class="clist" id="layerList" aria-label="Les cinq couches de votre site">
+          <li data-l="page"><b>La page</b><span>Ce que vos clients voient : textes, images, boutique, formulaires.</span></li>
+          <li data-l="code"><b>Le code</b><span>WordPress, PrestaShop ou sur mesure, avec ses extensions et ses modules.</span></li>
+          <li data-l="host"><b>L’hébergement</b><span>Le serveur qui fait tourner le site. Je ne suis pas un hébergeur : je le choisis et le règle avec vous.</span></li>
+          <li data-l="dns"><b>Le domaine et les e-mails</b><span>Le nom du site, le certificat, les adresses e-mail.</span></li>
+          <li data-l="backup"><b>Les sauvegardes</b><span>La copie qui sauve tout le reste.</span></li>
+        </ol>
+        <svg class="cleaders" id="leaders" aria-hidden="true"></svg>
+      </div>
+      <div class="canswer" aria-live="polite"><p id="say">Choisissez votre cas au-dessus.</p><a class="btn btn--primary" id="go" href="#contact" hidden>Préparer le message</a></div>
       <p class="end">Cinq couches. Une seule personne. <span>Je m’occupe de tout.</span></p>
     </div>
   </section>
 
-  <section data-pattern="sec-pricing-open-columns-one-accent" class="section" id="prices" data-scene="quiet" data-ground="bg" aria-labelledby="prices-h">
+  <section data-pattern="sec-pricing-expandable-plan-rows" class="section" id="prices" data-scene="quiet" data-ground="bg" aria-labelledby="prices-h">
     <div class="wrap">
-      <div class="head"><h2 id="prices-h" data-reveal="heading">Les prix de départ</h2><p data-reveal="up">Affichés avant qu’on se parle. Le devis vient après un premier échange.</p></div>
-      <div class="plans" data-reveal="stagger">
-        <div class="plan"><h3>Audit</h3><p class="price"><b>100 €</b><span>dès</span></p><p>Un état des lieux clair, en français.</p>
-          <ul class="inc"><li><span class="i" aria-hidden="true"></span>Sécurité et versions</li><li><span class="i" aria-hidden="true"></span>Mobile et vitesse</li><li><span class="i" aria-hidden="true"></span>Référencement</li><li><span class="i" aria-hidden="true"></span>Cookies et RGPD</li></ul></div>
-        <div class="plan plan--pick"><h3>Entretien mensuel</h3><p class="price"><b>40 €</b><span>dès, par mois</span></p><p>Vous ne pensez plus à votre site.</p>
-          <ul class="inc"><li><span class="i" aria-hidden="true"></span>Mises à jour testées</li><li><span class="i" aria-hidden="true"></span>Sauvegardes hors site</li><li><span class="i" aria-hidden="true"></span>Surveillance</li><li><span class="i" aria-hidden="true"></span>Petites évolutions</li></ul></div>
-        <div class="plan"><h3>Dépannage</h3><p class="price"><b>60 €</b><span>de l’heure</span></p><p>Je trouve la cause et je corrige.</p>
-          <ul class="inc"><li><span class="i" aria-hidden="true"></span>Page blanche</li><li><span class="i" aria-hidden="true"></span>Paiement qui bloque</li><li><span class="i" aria-hidden="true"></span>Formulaire muet</li></ul></div>
+      <div class="head"><h2 id="prices-h" data-reveal="lines">Les prix de départ</h2><p data-reveal="up">Affichés avant qu’on se parle. Le devis vient après un premier échange.</p></div>
+      <div class="rows" data-reveal="stagger">
+        <details><summary><span class="nm">Audit</span><span class="for">Un état des lieux de votre site, en français</span><span class="pr"><b>100 €</b><span>dès</span></span><span class="tg" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></summary>
+          <div class="body"><ul><li>Sécurité et versions</li><li>Mobile et vitesse</li><li>Référencement</li><li>Cookies et RGPD</li></ul><a class="btn btn--secondary" href="#contact">Demander un audit</a></div></details>
+        <details open><summary><span class="nm">Entretien</span><span class="for">Vous ne pensez plus à votre site</span><span class="pr"><b>40 €</b><span>dès, par mois</span></span><span class="tg" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></summary>
+          <div class="body"><ul><li>Mises à jour testées</li><li>Sauvegardes hors site</li><li>Surveillance</li><li>Petites évolutions</li></ul><a class="btn btn--primary" href="#contact">Faire entretenir mon site</a></div></details>
+        <details><summary><span class="nm">Dépannage</span><span class="for">Page blanche, paiement bloqué, formulaire muet</span><span class="pr"><b>60 €</b><span>de l’heure</span></span><span class="tg" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></summary>
+          <div class="body"><ul><li>Diagnostic, puis correction</li><li>Au temps passé</li></ul><a class="btn btn--secondary" href="#contact">Signaler une panne</a></div></details>
+        <details><summary><span class="nm">Site neuf</span><span class="for">Vitrine, boutique, module ou application sur mesure</span><span class="pr"><b>400 €</b><span>par jour, sur devis</span></span><span class="tg" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></summary>
+          <div class="body"><ul><li>Site vitrine ou boutique</li><li>Module PrestaShop, extension WordPress</li><li>Application Laravel</li><li>Migrations PrestaShop 1.6 vers 8</li></ul><a class="btn btn--secondary" href="#contact">Demander un devis</a></div></details>
       </div>
-      <div class="more"><p><b>Site neuf ou sur mesure</b>Sur devis, 400 €/jour.</p><p><b>Migrations</b>PrestaShop 1.6 vers 8, PHP, hébergeur. Sur devis.</p><p><b>Hébergement</b>On le choisit ensemble, je le configure.</p></div>
+      <p class="after">Un logiciel que je n’ai jamais utilisé ? Je m’y mets. · TVA non applicable, art. 293 B du CGI.</p>
     </div>
   </section>
 
@@ -285,17 +343,44 @@
   <div class="footer__legal"><span>Polynux Développement · Guillaume Dorce · La Canourgue (48)</span><span>Statistiques sans cookie · <a href="#">Mentions légales</a></span></div>
 </div></footer>
 <script>
+// #layers: the three situations, what I do on each layer, and the leaders from each plate to its row
+const L=['page','code','host','dns','backup'];
+const idle={};document.querySelectorAll('#layerList li').forEach(li=>idle[li.dataset.l]=li.querySelector('span').textContent);
 const cases={
-  casse:{say:'C’est cassé : je cherche la cause et je répare, au temps passé.',price:'Dépannage : <b>60 €/h</b>.',l:['page','code','host'],msg:'Bonjour, mon site est cassé : voici ce que je vois…\nAdresse du site : \nCe qui ne marche plus : ',name:'Il est cassé'},
-  abandonne:{say:'C’est abandonné : je le reprends. Un audit, puis je remets tout à jour et j’entretiens chaque mois.',price:'Audit <b>dès 100 €</b>, entretien <b>dès 40 €/mois</b>.',l:['page','code','host','dns','backup'],msg:'Bonjour, mon site est abandonné par mon ancien prestataire.\nAdresse du site : \nCe que je sais : ',name:'Il est abandonné'},
-  nexiste:{say:'Il n’existe pas encore : on le construit, de la page jusqu’aux sauvegardes.',price:'Sur devis, <b>400 €/jour</b>.',l:['page','code','host','dns','backup'],msg:'Bonjour, je n’ai pas encore de site.\nMon activité : \nCe qu’il me faut : ',name:'Il n’existe pas encore'}};
-const doors=[...document.querySelectorAll('.doors button')],msg=document.getElementById('msg'),stack=document.getElementById('stack');
-doors.forEach(b=>b.addEventListener('click',()=>{const c=cases[b.dataset.case];
-  doors.forEach(x=>x.setAttribute('aria-pressed',x===b));stack.classList.add('is-open');
-  document.querySelectorAll('#stack .plate, #legend li').forEach(p=>p.classList.toggle('on',c.l.includes(p.dataset.l)));
-  say.textContent=c.say;price.innerHTML=c.price;go.hidden=false;
-  picked.innerHTML='Votre situation : <b>'+c.name+'</b>. '+c.price;
-  if(!msg.value||Object.values(cases).some(x=>x.msg===msg.value))msg.value=c.msg}));
+  casse:{name:'Il est cassé',say:'C’est cassé : je trouve la cause et je répare. Dépannage <b>60 €/h</b>, au temps passé.',
+    on:['page','code','host','backup'],
+    t:{page:'Je repère ce qui ne marche plus : page blanche, paiement, formulaire.',code:'Je corrige l’extension, le module ou le code en cause.',host:'Je lis les journaux du serveur, je vérifie PHP et l’espace disque.',dns:'Pas concerné, sauf si le site ne répond plus du tout.',backup:'Une copie complète avant de toucher à quoi que ce soit.'},
+    msg:'Bonjour, mon site est cassé : voici ce que je vois…\nAdresse du site : \nCe qui ne marche plus : '},
+  abandonne:{name:'Il est abandonné',say:'C’est abandonné : je le reprends en entier. Audit <b>dès 100 €</b>, puis entretien <b>dès 40 €/mois</b>.',
+    on:L,
+    t:{page:'Je relis le site avec vous et je corrige ce qui est daté.',code:'WordPress ou PrestaShop, extensions et PHP remis à jour, sur une copie d’abord.',host:'Je récupère les accès et je vérifie que l’hébergement tient la route.',dns:'Je remets le nom de domaine et les e-mails à votre nom.',backup:'Sauvegardes chiffrées, hors site, et testées.'},
+    msg:'Bonjour, mon site est abandonné par mon ancien prestataire.\nAdresse du site : \nCe que je sais : '},
+  nexiste:{name:'Il n’existe pas encore',say:'Il n’existe pas encore : on le construit, de la page jusqu’aux sauvegardes. Sur devis, <b>400 €/jour</b>.',
+    on:L,
+    t:{page:'On écrit et on construit les pages ensemble.',code:'WordPress, PrestaShop ou sur mesure, selon ce qu’il vous faut.',host:'Je choisis l’hébergeur avec vous et je le configure.',dns:'Je réserve le domaine et je crée vos adresses e-mail.',backup:'Les sauvegardes tournent dès la mise en ligne.'},
+    msg:'Bonjour, je n’ai pas encore de site.\nMon activité : \nCe qu’il me faut : '}};
+const stage=document.getElementById('stage'),stack=document.getElementById('stack'),svg=document.getElementById('leaders');
+const plates=Object.fromEntries([...stack.children].map(p=>[p.dataset.l,p])),rows=Object.fromEntries([...document.querySelectorAll('#layerList li')].map(r=>[r.dataset.l,r]));
+const doors=[...document.querySelectorAll('[data-own=coupe] .doors button')],msg=document.getElementById('msg');
+function leaders(){
+  if(getComputedStyle(svg).display==='none')return;
+  const s=stage.getBoundingClientRect();
+  svg.innerHTML=L.map(l=>{const p=plates[l].getBoundingClientRect(),r=rows[l].getBoundingClientRect();
+    const x1=p.left+p.width*.78-s.left,y1=p.top+p.height*.5-s.top,x2=r.left-s.left-8,y2=r.top+r.height/2-s.top,mx=(x1+x2)/2;
+    return `<path class="${plates[l].classList.contains('on')?'on':''}" d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}"/>`}).join('');
+}
+function follow(ms=900){const t0=performance.now();const f=t=>{leaders();if(t-t0<ms)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function pick(id){const c=cases[id];
+  doors.forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===id));
+  stack.classList.add('is-open');stage.classList.add('is-open');
+  L.forEach(l=>{const on=c.on.includes(l);plates[l].classList.toggle('on',on);rows[l].classList.toggle('on',on);rows[l].querySelector('span').textContent=c.t[l]});
+  say.innerHTML=c.say;go.hidden=false;
+  picked.innerHTML='Votre situation : <b>'+c.name+'</b>. '+c.say.split('. ').slice(1).join('. ');
+  if(!msg.value||Object.values(cases).some(x=>x.msg===msg.value))msg.value=c.msg;
+  follow();}
+doors.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.case)));
+L.forEach(l=>{rows[l].addEventListener('mouseenter',()=>{plates[l].classList.add('hot');follow(700)});rows[l].addEventListener('mouseleave',()=>{plates[l].classList.remove('hot');follow(700)})});
+addEventListener('resize',()=>leaders());addEventListener('load',()=>leaders());new ResizeObserver(()=>leaders()).observe(stage);leaders();
 document.querySelectorAll('#contact .chips button').forEach(b=>b.addEventListener('click',()=>{msg.value=(msg.value?msg.value.trimEnd()+'\n':'')+b.textContent;msg.focus()}));
 </script>
 <script src="m-kit/parts/nav.js" defer></script>
