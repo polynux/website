@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3 · Le tableau — Polynux Développement</title>
+<!-- Tour 7, Taste Skill 2.6, direction « pinboard ». Maquette, pas le site. -->
+<link rel="stylesheet" href="l-assets/fonts/public-sans.css">
+<style>
+:root{--paper:#fff;--soft:#f5f5f2;--ink:#151515;--ink-2:#55554f;--line:#e0e0da;--accent:#c2410c;--accent-dark:#9a3412;
+  --space:clamp(1.25rem,3.8vw,6rem);--read:clamp(1.0625rem,.98rem + .3vw,1.2rem)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:var(--read);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{color:var(--accent-dark)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-weight:350;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,1.2rem + 3.4vw,5rem)}
+h3{font-weight:560;letter-spacing:-.01em;font-size:clamp(1.15rem,1rem + .4vw,1.4rem);line-height:1.2}
+p{margin:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6em 1em;z-index:9}
+.skip:focus{left:1rem;top:1rem}
+.mock{position:fixed;right:.8rem;bottom:.8rem;z-index:20;background:#ffe600;color:#000;padding:.35em .7em;font-size:.85rem;font-weight:600}
+.mock a{color:#000}
+.wrap{padding-inline:var(--space)}
+section.block{padding-block:clamp(4rem,9vw,9rem)}
+.lede{color:var(--ink-2);max-width:50ch;margin-top:1.2rem}
+.reading{max-width:46rem}
+.btn{display:inline-flex;align-items:center;min-height:3rem;padding:.7em 1.3em;background:var(--ink);color:#fff;font:inherit;font-weight:560;border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent);color:#fff}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff}
+.print{display:block;padding:0;border:0;background:none;cursor:zoom-in;width:100%}
+.print img{display:block;width:100%;height:auto;box-shadow:0 1px 0 var(--line),0 18px 40px -24px #0006}
+
+/* ---------- Opening: ts-pinboard ---------- */
+.ts-pinboard{display:grid;min-block-size:min(96svh,78vw);padding:var(--space);gap:clamp(.85rem,1.65vw,2rem);align-items:center;
+  grid-template-columns:4fr 2.7fr 5fr;grid-template-rows:auto 1fr auto auto;
+  grid-template-areas:"menu other work" ". other work" "title title work" "context action ."}
+.ts-pinboard>*{margin:0;min-inline-size:0}
+.ts-pinboard>.menu{grid-area:menu;display:flex;flex-direction:column;align-items:start;gap:.45rem;align-self:start;font-weight:500}
+.ts-pinboard>.menu .home{font-size:clamp(1.375rem,1rem + 1vw,2.2rem);font-weight:680;letter-spacing:-.03em;color:var(--ink);text-decoration:none;margin-bottom:.4rem;line-height:1.1}
+.ts-pinboard>.menu a{color:var(--ink);text-decoration:none}
+.ts-pinboard>.menu a:hover{text-decoration:underline}
+.ts-pinboard>.title{grid-area:title;font-size:clamp(2.4rem,7.2vw,9.5rem);font-weight:350;letter-spacing:-.03em;line-height:.98;align-self:end;position:relative;z-index:1}
+.ts-pinboard>.context{grid-area:context;font-size:clamp(1.1rem,1.4vw,1.65rem);max-inline-size:38ch;line-height:1.4;color:var(--ink-2)}
+.ts-pinboard>.action{grid-area:action;align-self:end;display:grid;gap:.5rem;justify-items:start}
+.ts-pinboard>.action small{color:var(--ink-2);font-size:.95rem}
+.ts-pinboard>.work{grid-area:work;align-self:start}
+.ts-pinboard>.work figcaption{margin-top:.8rem;color:var(--ink-2);font-size:.95rem}
+.ts-pinboard>.other{grid-area:other;display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:1.25rem;align-self:start}
+.ts-pinboard>.other>:nth-child(even){translate:0 20%}
+.ts-pinboard>.other>:nth-child(3){grid-column:1/2}
+@media (max-width:760px){
+  .ts-pinboard{grid-template-columns:minmax(0,1fr);grid-template-areas:"menu" "title" "context" "work" "other" "action";min-block-size:auto}
+  .ts-pinboard>.menu{flex-direction:row;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline}
+  .ts-pinboard>.menu .home{flex-basis:100%}
+  .ts-pinboard>.title{font-size:clamp(2.2rem,12vw,3.6rem);margin-top:1.5rem}
+  .ts-pinboard>.other{grid-template-columns:1fr 1fr}
+  .ts-pinboard>.other>:nth-child(even){translate:none}
+  .ts-pinboard>.other>:nth-child(3){grid-column:auto}
+}
+
+/* ---------- Work sequence ---------- */
+.seq{display:grid;gap:clamp(4rem,9vw,9rem);margin-top:clamp(3rem,6vw,6rem)}
+.piece{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1rem,2.5vw,2.5rem);align-items:end}
+.piece .cap{display:grid;gap:.7rem;align-content:end}
+.piece .cap p{color:var(--ink-2)}
+.piece .cap .did{color:var(--ink)}
+.piece .cap .by{font-size:.95rem;color:var(--ink-2)}
+.piece.a .img{grid-column:1/9}.piece.a .cap{grid-column:9/13}
+.piece.b .img{grid-column:5/13;grid-row:1}.piece.b .cap{grid-column:1/5;grid-row:1}
+.piece.c .img{grid-column:2/7}.piece.c .img2{grid-column:7/12}.piece.c .cap{grid-column:2/9;grid-row:2;margin-top:1rem}
+@media (max-width:860px){.piece{grid-template-columns:1fr}.piece .img,.piece .img2,.piece .cap{grid-column:1/-1!important;grid-row:auto!important}}
+
+/* ---------- Situations ---------- */
+.seg{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.seg button{font:inherit;font-weight:500;padding:.75em 1.2em;min-height:3rem;background:#fff;color:var(--ink);border:1.5px solid var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button:hover:not([aria-pressed=true]){background:var(--soft)}
+.res{margin-top:1.6rem;padding:1.6rem 0;border-top:1.5px solid var(--ink);display:grid;gap:.8rem;min-height:9rem}
+.res .say{font-size:clamp(1.25rem,1rem + .9vw,1.9rem);font-weight:350;letter-spacing:-.02em;line-height:1.25}
+.res .p{font-weight:600}
+.res a{justify-self:start}
+
+/* ---------- Reading lists ---------- */
+.list{margin-top:2.5rem;border-top:1.5px solid var(--ink)}
+.list .r{display:grid;grid-template-columns:1fr auto;gap:.3rem 2rem;padding:1.1rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.list .r p{grid-column:1/-1;color:var(--ink-2);max-width:56ch}
+.list .r b{font-weight:600}
+.list .r .v{font-weight:600;white-space:nowrap}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:1.2rem;color:var(--ink-2);font-size:.95rem}
+.foot b{color:var(--ink);font-weight:600}
+.two{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,8rem);align-items:start}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.fix{margin-top:2rem;display:grid;gap:0;border-top:1.5px solid var(--ink)}
+.fix div{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.fix .a{color:var(--ink-2)}
+.fix .b{font-weight:600}
+@media (max-width:560px){.fix div{grid-template-columns:1fr;gap:.2rem}}
+.layers{margin-top:2rem;display:grid;gap:3px}
+.layers div{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr;gap:.3rem 2rem;padding:1rem 1.2rem;align-items:baseline}
+.layers div:nth-child(1){background:#f5f5f2}.layers div:nth-child(2){background:#e9e9e4}.layers div:nth-child(3){background:#d6d6cf}
+.layers div:nth-child(4){background:#2c2c2c;color:#fff}.layers div:nth-child(5){background:#151515;color:#fff}
+.layers p{opacity:.85}
+@media (max-width:560px){.layers div{grid-template-columns:1fr}}
+.end{margin-top:1.6rem;font-size:clamp(1.4rem,1rem + 1.4vw,2.4rem);font-weight:350;letter-spacing:-.02em;line-height:1.15}
+.end span{color:var(--accent)}
+.steps{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:1.4rem}
+.steps b{display:block;font-weight:600;font-size:1.15rem}
+.steps span{color:var(--ink-2)}
+
+/* ---------- Index by name ---------- */
+.index{margin-top:2.5rem;border-top:1.5px solid var(--ink)}
+.index .r{display:grid;grid-template-columns:minmax(12rem,1.2fr) 3fr minmax(7rem,auto);gap:.3rem clamp(1rem,3vw,3rem);padding:1rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.index .n{font-size:clamp(1.15rem,1rem + .6vw,1.6rem);font-weight:350;letter-spacing:-.02em}
+.index .d{color:var(--ink-2)}
+.index .k{color:var(--ink-2);font-size:.95rem;text-align:right}
+.index .group{padding:1.6rem 0 .6rem;font-weight:600;border-bottom:1px solid var(--line)}
+@media (max-width:700px){.index .r{grid-template-columns:1fr auto}.index .d{grid-column:1/-1;grid-row:2}}
+.time{display:grid;grid-template-columns:auto 1fr;gap:.8rem 1.5rem;margin:2rem 0 0}
+.time dt{font-weight:600;white-space:nowrap}
+.time dd{margin:0;color:var(--ink-2)}
+.time dd b{color:var(--ink);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;margin-top:2rem}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--soft)}
+.mail{font-size:clamp(1.6rem,1rem + 2.6vw,3.6rem);font-weight:350;letter-spacing:-.03em}
+.carry{margin-top:1.5rem;color:var(--ink-2)}
+.carry b{color:var(--ink);font-weight:600}
+form{display:grid;gap:1.1rem}
+label{display:grid;gap:.35rem;font-weight:600;font-size:1rem}
+label small{font-weight:400;color:var(--ink-2)}
+input,textarea{font:inherit;padding:.75rem .9rem;border:1.5px solid #9a9a94;background:#fff;color:var(--ink);border-radius:0}
+input:focus,textarea:focus{border-color:var(--ink);outline:2px solid var(--ink);outline-offset:1px}
+textarea{min-height:9rem;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips button{font:inherit;font-size:.95rem;padding:.55em 1em;min-height:2.75rem;background:#fff;color:var(--ink);border:1.5px solid #9a9a94;cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+form .btn{justify-self:start}
+footer{padding:2.5rem var(--space);color:var(--ink-2);font-size:.95rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+/* ---------- Lightbox ---------- */
+dialog{border:0;padding:0;max-width:min(1200px,94vw);width:100%;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#000c}
+dialog img{display:block;width:100%;height:auto}
+dialog .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.2rem}
+dialog .bar p{color:var(--ink-2);max-width:60ch}
+dialog .bar b{color:var(--ink);font-weight:600}
+dialog .bar div{display:flex;gap:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<p class="mock">Maquette L3 · <a href="index.html">toutes les directions</a></p>
+
+<header class="ts-pinboard" lang="fr">
+  <nav class="menu" aria-label="Navigation principale">
+    <a class="home" href="#" rel="home">Polynux Développement</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <h1 class="title">Je modernise et j’entretiens votre site</h1>
+  <p class="context">WordPress, PrestaShop ou sur mesure, avec l’hébergement, le domaine, les e-mails et les sauvegardes. Une seule personne, de bout en bout.</p>
+  <div class="action"><a class="btn" href="#contact">M’écrire</a><small>Audit dès 100&nbsp;€ · Dépannage 60&nbsp;€/h</small></div>
+  <figure class="work" style="margin:0">
+    <button class="print" type="button" data-open="0" aria-label="Agrandir Pinatonphotos"><img src="l-assets/pinatonphotos.webp" width="1440" height="900" alt="Page d’accueil de Pinatonphotos : « Capturez l’instant » sur une photo de couple en montagne."></button>
+    <figcaption>Pinatonphotos, application Laravel sur mesure, hébergée et entretenue par moi.</figcaption>
+  </figure>
+  <div class="other">
+    <button class="print" type="button" data-open="1" aria-label="Agrandir le site de l’AFPS"><img src="l-assets/afps.webp" width="1440" height="900" alt="Site de l’AFPS"></button>
+    <button class="print" type="button" data-open="2" aria-label="Agrandir l’accueil de ce site"><img src="l-assets/polynux.webp" width="1440" height="900" alt="Accueil de polynux.dev"></button>
+    <button class="print" type="button" data-open="3" aria-label="Agrandir la page 404 de ce site"><img src="l-assets/polynux-404.webp" width="1440" height="900" alt="Page 404 de polynux.dev"></button>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="block wrap" id="realisations" aria-labelledby="work-h">
+    <h2 id="work-h">Ce que j’ai fait, et ce que je suis encore</h2>
+    <p class="lede">Deux clients, et ce site. Pour chacun&nbsp;: ce que j’ai pris en charge, couche par couche.</p>
+    <div class="seq">
+      <article class="piece a">
+        <button class="print img" type="button" data-open="0" aria-label="Agrandir Pinatonphotos"><img src="l-assets/pinatonphotos.webp" width="1440" height="900" alt="" loading="lazy"></button>
+        <div class="cap">
+          <h3>Pinatonphotos</h3>
+          <p>Photographe professionnel.</p>
+          <p class="did">Application Laravel sur mesure, avec des galeries privées protégées par mot de passe pour chaque client, environ 74&nbsp;Go de photos. Je l’héberge, je la maintiens, sauvegardes chiffrées.</p>
+          <p class="by">La page, le code, l’hébergement, les sauvegardes.</p>
+          <a href="https://pinatonphotos.fr/">pinatonphotos.fr</a>
+        </div>
+      </article>
+      <article class="piece b">
+        <button class="print img" type="button" data-open="1" aria-label="Agrandir le site de l’AFPS"><img src="l-assets/afps.webp" width="1440" height="900" alt="" loading="lazy"></button>
+        <div class="cap">
+          <h3>AFPS · Association Former Pour Sauver</h3>
+          <p>Formation aux premiers secours.</p>
+          <p class="did">Site WordPress, transfert du nom de domaine, et toute l’identité visuelle&nbsp;: logo, flyers, QR codes.</p>
+          <p class="by">La page, le domaine.</p>
+          <a href="https://assoformersauver.fr/">assoformersauver.fr</a>
+        </div>
+      </article>
+      <article class="piece c">
+        <button class="print img" type="button" data-open="2" aria-label="Agrandir l’accueil de ce site"><img src="l-assets/polynux.webp" width="1440" height="900" alt="" loading="lazy"></button>
+        <button class="print img2" type="button" data-open="3" aria-label="Agrandir la page 404 de ce site"><img src="l-assets/polynux-404.webp" width="1440" height="900" alt="" loading="lazy"></button>
+        <div class="cap">
+          <h3>Ce site</h3>
+          <p class="did">Site statique, servi depuis mon propre serveur, avec un formulaire de contact protégé contre les robots et des statistiques sans cookie. Même la page d’erreur est soignée.</p>
+          <p class="by">Toutes les couches.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block wrap" id="situation" aria-labelledby="sit-h" style="padding-top:0">
+    <div class="reading">
+      <h2 id="sit-h">Où en est votre site&nbsp;?</h2>
+      <div class="seg" role="group" aria-label="Votre situation">
+        <button type="button" data-case="casse" aria-pressed="false">Il est cassé</button>
+        <button type="button" data-case="abandonne" aria-pressed="false">Il est abandonné</button>
+        <button type="button" data-case="nexiste" aria-pressed="false">Il n’existe pas encore</button>
+      </div>
+      <div class="res" aria-live="polite">
+        <p class="say" id="say">Choisissez votre cas&nbsp;: je vous dis ce que je fais et combien ça coûte pour commencer.</p>
+        <p class="p" id="price"></p>
+        <a href="#contact" id="go" hidden>Le message est prêt, juste en bas</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="tarifs" aria-labelledby="price-h" style="padding-top:0">
+    <div class="two">
+      <div>
+        <h2 id="price-h">Les prix de départ</h2>
+        <p class="lede">Chaque site est différent&nbsp;: je vous envoie un devis après un premier échange.</p>
+      </div>
+      <div>
+        <div class="list">
+          <div class="r"><b>Audit</b><span class="v">dès 100&nbsp;€</span><p>Sécurité, versions, mobile, référencement, cookies et RGPD&nbsp;: un état des lieux clair, en français.</p></div>
+          <div class="r"><b>Dépannage</b><span class="v">60&nbsp;€/h</span><p>Paiement qui bloque, page blanche, formulaire muet&nbsp;: je trouve la cause et je corrige.</p></div>
+          <div class="r"><b>Entretien mensuel</b><span class="v">dès 40&nbsp;€/mois</span><p>Mises à jour, sauvegardes, surveillance et petites évolutions.</p></div>
+          <div class="r"><b>Site neuf ou sur mesure</b><span class="v">400&nbsp;€/jour</span><p>Vitrine, boutique, module PrestaShop, extension WordPress, application Laravel.</p></div>
+          <div class="r"><b>Hébergement</b><span class="v">à la mise en place</span><p>On choisit l’hébergeur ensemble, je configure le compte, le domaine, le DNS et les e-mails.</p></div>
+          <div class="r"><b>Migrations</b><span class="v">sur devis</span><p>PrestaShop 1.6 vers 8, nouvelle version de PHP, changement d’hébergeur, sans casse.</p></div>
+        </div>
+        <div class="foot"><b>Un logiciel que je n’ai jamais utilisé&nbsp;? Je m’y mets.</b><span>TVA non applicable, art. 293 B du CGI.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" aria-labelledby="ch-h" style="padding-top:0">
+    <div class="two">
+      <div><h2 id="ch-h">Ce qui change quand je m’en occupe</h2></div>
+      <div class="fix">
+        <div><span class="a">Logiciel jamais mis à jour</span><span class="b">Mis à jour chaque mois, testé avant</span></div>
+        <div><span class="a">Pas de sauvegarde, ou jamais testée</span><span class="b">Sauvegardes chiffrées hors site, vérifiées</span></div>
+        <div><span class="a">Bandeau cookies absent</span><span class="b">Conforme au RGPD</span></div>
+        <div><span class="a">Site lent</span><span class="b">Allégé et mis en cache</span></div>
+        <div><span class="a">Prestataire injoignable</span><span class="b">Quelqu’un qui répond</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" aria-labelledby="stack-h" style="padding-top:0">
+    <h2 id="stack-h">Sous votre site</h2>
+    <div class="layers">
+      <div><b>La page</b><p>Ce que vos clients voient&nbsp;: textes, images, boutique, formulaires.</p></div>
+      <div><b>Le code</b><p>WordPress, PrestaShop ou sur mesure, extensions et modules à jour.</p></div>
+      <div><b>L’hébergement</b><p>Choisi avec vous, configuré par moi. Je ne suis pas un hébergeur&nbsp;: je règle ça avec vous.</p></div>
+      <div><b>Le domaine et les e-mails</b><p>Nom de domaine, DNS, certificat, adresses e-mail.</p></div>
+      <div><b>Les sauvegardes</b><p>Chiffrées, hors site, et testées.</p></div>
+    </div>
+    <p class="end">Cinq couches. Une seule personne. <span>Je m’occupe de tout.</span></p>
+  </section>
+
+  <section class="block wrap" aria-labelledby="steps-h" style="padding-top:0">
+    <div class="two">
+      <h2 id="steps-h">Comment ça commence</h2>
+      <ol class="steps">
+        <li><b>Vous m’écrivez.</b><span>Racontez-moi votre site en deux phrases, même sans les mots techniques.</span></li>
+        <li><b>Je regarde votre site.</b><span>Je l’audite&nbsp;: ce qui casse, ce qui risque de casser, ce que ça coûte de le remettre d’aplomb.</span></li>
+        <li><b>Je le reprends et je m’en occupe.</b><span>Réparation ou construction, puis entretien chaque mois. Vous ne cherchez plus personne.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block wrap" id="parcours" aria-labelledby="idx-h" style="padding-top:0">
+    <h2 id="idx-h">Tout, par nom</h2>
+    <p class="lede">Pour les agences et les recruteurs&nbsp;: les sites, les outils que je construis pour moi, et d’où je viens.</p>
+    <div class="index">
+      <div class="group">Sites clients</div>
+      <div class="r"><a class="n" href="https://pinatonphotos.fr/">Pinatonphotos</a><span class="d">Application Laravel, galeries privées, hébergement et sauvegardes.</span><span class="k">Laravel</span></div>
+      <div class="r"><a class="n" href="https://assoformersauver.fr/">AFPS</a><span class="d">Site WordPress, nom de domaine, identité visuelle.</span><span class="k">WordPress</span></div>
+      <div class="group">Ce que je construis pour moi</div>
+      <div class="r"><a class="n" href="https://github.com/polynux/disgoroq">disgoroq</a><span class="d">Bot Discord, mon terrain d’exploration de l’IA depuis 2024&nbsp;: texte, voix, mémoire par serveur, un modèle que j’entraîne moi-même.</span><span class="k">Go</span></div>
+      <div class="r"><a class="n" href="https://github.com/polynux/gsb">gsb</a><span class="d">Sauvegarde les parties de jeux sous Linux dès qu’on quitte le jeu&nbsp;: un dépôt Borg par jeu, une copie hors site.</span><span class="k">Go</span></div>
+      <div class="r"><a class="n" href="https://github.com/polynux/codemode-mcp">codemode-mcp</a><span class="d">Serveur MCP qui permet à un agent IA d’enchaîner des appels d’outils en un seul aller-retour.</span><span class="k">TypeScript</span></div>
+      <div class="r"><a class="n" href="https://github.com/polynux/platypus-launcher">platypus-launcher</a><span class="d">Lanceur de jeux pour Linux, avec extensions Steam, Epic, GOG et Amazon.</span><span class="k">Go</span></div>
+      <div class="r"><span class="n">jellyfin-lite · plex-lite</span><span class="d">Applications natives qui redonnent vie à un vieil iPad.</span><span class="k">Objective-C</span></div>
+      <div class="r"><span class="n">Homelab</span><span class="d">Proxmox, OPNsense, Pi-hole, Docker, Borg&nbsp;: là où j’essaie avant de le faire pour vous.</span><span class="k">Infra</span></div>
+      <div class="group">Parcours</div>
+      <div class="r"><span class="n">BM-Services</span><span class="d">Agence web à La Canourgue&nbsp;: thèmes et modules WordPress et PrestaShop, outils internes, serveurs d’hébergement, un mois d’intérim comme administrateur réseau.</span><span class="k">2022–2026</span></div>
+      <div class="r"><span class="n">OpenClassrooms</span><span class="d">Alternance développeur web.</span><span class="k">2022</span></div>
+      <div class="r"><span class="n">EPITA</span><span class="d">École d’ingénieur en informatique.</span><span class="k">2019–2021</span></div>
+    </div>
+    <div class="acts">
+      <a class="btn" href="#">Télécharger mon CV (PDF)</a>
+      <a class="btn line" href="#contact">Me proposer une mission</a>
+      <a href="https://github.com/polynux">GitHub · polynux</a>
+      <span style="color:var(--ink-2)">Sous-traitance pour agences&nbsp;: 400&nbsp;€/jour.</span>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="contact-h">Parlez-moi de votre site</h2>
+        <p class="lede">Pas une agence, pas un hébergeur&nbsp;: un développeur qui prend le relais.</p>
+        <p style="margin-top:1.5rem"><a class="mail" href="mailto:contact@polynux.dev">contact@polynux.dev</a></p>
+        <p class="carry" id="carry" hidden></p>
+      </div>
+      <form onsubmit="event.preventDefault();this.querySelector('[type=submit]').textContent='Maquette : rien n’est envoyé'">
+        <label>Nom<input name="name" autocomplete="name" required></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+        <label>Adresse du site <small>(optionnel, même cassé)</small><input name="site" type="url" placeholder="https://votresite.fr"></label>
+        <div><p style="font-weight:600;font-size:1rem;margin-bottom:.5rem">Dites-le avec vos mots&nbsp;:</p>
+          <div class="chips"><button type="button">La boutique ne vend plus</button><button type="button">Je n’ai plus de nouvelles de mon site</button><button type="button">Je ne sais pas, il est bizarre</button></div></div>
+        <label>Votre besoin<textarea id="msg" name="message" placeholder="Mon site affiche une erreur depuis…"></textarea></label>
+        <button class="btn" type="submit">Envoyer le message</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><span>Polynux Développement · Guillaume Dorce · La Canourgue (48)</span><span>Statistiques anonymes, sans cookie de suivi. <a href="#">Mentions légales</a></span></footer>
+
+<dialog id="box" aria-labelledby="boxT">
+  <img id="boxImg" src="" alt="">
+  <div class="bar"><p><b id="boxT"></b> <span id="boxD"></span></p>
+    <div><button class="btn line" type="button" id="boxNext">Suivant</button><button class="btn" type="button" id="boxClose">Fermer</button></div></div>
+</dialog>
+
+<script>
+const prints=[
+  ['l-assets/pinatonphotos.webp','Pinatonphotos.','Application Laravel sur mesure, galeries privées, hébergée et entretenue par moi.','Page d’accueil de Pinatonphotos'],
+  ['l-assets/afps.webp','AFPS.','Site WordPress, nom de domaine et identité visuelle.','Page d’accueil du site de l’AFPS'],
+  ['l-assets/polynux.webp','Ce site.','La page d’accueil, avec les situations et les cinq couches.','Accueil de polynux.dev'],
+  ['l-assets/polynux-404.webp','Ce site, page 404.','Même la page d’erreur est soignée.','Page 404 de polynux.dev']];
+const box=document.getElementById('box');let cur=0,opener=null;
+function show(i){cur=i;const p=prints[i];boxImg.src=p[0];boxImg.alt=p[3];boxT.textContent=p[1];boxD.textContent=p[2]}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{opener=b;show(+b.dataset.open);box.showModal()}));
+boxNext.onclick=()=>show((cur+1)%prints.length);
+boxClose.onclick=()=>box.close();
+box.addEventListener('click',e=>{if(e.target===box)box.close()});
+box.addEventListener('close',()=>opener&&opener.focus());
+const cases={casse:['Il est cassé','C’est cassé : je répare. Diagnostic, puis dépannage au temps passé.','Dépannage : 60 €/h.','Bonjour, mon site est cassé : voici ce que je vois…\nAdresse du site : \nCe qui ne marche plus : '],
+  abandonne:['Il est abandonné','C’est abandonné : je le reprends. Un audit d’abord, puis je remets à jour et j’entretiens chaque mois.','Audit dès 100 €, entretien dès 40 €/mois.','Bonjour, mon site est abandonné par mon ancien prestataire.\nAdresse du site : \nCe que je sais : '],
+  nexiste:['Il n’existe pas encore','Il n’existe pas encore : on le construit. Devis d’abord, puis un site neuf ou sur mesure.','Sur devis, 400 €/jour.','Bonjour, je n’ai pas encore de site.\nMon activité : \nCe qu’il me faut (présentation, boutique, prise de contact) : ']};
+const segs=[...document.querySelectorAll('.seg button')],msg=document.getElementById('msg');
+segs.forEach(b=>b.addEventListener('click',()=>{const c=cases[b.dataset.case];segs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  say.textContent=c[1];price.textContent=c[2];go.hidden=false;carry.hidden=false;carry.innerHTML='Votre situation : <b>'+c[0]+'</b> · '+c[2];
+  if(!msg.value||Object.values(cases).some(x=>x[3]===msg.value))msg.value=c[3]}));
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{msg.value=(msg.value?msg.value.trimEnd()+'\n':'')+b.textContent;msg.focus()}));
+</script>
+</body>
+</html>

@@ -32,3 +32,6 @@ pnpm-debug.log*
 polynux.env
 /release/
 /release.*/
+
+# Taste Skill output (screenshots, drafts)
+.taste-skill/

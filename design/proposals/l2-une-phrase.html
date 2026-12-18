@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2 · Une phrase, un exemple — Polynux Développement</title>
+<!-- Tour 7, Taste Skill 2.6, direction « script ». Maquette, pas le site. -->
+<link rel="stylesheet" href="l-assets/fonts/figtree.css">
+<style>
+:root{--paper:#fff;--soft:#f4f4f1;--ink:#141414;--ink-2:#55554f;--line:#dcdcd6;--accent:#c2410c;--accent-dark:#9a3412;--ok:#1f6f43;
+  --space:clamp(1.25rem,3.8vw,6rem);--read:clamp(1.0625rem,.98rem + .3vw,1.25rem)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Figtree",system-ui,sans-serif;font-size:var(--read);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{color:var(--accent-dark)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-weight:560;letter-spacing:-.015em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6em 1em;z-index:9}
+.skip:focus{left:1rem;top:1rem}
+.mock{position:fixed;right:.8rem;bottom:.8rem;z-index:20;background:#ffe600;color:#000;padding:.35em .7em;font-size:.85rem;font-weight:600}
+.mock a{color:#000}
+
+/* The page is a column of sentences, just off centre: 1fr 3fr 2fr 1fr like the opening */
+.col{display:grid;grid-template-columns:1fr 3fr 2fr 1fr;column-gap:clamp(1rem,2.5vw,3rem);padding-inline:var(--space)}
+.col>*{grid-column:2/4}
+.col>.side{grid-column:3/4}
+.col>.main{grid-column:2/4}
+@media (max-width:900px){.col{grid-template-columns:minmax(0,1fr)}.col>*,.col>.side,.col>.main{grid-column:1/-1}}
+section{padding-block:clamp(3.5rem,8vw,8rem)}
+.say{font-size:clamp(1.45rem,1.1rem + 1.5vw,2.6rem);line-height:1.22;letter-spacing:-.012em;font-weight:460;max-width:30ch}
+.say b{font-weight:640}
+.say .price{color:var(--accent);font-weight:640;white-space:nowrap}
+.note{color:var(--ink-2);margin-top:1rem;max-width:55ch}
+.ts-button{display:inline-flex;align-items:center;justify-content:center;min-height:3.125em;padding:.78em 1.6em;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:590;text-decoration:none;border:0;cursor:pointer}
+.ts-button:hover{background:var(--accent);color:#fff}
+.ts-button.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ts-button.line:hover{background:var(--ink);color:#fff}
+
+/* ---------- Opening: ts-script ---------- */
+.ts-script{display:grid;padding:var(--space);gap:clamp(.85rem,1.65vw,2rem);align-items:center;min-block-size:min(92svh,70vw);
+  grid-template-columns:1fr 3fr 2fr 1fr;grid-template-rows:auto 1fr auto auto;
+  grid-template-areas:". menu menu ." ". title title ." ". context work ." ". action work ."}
+.ts-script>*{margin:0;min-inline-size:0}
+.ts-script>.menu{grid-area:menu;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.6rem 1.35rem;font-weight:480;align-self:start}
+.ts-script>.menu .home{font-size:clamp(1.25rem,1rem + .6vw,1.75rem);font-weight:680;letter-spacing:-.015em;color:var(--ink);text-decoration:none}
+.ts-script>.menu ul{display:flex;flex-wrap:wrap;gap:.4rem 1.35rem;list-style:none;margin:0;padding:0}
+.ts-script>.menu ul a{color:var(--ink);text-decoration:none}
+.ts-script>.menu ul a:hover{text-decoration:underline}
+.ts-script>.title{grid-area:title;font-size:clamp(2rem,3.6vw,4.4rem);line-height:1.04;align-self:end;max-width:22ch}
+.ts-script>.context{grid-area:context;font-size:clamp(1.3rem,2vw,2.4rem);line-height:1.22;color:var(--ink-2);align-self:start;max-width:28ch}
+.ts-script>.work{grid-area:work;align-self:end}
+.ts-script>.action{grid-area:action;display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center}
+.ts-script>.action small{color:var(--ink-2);font-size:1rem}
+@media (max-width:900px){
+  .ts-script{grid-template-columns:minmax(0,1fr);grid-template-areas:"menu" "title" "context" "action" "work";min-block-size:auto}
+  .ts-script>.title{margin-top:2rem;font-size:clamp(2rem,9.5vw,3rem)}
+}
+
+/* Sample audit that opens into a demo */
+.audit{background:var(--soft);padding:1.3rem 1.4rem 1.4rem;font-size:1rem;display:grid;gap:1rem}
+.audit header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.audit header b{font-size:1.1rem;font-weight:640}
+.audit header span{color:var(--ink-2);font-size:.9rem}
+.audit ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.audit li{display:grid;grid-template-columns:1.1rem 1fr;gap:.7rem;align-items:baseline;padding:.55rem .2rem;border-bottom:1px solid var(--line)}
+.audit li::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);translate:0 .05em}
+.audit li .b{display:none;color:var(--ok);font-weight:600}
+.audit.fixed li::before{background:var(--ok)}
+.audit.fixed li .a{display:none}
+.audit.fixed li .b{display:inline}
+.audit .sum{font-weight:640}
+.audit .sum .n{color:var(--accent)}
+.audit.fixed .sum .n{color:var(--ok)}
+.audit button{justify-self:start}
+@media (prefers-reduced-motion:no-preference){
+  .audit li::before{transition:background .3s}
+  .audit.fixed li{animation:settle .5s both}
+  .audit.fixed li:nth-child(2){animation-delay:.12s}.audit.fixed li:nth-child(3){animation-delay:.24s}
+  .audit.fixed li:nth-child(4){animation-delay:.36s}.audit.fixed li:nth-child(5){animation-delay:.48s}
+  @keyframes settle{from{opacity:.2;translate:.6rem 0}to{opacity:1;translate:0 0}}
+}
+
+/* ---------- Situations: sentences that open in place ---------- */
+.cases{margin-top:2.5rem;border-top:1.5px solid var(--ink)}
+.cases details{border-bottom:1px solid var(--line)}
+.cases summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.3rem 0;font-size:clamp(1.3rem,1rem + 1.1vw,2.1rem);font-weight:520;letter-spacing:-.012em}
+.cases summary::-webkit-details-marker{display:none}
+.cases summary::after{content:"+";font-weight:400;color:var(--ink-2)}
+.cases details[open] summary::after{content:"–"}
+.cases summary:hover{color:var(--accent)}
+.cases .in{padding:0 0 1.6rem;display:grid;gap:.8rem;max-width:56ch}
+.cases .in p{color:var(--ink-2)}
+.cases .in .p{color:var(--ink);font-weight:640}
+.cases .in a{justify-self:start}
+
+/* ---------- Work: scale changes midway ---------- */
+.bleed{margin:0;padding:0}
+.bleed img{display:block;width:100%;height:auto;max-height:88svh;object-fit:cover;object-position:top}
+.cap{display:grid;grid-template-columns:1fr 3fr 2fr 1fr;column-gap:clamp(1rem,2.5vw,3rem);padding:1.5rem var(--space) 0}
+.cap>div{grid-column:2/3;display:grid;gap:.5rem}
+.cap h3{font-size:clamp(1.3rem,1rem + .9vw,2rem)}
+.cap p{color:var(--ink-2);max-width:55ch}
+.cap .layers{grid-column:3/4;color:var(--ink-2);font-size:.95rem;align-self:start;padding-top:.4rem}
+@media (max-width:900px){.cap{grid-template-columns:1fr}.cap>div,.cap .layers{grid-column:1/-1}}
+.pair{display:grid;grid-template-columns:3fr 2fr;gap:clamp(1.5rem,3vw,3rem);align-items:end}
+.pair img{width:100%;height:auto;display:block;box-shadow:0 0 0 1px var(--line)}
+.pair .t{display:grid;gap:.6rem}
+.pair .t p{color:var(--ink-2)}
+@media (max-width:900px){.pair{grid-template-columns:1fr}}
+
+/* ---------- Layers as one line ---------- */
+.band{background:var(--ink);color:#fff}
+.band .say{color:#fff;max-width:24ch;font-size:clamp(2rem,1.2rem + 3.4vw,4.8rem);font-weight:560;line-height:1.04}
+.band .say span{color:#ff9a5c}
+.band ol{list-style:none;margin:2.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.band li{padding:.55em 1em;border-radius:999px;box-shadow:inset 0 0 0 1.5px #ffffff55;font-size:1rem}
+.band li[aria-current]{background:#fff;color:var(--ink)}
+.band .what{margin-top:1.2rem;color:#d8d8d2;min-height:3.2em;max-width:55ch}
+.band li button{all:unset;cursor:pointer}
+.band li:has(button:focus-visible){outline:2px solid #fff;outline-offset:3px}
+
+/* ---------- Prices as prose + list ---------- */
+.ledger{margin-top:2.5rem;display:grid;grid-template-columns:1fr auto;gap:0 2rem;border-top:1.5px solid var(--ink)}
+.ledger dt,.ledger dd{padding:.9rem 0;border-bottom:1px solid var(--line);margin:0}
+.ledger dt span{display:block;color:var(--ink-2);font-size:.95rem;max-width:52ch}
+.ledger dd{font-weight:640;text-align:right;white-space:nowrap}
+.small{color:var(--ink-2);font-size:.95rem;margin-top:1rem}
+
+/* ---------- Steps ---------- */
+.steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1.6rem}
+.steps li{display:grid;gap:.3rem}
+.steps b{font-size:clamp(1.25rem,1rem + .8vw,1.8rem);font-weight:560;letter-spacing:-.012em}
+.steps span{color:var(--ink-2);max-width:55ch}
+
+/* ---------- Index ---------- */
+.idx{margin-top:2rem;border-top:1.5px solid var(--ink)}
+.idx .r{display:grid;grid-template-columns:minmax(9rem,1fr) 3fr auto;gap:.3rem 1.5rem;padding:.9rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.idx .n{font-weight:640;white-space:nowrap}
+.idx .d{color:var(--ink-2)}
+.idx .l{color:var(--ink-2);font-size:.95rem;text-align:right}
+@media (max-width:640px){.idx .r{grid-template-columns:1fr auto}.idx .d{grid-column:1/-1;grid-row:2}}
+.time{margin-top:2rem;display:grid;grid-template-columns:auto 1fr;gap:.8rem 1.5rem}
+.time dt{font-weight:640;white-space:nowrap}
+.time dd{margin:0;color:var(--ink-2)}
+.time dd b{color:var(--ink);font-weight:640}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;margin-top:2rem}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--soft)}
+.contact .mail{font-size:clamp(1.6rem,1rem + 2.4vw,3.4rem);font-weight:560;letter-spacing:-.015em}
+.picked{margin-top:1.5rem;color:var(--ink-2)}
+.picked b{color:var(--ink)}
+form{display:grid;gap:1.1rem;margin-top:2.5rem;max-width:40rem}
+label{display:grid;gap:.35rem;font-weight:600;font-size:1rem}
+label small{font-weight:400;color:var(--ink-2)}
+input,textarea{font:inherit;padding:.75rem .9rem;border:1.5px solid #9a9a94;background:#fff;color:var(--ink);border-radius:10px}
+input:focus,textarea:focus{border-color:var(--ink);outline:2px solid var(--ink);outline-offset:1px}
+textarea{min-height:9rem;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips button{font:inherit;font-size:.95rem;padding:.55em 1em;min-height:2.75rem;background:#fff;color:var(--ink);border:1.5px solid #9a9a94;border-radius:999px;cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+form .ts-button{justify-self:start}
+footer{padding:2.5rem var(--space);color:var(--ink-2);font-size:.95rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<p class="mock">Maquette L2 · <a href="index.html">toutes les directions</a></p>
+
+<header class="ts-script" lang="fr">
+  <nav class="menu" aria-label="Navigation principale">
+    <a class="home" href="#" rel="home">Polynux Développement</a>
+    <ul><li><a href="#tarifs">Tarifs</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#parcours">Parcours</a></li><li><a href="#contact">Contact</a></li></ul>
+  </nav>
+  <h1 class="title">Je modernise et j’entretiens votre site</h1>
+  <p class="context">WordPress, PrestaShop ou sur mesure, avec l’hébergement, le domaine, les e-mails et les sauvegardes. Une seule personne, de bout en bout.</p>
+  <div class="action"><a class="ts-button" href="#contact">M’écrire</a><small>Audit dès 100&nbsp;€</small></div>
+  <div class="work">
+    <section class="audit" id="audit" aria-labelledby="audit-h" style="padding-block:1.3rem 1.4rem">
+      <header><b id="audit-h">Exemple d’audit</b><span>site fictif</span></header>
+      <ul>
+        <li><span><span class="a">Logiciel jamais mis à jour</span><span class="b">Mis à jour, testé avant</span></span></li>
+        <li><span><span class="a">Pas de sauvegarde</span><span class="b">Sauvegardes chiffrées hors site</span></span></li>
+        <li><span><span class="a">Bandeau cookies absent</span><span class="b">Conforme au RGPD</span></span></li>
+        <li><span><span class="a">Site lent sur téléphone</span><span class="b">Allégé et mis en cache</span></span></li>
+        <li><span><span class="a">Prestataire injoignable</span><span class="b">Quelqu’un qui répond</span></span></li>
+      </ul>
+      <p class="sum" aria-live="polite"><span class="n" id="auditN">5 points à corriger</span></p>
+      <button class="ts-button line" type="button" id="auditBtn" aria-pressed="false">Voir après un mois d’entretien</button>
+    </section>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="col" aria-labelledby="cas-h">
+    <h2 id="cas-h" class="say main">Dites-moi où en est votre site, je vous dis ce que je fais et ce que ça coûte pour commencer.</h2>
+    <div class="cases main">
+      <details name="cas" data-case="casse">
+        <summary>Mon site est cassé.</summary>
+        <div class="in"><p>Je répare. Je cherche la cause, puis je corrige, au temps passé.</p><p class="p">Dépannage&nbsp;: 60&nbsp;€/h.</p><a href="#contact" class="ts-button line" data-fill="casse">Préparer le message</a></div>
+      </details>
+      <details name="cas" data-case="abandonne">
+        <summary>Mon site est abandonné.</summary>
+        <div class="in"><p>Je le reprends. Un audit d’abord, puis je remets à jour et j’entretiens chaque mois.</p><p class="p">Audit dès 100&nbsp;€, entretien dès 40&nbsp;€/mois.</p><a href="#contact" class="ts-button line" data-fill="abandonne">Préparer le message</a></div>
+      </details>
+      <details name="cas" data-case="nexiste">
+        <summary>Je n’ai pas encore de site.</summary>
+        <div class="in"><p>On le construit. Devis d’abord, puis un site neuf ou sur mesure.</p><p class="p">Sur devis, 400&nbsp;€/jour.</p><a href="#contact" class="ts-button line" data-fill="nexiste">Préparer le message</a></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="realisations" aria-labelledby="work-h" style="padding-bottom:0">
+    <div class="col"><h2 id="work-h" class="say main">Deux sites que j’ai faits et que je suis encore, pour une association et pour un photographe.</h2></div>
+    <figure class="bleed" style="margin-top:clamp(2.5rem,5vw,5rem)">
+      <img src="l-assets/pinatonphotos.webp" width="1440" height="900" alt="Page d’accueil de Pinatonphotos : « Capturez l’instant » sur une photo de couple en montagne.">
+    </figure>
+    <div class="cap">
+      <div><h3>Pinatonphotos</h3><p>Application Laravel sur mesure pour un photographe professionnel, avec des galeries privées protégées par mot de passe pour chaque client, environ 74&nbsp;Go de photos. Je l’héberge, je la maintiens, sauvegardes chiffrées. <a href="https://pinatonphotos.fr/">pinatonphotos.fr</a></p></div>
+      <p class="layers">La page, le code, l’hébergement, les sauvegardes.</p>
+    </div>
+    <div class="col" style="margin-top:clamp(3.5rem,7vw,7rem)">
+      <div class="pair">
+        <img src="l-assets/afps.webp" width="1440" height="900" alt="Page d’accueil du site de l’AFPS : « Soyez le premier maillon de la chaîne de secours ».">
+        <div class="t"><h3>AFPS · Association Former Pour Sauver</h3><p>Formation aux premiers secours. Site WordPress, transfert du nom de domaine, et toute l’identité visuelle&nbsp;: logo, flyers, QR codes.</p><p>La page, le domaine.</p><a href="https://assoformersauver.fr/">assoformersauver.fr</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="band-h" style="margin-top:clamp(3.5rem,8vw,8rem)">
+    <div class="col">
+      <h2 id="band-h" class="say main">Cinq couches. Une seule personne. <span>Je m’occupe de tout.</span></h2>
+      <ol class="main" id="layerList">
+        <li aria-current="true"><button type="button" data-d="Ce que vos clients voient : textes, images, boutique, formulaires.">La page</button></li>
+        <li><button type="button" data-d="WordPress, PrestaShop ou sur mesure, extensions et modules à jour.">Le code</button></li>
+        <li><button type="button" data-d="Choisi avec vous, configuré par moi. Je ne suis pas un hébergeur : je règle ça avec vous.">L’hébergement</button></li>
+        <li><button type="button" data-d="Nom de domaine, DNS, certificat, adresses e-mail.">Le domaine et les e-mails</button></li>
+        <li><button type="button" data-d="Chiffrées, hors site, et testées.">Les sauvegardes</button></li>
+      </ol>
+      <p class="what main" id="layerWhat" aria-live="polite">Ce que vos clients voient&nbsp;: textes, images, boutique, formulaires.</p>
+    </div>
+  </section>
+
+  <section class="col" id="tarifs" aria-labelledby="price-h">
+    <h2 id="price-h" class="say main">Un audit coûte <span class="price">dès 100&nbsp;€</span>, un dépannage <span class="price">60&nbsp;€ de l’heure</span>, l’entretien <span class="price">dès 40&nbsp;€ par mois</span>.</h2>
+    <p class="note main">Des prix de départ, affichés. Chaque site est différent&nbsp;: je vous envoie un devis après un premier échange.</p>
+    <dl class="ledger main">
+      <dt>Audit<span>Sécurité, versions, mobile, référencement, cookies et RGPD&nbsp;: un état des lieux clair, en français.</span></dt><dd>dès 100&nbsp;€</dd>
+      <dt>Dépannage<span>Paiement qui bloque, page blanche, formulaire muet&nbsp;: je trouve la cause et je corrige.</span></dt><dd>60&nbsp;€/h</dd>
+      <dt>Entretien mensuel<span>Mises à jour, sauvegardes, surveillance et petites évolutions.</span></dt><dd>dès 40&nbsp;€/mois</dd>
+      <dt>Site neuf ou sur mesure<span>Vitrine, boutique, module PrestaShop, extension WordPress, application Laravel.</span></dt><dd>400&nbsp;€/jour</dd>
+      <dt>Hébergement<span>On choisit l’hébergeur ensemble, je configure le compte, le domaine, le DNS et les e-mails.</span></dt><dd>à la mise en place</dd>
+      <dt>Migrations<span>PrestaShop 1.6 vers 8, nouvelle version de PHP, changement d’hébergeur, sans casse.</span></dt><dd>sur devis</dd>
+    </dl>
+    <p class="small main"><b style="color:var(--ink)">Un logiciel que je n’ai jamais utilisé&nbsp;? Je m’y mets.</b> TVA non applicable, art. 293 B du CGI.</p>
+  </section>
+
+  <section class="col" aria-labelledby="steps-h" style="padding-top:0">
+    <h2 id="steps-h" class="say main">Pour commencer, il suffit de deux phrases.</h2>
+    <ol class="steps main">
+      <li><b>Vous m’écrivez.</b><span>Racontez-moi votre site, même sans les mots techniques.</span></li>
+      <li><b>Je regarde votre site.</b><span>Ce qui casse, ce qui risque de casser, ce que ça coûte de le remettre d’aplomb.</span></li>
+      <li><b>Je le reprends et je m’en occupe.</b><span>Réparation ou construction, puis entretien chaque mois. Vous ne cherchez plus personne.</span></li>
+    </ol>
+  </section>
+
+  <section class="col" id="parcours" aria-labelledby="fiche-h" style="padding-top:0">
+    <h2 id="fiche-h" class="say main">Pour les agences et les recruteurs&nbsp;: quatre ans en agence web, une école d’ingénieur, et un serveur à moi.</h2>
+    <dl class="time main">
+      <dt>2022–2026</dt><dd><b>BM-Services</b>, agence web à La Canourgue&nbsp;: thèmes et modules WordPress et PrestaShop, outils internes, serveurs d’hébergement, un mois d’intérim comme administrateur réseau.</dd>
+      <dt>2022</dt><dd><b>OpenClassrooms</b>, alternance développeur web.</dd>
+      <dt>2019–2021</dt><dd><b>EPITA</b>, école d’ingénieur en informatique.</dd>
+      <dt>Outils</dt><dd>WordPress, PrestaShop, PHP, JavaScript, Laravel&nbsp;; VPS, Docker, Proxmox, OPNsense&nbsp;; DNS, certificats, messagerie&nbsp;; Borg, surveillance, audits sécurité, SEO, RGPD.</dd>
+    </dl>
+    <div class="acts main">
+      <a class="ts-button" href="#">Télécharger mon CV (PDF)</a>
+      <a class="ts-button line" href="#contact">Me proposer une mission</a>
+      <span>Sous-traitance&nbsp;: 400&nbsp;€/jour.</span>
+    </div>
+    <h3 class="main" style="margin-top:4rem;font-size:clamp(1.25rem,1rem + .8vw,1.8rem)">Ce que je construis pour moi</h3>
+    <div class="idx main">
+      <div class="r"><a class="n" href="https://github.com/polynux/disgoroq">disgoroq</a><span class="d">Bot Discord, mon terrain d’exploration de l’IA depuis 2024&nbsp;: texte, voix, mémoire par serveur, un modèle que j’entraîne moi-même.</span><span class="l">Go</span></div>
+      <div class="r"><a class="n" href="https://github.com/polynux/gsb">gsb</a><span class="d">Sauvegarde les parties de jeux sous Linux dès qu’on quitte le jeu, un dépôt Borg par jeu, une copie hors site.</span><span class="l">Go</span></div>
+      <div class="r"><a class="n" href="https://github.com/polynux/codemode-mcp">codemode-mcp</a><span class="d">Serveur MCP qui permet à un agent IA d’enchaîner des appels d’outils en un seul aller-retour.</span><span class="l">TypeScript</span></div>
+      <div class="r"><a class="n" href="https://github.com/polynux/platypus-launcher">platypus-launcher</a><span class="d">Lanceur de jeux pour Linux, avec extensions Steam, Epic, GOG et Amazon.</span><span class="l">Go</span></div>
+      <div class="r"><span class="n">jellyfin-lite · plex-lite</span><span class="d">Applications natives qui redonnent vie à un vieil iPad.</span><span class="l">Objective-C</span></div>
+      <div class="r"><span class="n">Homelab</span><span class="d">Proxmox, OPNsense, Pi-hole, Docker, Borg&nbsp;: là où j’essaie avant de le faire pour vous.</span><span class="l">Infra</span></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="col">
+      <h2 id="contact-h" class="say main">Pas une agence, pas un hébergeur&nbsp;: un développeur qui prend le relais.</h2>
+      <a class="mail main" href="mailto:contact@polynux.dev" style="margin-top:1.5rem">contact@polynux.dev</a>
+      <p class="picked main" id="picked" hidden></p>
+      <form class="main" onsubmit="event.preventDefault();this.querySelector('[type=submit]').textContent='Maquette : rien n’est envoyé'">
+        <label>Nom<input name="name" autocomplete="name" required></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+        <label>Adresse du site <small>(optionnel, même cassé)</small><input name="site" type="url" placeholder="https://votresite.fr"></label>
+        <div><p style="font-weight:600;font-size:1rem;margin-bottom:.5rem">Dites-le avec vos mots&nbsp;:</p>
+          <div class="chips"><button type="button">La boutique ne vend plus</button><button type="button">Je n’ai plus de nouvelles de mon site</button><button type="button">Je ne sais pas, il est bizarre</button></div></div>
+        <label>Votre besoin<textarea id="msg" name="message" placeholder="Mon site affiche une erreur depuis…"></textarea></label>
+        <button class="ts-button" type="submit">Envoyer le message</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><span>Polynux Développement · Guillaume Dorce · La Canourgue (48)</span><span>Statistiques anonymes, sans cookie de suivi. <a href="#">Mentions légales</a></span></footer>
+
+<script>
+const audit=document.getElementById('audit'),ab=document.getElementById('auditBtn'),an=document.getElementById('auditN');
+ab.addEventListener('click',()=>{const on=audit.classList.toggle('fixed');ab.setAttribute('aria-pressed',on);
+  an.textContent=on?'0 point à corriger. Prochaine vérification le mois prochain.':'5 points à corriger';
+  ab.textContent=on?'Revoir l’état de départ':'Voir après un mois d’entretien'});
+const lis=[...document.querySelectorAll('#layerList li')],what=document.getElementById('layerWhat');
+lis.forEach(li=>li.querySelector('button').addEventListener('click',e=>{lis.forEach(x=>x.removeAttribute('aria-current'));li.setAttribute('aria-current','true');what.textContent=e.currentTarget.dataset.d}));
+const msgs={casse:['Mon site est cassé','Dépannage : 60 €/h','Bonjour, mon site est cassé : voici ce que je vois…\nAdresse du site : \nCe qui ne marche plus : '],
+  abandonne:['Mon site est abandonné','Audit dès 100 €, entretien dès 40 €/mois','Bonjour, mon site est abandonné par mon ancien prestataire.\nAdresse du site : \nCe que je sais : '],
+  nexiste:['Je n’ai pas encore de site','Sur devis, 400 €/jour','Bonjour, je n’ai pas encore de site.\nMon activité : \nCe qu’il me faut (présentation, boutique, prise de contact) : ']};
+const msg=document.getElementById('msg'),picked=document.getElementById('picked');
+document.querySelectorAll('[data-fill]').forEach(a=>a.addEventListener('click',()=>{const m=msgs[a.dataset.fill];
+  picked.hidden=false;picked.innerHTML='Votre situation : <b>'+m[0]+'</b> · '+m[1]+'. Le message est prêt ci-dessous.';
+  if(!msg.value||Object.values(msgs).some(x=>x[2]===msg.value))msg.value=m[2]}));
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{msg.value=(msg.value?msg.value.trimEnd()+'\n':'')+b.textContent;msg.focus()}));
+</script>
+</body>
+</html>
