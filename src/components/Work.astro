@@ -3,6 +3,8 @@ import { Image } from "astro:assets";
 import type { Dict } from "../i18n/fr";
 import afps from "../assets/work/afps.jpg";
 import pinatonphotos from "../assets/work/pinatonphotos.jpg";
+import polynux from "../assets/work/polynux.webp";
+import polynux404 from "../assets/work/polynux404.webp";
 
 interface Props {
   dict: Dict;
@@ -10,115 +12,184 @@ interface Props {
 
 const { dict } = Astro.props;
 type Id = Dict["work"][number]["id"];
-// Homepage screenshots (1440×900, taken 2026-12-09) and which of the five layers each project
-// touched (page, code, hosting, domain, backups).
-const shots = { afps, pinatonphotos } satisfies Record<Id, ImageMetadata>;
-const minis: Record<Id, boolean[]> = {
-  afps: [true, false, false, true, false],
-  pinatonphotos: [true, true, true, false, true],
-};
+// Homepage screenshots, 1440×900 (client sites taken 2026-12-09; this site's own after the redesign).
+const shots = { afps, pinatonphotos, polynux, polynux404 } satisfies Record<Id, ImageMetadata>;
 ---
 
-<section class="block" aria-labelledby="h-work">
-  <div class="block-head"><h2 id="h-work">{dict.workH}</h2></div>
-  <div class="block-body">
-    <div class="cards c2">
-      {
-        dict.work.map((w) => (
-          <article class="card work-card">
-            <div class="shot">
-              <Image
-                src={shots[w.id]}
-                alt=""
-                widths={[480, 720, 1080]}
-                sizes="(min-width: 1120px) 520px, (min-width: 760px) 45vw, 92vw"
-                loading="lazy"
-              />
-            </div>
-            <h3>
-              <a href={w.href}>{w.title}</a>
-            </h3>
-            <p>{w.desc}</p>
-            <p class="wl">
-              <span class="mini" aria-hidden="true">
-                {minis[w.id].map((on) => (
-                  <i class:list={{ on }} />
-                ))}
-              </span>
-              <span>{w.layers}</span>
-            </p>
-            <p class="visit">
-              <a href={w.href}>
-                {dict.workVisit} · {w.site} <span aria-hidden="true">↗</span>
-              </a>
-            </p>
-          </article>
-        ))
-      }
+<section class="work" id="realisations" aria-labelledby="h-work">
+  <div class="pin">
+    <div class="wrap head">
+      <h2 id="h-work">{dict.workH}</h2>
+      <p class="count" aria-hidden="true"><span id="work-n">1</span> / {dict.work.length}</p>
+    </div>
+    <div class="row" id="work-row" role="group" aria-labelledby="h-work" tabindex="0">
+      <div class="track" id="work-track">
+        {
+          dict.work.map((w, i) => (
+            <article class="panel">
+              <figure>
+                <Image
+                  src={shots[w.id]}
+                  alt={w.alt}
+                  widths={[480, 960, 1440]}
+                  sizes="(min-width: 1024px) 60vw, 86vw"
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
+              </figure>
+              <div class="text">
+                <h3>{w.title}</h3>
+                <p>
+                  {w.desc}
+                  {w.href && (
+                    <>
+                      {" "}
+                      <a href={w.href}>{w.site}</a>
+                    </>
+                  )}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .card.work-card {
-    padding: 0 0 1.4rem;
-    overflow: hidden;
+  .work {
+    padding-block: calc(var(--section) / 2);
   }
-  .work-card > :not(.shot) {
-    padding-inline: 1.4rem;
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
   }
-  .shot {
-    display: block;
+  .head h2 {
+    max-width: 14ch;
+  }
+  .count {
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Without the scroll-driven chapter: a row the visitor swipes or scrolls sideways */
+  .row {
+    margin-top: clamp(28px, 4vw, 56px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding-bottom: 1rem;
+  }
+  .track {
+    display: flex;
+    gap: var(--gutter);
+    padding-inline: max(var(--gut), (100% - var(--container)) / 2);
+    width: max-content;
+  }
+  .panel {
+    width: min(86vw, 62vw + 120px, 980px);
+    scroll-snap-align: center;
+  }
+  figure {
+    margin: 0;
     aspect-ratio: 16 / 10;
+    border-radius: var(--radius);
     overflow: hidden;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 0.6rem;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
   }
-  .shot img {
+  figure :global(img) {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top;
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .work-card:hover .shot img {
-    transform: scale(1.03);
+  .text {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) minmax(0, 2fr);
+    gap: 0.5rem var(--gutter);
+    margin-top: 1.2rem;
   }
-  .work-card h3 a {
-    color: inherit;
-    text-decoration: none;
+  .text h3 {
+    font-size: clamp(1.3rem, 1rem + 0.8vw, 1.8rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
   }
-  .work-card h3 a:hover {
-    color: var(--accent);
+  .text p {
+    color: var(--ink-2);
   }
-  .mini {
-    display: inline-flex;
-    flex-direction: column;
-    gap: 2px;
-    width: 44px;
-    flex: none;
+  @media (max-width: 700px) {
+    .text {
+      grid-template-columns: 1fr;
+    }
   }
-  .mini i {
-    display: block;
-    height: 5px;
-    border-radius: 2px;
-    background: var(--line);
+  /* With the chapter: the row is held while the page scrolls, and moves across as it does */
+  .work.is-sideways {
+    padding-block: 0;
   }
-  .mini i.on {
-    background: var(--accent);
-  }
-  .wl {
+  .work.is-sideways .pin {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100svh - var(--nav-h));
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--ink) !important;
-    margin-top: auto !important;
-    padding-top: 0.5rem;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
   }
-  .visit {
-    font-weight: 700;
+  .work.is-sideways .row {
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+  }
+  .work.is-sideways .track {
+    will-change: transform;
+  }
+  .work.is-sideways .panel {
+    width: min(62vw, calc((100svh - var(--nav-h) - 260px) * 1.6), 1100px);
   }
 </style>
+
+<script>
+  // The sideways chapter: the section is as tall as the row is wide, so scrolling down moves the row across
+  // at the page's own speed. Phones, reduced motion and no script keep the plain swipeable row.
+  const sec = document.getElementById("realisations");
+  const track = document.getElementById("work-track");
+  const row = document.getElementById("work-row");
+  const n = document.getElementById("work-n");
+  if (sec && track && row && n) {
+    const wide = matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    const panels = Array.from(track.children) as HTMLElement[];
+    let span = 0;
+    const layout = () => {
+      sec.classList.toggle("is-sideways", wide.matches);
+      track.style.transform = "";
+      sec.style.height = "";
+      if (!wide.matches) return;
+      span = Math.max(0, track.scrollWidth - innerWidth);
+      sec.style.height = `calc(100svh - var(--nav-h) + ${span}px)`;
+      move();
+    };
+    const move = () => {
+      if (!wide.matches) return;
+      const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 72;
+      const p = Math.min(1, Math.max(0, (nav - sec.getBoundingClientRect().top) / Math.max(1, span)));
+      track.style.transform = `translateX(${-p * span}px)`;
+      n.textContent = String(Math.min(panels.length, Math.round(p * (panels.length - 1)) + 1));
+    };
+    // Tab into a panel's link: bring that panel into view on both axes.
+    row.addEventListener("focusin", (e) => {
+      if (!wide.matches) return;
+      const i = panels.findIndex((p) => p.contains(e.target as Node));
+      if (i < 0) return;
+      const y = sec.offsetTop + (span * i) / Math.max(1, panels.length - 1);
+      scrollTo({ top: y });
+    });
+    addEventListener("scroll", move, { passive: true });
+    addEventListener("resize", layout);
+    wide.addEventListener("change", layout);
+    addEventListener("load", layout);
+    layout();
+  }
+</script>

@@ -2,9 +2,9 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "./Header.astro";
 import Hero from "./Hero.astro";
-import Services from "./Services.astro";
-import Changes from "./Changes.astro";
 import Work from "./Work.astro";
+import Layers from "./Layers.astro";
+import Prices from "./Prices.astro";
 import Steps from "./Steps.astro";
 import Fiche from "./Fiche.astro";
 import Contact from "./Contact.astro";
@@ -24,15 +24,13 @@ const dict = lang === "en" ? en : fr;
   <a class="skip" href="#contenu">{dict.skip}</a>
   <Header lang={lang} dict={dict} />
   <main id="contenu">
-    <div class="wrap">
-      <Hero dict={dict} />
-      <Services dict={dict} />
-      <Changes dict={dict} />
-      <Work dict={dict} />
-      <Steps dict={dict} />
-      <Fiche dict={dict} />
-      <Contact lang={lang} dict={dict} />
-    </div>
+    <Hero dict={dict} />
+    <Work dict={dict} />
+    <Layers dict={dict} />
+    <Prices dict={dict} />
+    <Steps dict={dict} />
+    <Fiche dict={dict} />
+    <Contact lang={lang} dict={dict} />
   </main>
   <Footer dict={dict} />
 </Layout>

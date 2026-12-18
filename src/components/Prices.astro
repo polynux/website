@@ -1,0 +1,249 @@
+---
+import type { Dict } from "../i18n/fr";
+
+interface Props {
+  dict: Dict;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="section" id="tarifs" aria-labelledby="h-prices">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-prices">{dict.pricesH}</h2>
+      <p>{dict.pricesLede}</p>
+    </div>
+    <div class="rows-x">
+      {
+        dict.prices.map((p) => (
+          <details open={p.open}>
+            <summary>
+              <span class="nm">{p.name}</span>
+              <span class="for">{p.for}</span>
+              <span class="pr">
+                <b>{p.price}</b>
+                {p.unit && <span>{p.unit}</span>}
+              </span>
+              <span class="tg" aria-hidden="true">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                >
+                  <path d="M5 12h14" />
+                  <path class="v" d="M12 5v14" />
+                </svg>
+              </span>
+            </summary>
+            <div class="body">
+              <ul>
+                {p.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+              <a class:list={["btn", { "btn-secondary": !p.open }]} href="#contact">
+                {p.cta}
+              </a>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+    <p class="after"><b>{dict.learn}</b> <span>{dict.tva}</span></p>
+  </div>
+</section>
+
+<style>
+  /* Plans as an index of rows, each one line until it is opened (native details: keyboard and no script work). */
+  .head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 1rem;
+    align-items: end;
+  }
+  .head h2 {
+    grid-column: 1 / span 7;
+  }
+  .head p {
+    grid-column: 8 / -1;
+    color: var(--ink-2);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  }
+  .rows-x {
+    margin-top: clamp(28px, 4vw, 56px);
+    display: grid;
+    gap: 0.75rem;
+  }
+  details {
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  summary {
+    --col: calc((100% - 11 * var(--gutter)) / 12);
+    list-style: none;
+    display: flex;
+    gap: var(--gutter);
+    align-items: center;
+    min-height: 104px;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    border-radius: inherit;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .nm,
+  .pr b {
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    font-size: clamp(1.6rem, 1rem + 1.6vw, 2.5rem);
+    line-height: 1.05;
+  }
+  .nm,
+  .for {
+    flex: none;
+    width: calc(4 * var(--col) + 3 * var(--gutter));
+  }
+  .for {
+    color: var(--ink-2);
+    padding-right: 1.5rem;
+  }
+  .pr {
+    flex: none;
+    width: calc(3 * var(--col) + 2 * var(--gutter));
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .pr b {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .pr span {
+    color: var(--ink-2);
+    font-size: 0.92rem;
+  }
+  .tg {
+    flex: none;
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--bg);
+  }
+  .tg .v {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      rotate 0.3s,
+      opacity 0.3s;
+  }
+  details[open] .tg .v {
+    rotate: 90deg;
+    opacity: 0;
+  }
+  .body {
+    padding: 0 1.5rem 1.5rem calc(1.5rem + 4 * (100% - 3rem - 11 * var(--gutter)) / 12 + 4 * var(--gutter));
+  }
+  .body ul {
+    columns: 2;
+    column-gap: 1.5rem;
+    max-width: 44rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .body li {
+    display: flex;
+    gap: 0.75rem;
+    break-inside: avoid;
+    padding-bottom: 0.6rem;
+  }
+  .body li::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: calc(0.775em - 3px);
+    background: currentColor;
+  }
+  .body .btn {
+    margin-top: 1rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] .body {
+      animation: xr-open 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  }
+  @keyframes xr-open {
+    from {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+  .after {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    color: var(--ink-2);
+  }
+  .after b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  @media (max-width: 1023px) {
+    .body ul {
+      columns: 1;
+    }
+  }
+  @media (max-width: 767px) {
+    .head h2,
+    .head p {
+      grid-column: 1 / -1;
+    }
+    summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 44px;
+      column-gap: 1rem;
+      row-gap: 0.4rem;
+      min-height: 0;
+      padding: 1.25rem;
+    }
+    .nm,
+    .for,
+    .pr {
+      width: auto;
+      padding-right: 0;
+    }
+    .nm {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .pr {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .tg {
+      grid-column: 2;
+      grid-row: 1;
+      margin: 0;
+    }
+    .for {
+      grid-column: 1 / -1;
+      grid-row: 3;
+    }
+    .body {
+      padding: 0 1.25rem 1.25rem;
+    }
+  }
+</style>

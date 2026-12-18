@@ -1,7 +1,5 @@
 ---
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource/atkinson-hyperlegible/400.css";
-import "@fontsource/atkinson-hyperlegible/700.css";
+import "@fontsource-variable/rethink-sans";
 import "../styles/global.css";
 import type { Dict } from "../i18n/fr";
 import PaletteLab from "../components/PaletteLab.astro";
@@ -31,7 +29,7 @@ const paletteLab = import.meta.env.DEV || import.meta.env.PUBLIC_PALETTE_LAB ===
 ---
 
 <!doctype html>
-<html lang={lang} class="fil">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

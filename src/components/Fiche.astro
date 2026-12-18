@@ -8,176 +8,102 @@ interface Props {
 const { dict } = Astro.props;
 ---
 
-<section class="block" id="fiche" aria-labelledby="h-fiche">
-  <div class="block-head"><h2 id="h-fiche">{dict.ficheH}</h2><p class="section-lede">{dict.ficheL}</p></div>
-  <div class="block-body">
-    <div class="cards c2">
-      <div class="card">
+<section class="section" id="fiche" aria-labelledby="h-fiche">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="h-fiche">{dict.ficheH}</h2>
+      <p>{dict.ficheL}</p>
+    </div>
+    <div class="cols">
+      <div>
         <h3>{dict.ficheP}</h3>
-        <dl class="timeline">
+        <ul class="rows">
           {
             dict.timeline.map((e) => (
-              <div>
-                <dt>{e.years}</dt>
-                <dd>
-                  <b>{e.org}</b> · <span>{e.text}</span>
-                </dd>
-              </div>
+              <li>
+                <span class="name">
+                  {e.org}
+                  <small>{e.text}</small>
+                </span>
+                <span class="value">{e.years}</span>
+              </li>
             ))
           }
-        </dl>
-      </div>
-      <div class="card">
-        <h3>{dict.ficheS}</h3>
-        <dl class="matrix">
+        </ul>
+        <h3 class="next">{dict.ficheS}</h3>
+        <ul class="rows">
           {
             dict.matrix.map((m) => (
-              <div>
-                <dt>{m.t}</dt>
-                <dd>{m.d}</dd>
-              </div>
+              <li>
+                <span class="name">
+                  {m.t}
+                  <small>{m.d}</small>
+                </span>
+              </li>
             ))
           }
-        </dl>
-        <p class="sub2">{dict.ficheST}</p>
+        </ul>
+      </div>
+      <div>
+        <h3>{dict.projH}</h3>
+        <ul class="rows">
+          {
+            dict.projects.map((p) => (
+              <li>
+                <span class="name">
+                  {"href" in p && p.href ? <a href={p.href}>{p.name}</a> : p.name}
+                  <small>{p.desc}</small>
+                </span>
+                <span class="value">{p.tag}</span>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
-    <div class="card" style="margin-top:1rem">
-      <h3 class="projh">{dict.projH}</h3>
-      <ul class="projects">
-        {
-          dict.projects.map((p) => (
-            <li>
-              <b>{"href" in p && p.href ? <a href={p.href}>{p.name}</a> : p.name}</b>
-              <span>{p.desc}</span>
-              <em>{p.tag}</em>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-    <p class="cvlinks">
+    <p class="st">{dict.ficheST}</p>
+    <div class="btn-row">
       <a class="btn" href="/cv-guillaume-dorce.pdf">{dict.cvBtn}</a>
       <a class="btn btn-secondary" href="#contact" id="mission" data-msg={dict.missionMsg}>{dict.missionBtn}</a>
-      <a href="https://github.com/polynux">{dict.github}</a>
-    </p>
-    <p class="relay">{dict.relay}</p>
+      <a class="btn-link" href="https://github.com/polynux">{dict.github}</a>
+    </div>
   </div>
 </section>
 
 <style>
-  .timeline {
-    margin: 0;
-    border-top: 2px solid var(--ink);
-  }
-  .timeline div {
+  .cols {
     display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    gap: 1rem;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid var(--line);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 96px);
+    margin-top: clamp(28px, 4vw, 56px);
   }
-  .timeline dt {
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
+  h3 {
+    font-size: 1rem;
     color: var(--ink-2);
+    margin-bottom: 0.75rem;
   }
-  .timeline dd {
-    margin: 0;
+  h3.next {
+    margin-top: 2.5rem;
   }
-  .card .timeline {
-    border-top: 0;
+  .name a {
+    color: var(--ink);
+    text-decoration-color: var(--accent);
   }
-  .card .timeline div:last-child {
-    border-bottom: 0;
+  .name a:hover {
+    color: var(--accent);
   }
-  .matrix {
-    margin: 0;
+  .st {
+    margin-top: 2.5rem;
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+    max-width: 60ch;
   }
-  .matrix div {
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .matrix div:last-child {
-    border-bottom: 0;
-  }
-  .matrix dt {
-    font-family: var(--font-display);
-    font-stretch: 108%;
-    font-weight: 800;
-  }
-  .matrix dd {
-    margin: 0.15rem 0 0;
-    color: var(--ink-2);
-  }
-  .sub2 {
-    font-weight: 700;
-    color: var(--ink) !important;
-    margin-top: 0.6rem !important;
-  }
-  .projh {
-    margin: 2rem 0 0.5rem;
-    font-size: 1.2rem;
-  }
-  .card .projh {
-    margin: 0 0 0.3rem;
-  }
-  .projects {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .projects li {
-    display: grid;
-    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) auto;
-    gap: 0.3rem 1rem;
-    align-items: baseline;
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .card .projects li:last-child {
-    border-bottom: 0;
-  }
-  .projects b {
-    font-family: var(--font-display);
-    font-stretch: 108%;
-  }
-  .projects span {
-    color: var(--ink-2);
-  }
-  .projects em {
-    font-style: normal;
-    font-size: 0.9rem;
-    color: var(--ink-2);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 0 0.55rem;
-  }
-  .cvlinks {
+  .btn-row {
     margin-top: 1.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    align-items: center;
   }
-  @media (max-width: 640px) {
-    .projects li {
+  @media (max-width: 860px) {
+    .cols {
       grid-template-columns: 1fr;
     }
-    .projects em {
-      justify-self: start;
-    }
-    .timeline div {
-      grid-template-columns: 1fr;
-      gap: 0.2rem;
-    }
-  }
-  .relay {
-    margin-top: 1.2rem;
-    font-family: var(--font-display);
-    font-stretch: 108%;
-    font-weight: 800;
-    font-size: 1.25rem;
   }
 </style>
 

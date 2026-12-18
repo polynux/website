@@ -10,165 +10,192 @@ const { lang, dict } = Astro.props;
 const f = dict.form;
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
 const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.sending };
+// What the "situation" line beside the form says once a case is picked above.
+const picks = Object.fromEntries(
+  (["casse", "abandonne", "nexiste"] as const).map((k) => [k, `${dict.doors[k].name}. ${dict.cases[k].price}`]),
+);
 ---
 
-<section class="block" id="contact" aria-labelledby="h-contact">
-  <div class="block-head">
+<section class="section panel-dark" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
     <h2 id="h-contact">{dict.contactH}</h2>
-  </div>
-  <div class="block-body">
-    <p class="contact-mail"><a href="mailto:contact@polynux.dev">contact@polynux.dev</a></p>
-    {
-      sitekey && (
-        <noscript>
-          <p class="nojs">{f.noJs}</p>
-        </noscript>
-      )
-    }
-    <p class="nojs-status is-ok" id="contact-ok">{f.status.ok}</p>
-    <p class="nojs-status is-err" id="contact-erreur">{f.status.error}</p>
-    <form
-      class="contact-form"
-      id="contact-form"
-      action="/api/contact"
-      method="post"
-      data-messages={JSON.stringify(messages)}
-    >
-      <input type="hidden" name="lang" value={lang} />
-      <input type="hidden" name="situation" id="f-situation" value="" />
-      <div class="hp" inert>
-        <label for="f-confirm">{f.honeypot}</label>
-        <input id="f-confirm" name="contact_confirm" type="text" tabindex="-1" autocomplete="off" />
+    <div class="grid2">
+      <div class="side">
+        <p class="contact-mail"><a href="mailto:contact@polynux.dev">contact@polynux.dev</a></p>
+        <p class="relay">{dict.relay}</p>
+        <p class="picked" id="picked" hidden data-label={dict.picked} data-cases={JSON.stringify(picks)}></p>
       </div>
-      <div class="field">
-        <label for="f-name">{f.name}</label>
-        <input
-          id="f-name"
-          name="name"
-          type="text"
-          autocomplete="name"
-          required
-          maxlength="120"
-          aria-describedby="e-name"
-        />
-        <p class="field-error" id="e-name" hidden></p>
-      </div>
-      <div class="field">
-        <label for="f-email">{f.email}</label>
-        <input
-          id="f-email"
-          name="email"
-          type="email"
-          autocomplete="email"
-          required
-          maxlength="254"
-          aria-describedby="e-email"
-        />
-        <p class="field-error" id="e-email" hidden></p>
-      </div>
-      <div class="field">
-        <label for="f-site">{f.site}</label>
-        <input
-          id="f-site"
-          name="site"
-          type="text"
-          inputmode="url"
-          autocomplete="url"
-          maxlength="300"
-          placeholder={f.sitePh}
-          aria-describedby="h-site e-site"
-        />
-        <p class="hint" id="h-site">{f.siteHint}</p>
-        <p class="field-error" id="e-site" hidden></p>
-      </div>
-      <div class="field">
-        <p class="chips-l" id="chips-l">{f.chipsL}</p>
-        <div class="chips" role="group" aria-labelledby="chips-l">
+      <div>
+        {
+          sitekey && (
+            <noscript>
+              <p class="nojs">{f.noJs}</p>
+            </noscript>
+          )
+        }
+        <p class="nojs-status is-ok" id="contact-ok">{f.status.ok}</p>
+        <p class="nojs-status is-err" id="contact-erreur">{f.status.error}</p>
+        <form
+          class="contact-form"
+          id="contact-form"
+          action="/api/contact"
+          method="post"
+          data-messages={JSON.stringify(messages)}
+        >
+          <input type="hidden" name="lang" value={lang} />
+          <input type="hidden" name="situation" id="f-situation" value="" />
+          <div class="hp" inert>
+            <label for="f-confirm">{f.honeypot}</label>
+            <input id="f-confirm" name="contact_confirm" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="f-name">{f.name}</label>
+            <input
+              id="f-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              maxlength="120"
+              aria-describedby="e-name"
+            />
+            <p class="field-error" id="e-name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-email">{f.email}</label>
+            <input
+              id="f-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="254"
+              aria-describedby="e-email"
+            />
+            <p class="field-error" id="e-email" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-site">{f.site}</label>
+            <input
+              id="f-site"
+              name="site"
+              type="text"
+              inputmode="url"
+              autocomplete="url"
+              maxlength="300"
+              placeholder={f.sitePh}
+              aria-describedby="h-site e-site"
+            />
+            <p class="hint" id="h-site">{f.siteHint}</p>
+            <p class="field-error" id="e-site" hidden></p>
+          </div>
+          <div class="field">
+            <p class="chips-l" id="chips-l">{f.chipsL}</p>
+            <div class="chips" role="group" aria-labelledby="chips-l">
+              {
+                f.chips.map((c) => (
+                  <button type="button" class="chip">
+                    {c}
+                  </button>
+                ))
+              }
+            </div>
+            <label for="f-message">{f.message}</label>
+            <textarea
+              id="f-message"
+              name="message"
+              required
+              minlength="10"
+              maxlength="5000"
+              placeholder={f.messagePh}
+              aria-describedby="e-message"></textarea>
+            <p class="field-error" id="e-message" hidden></p>
+          </div>
           {
-            f.chips.map((c) => (
-              <button type="button" class="chip">
-                {c}
-              </button>
-            ))
+            sitekey ? (
+              <div class="cf-turnstile" data-sitekey={sitekey} data-language={lang} data-theme="dark" />
+            ) : (
+              <p class="turnstile-dev">{f.turnstileDev}</p>
+            )
           }
-        </div>
-        <label for="f-message">{f.message}</label>
-        <textarea
-          id="f-message"
-          name="message"
-          required
-          minlength="10"
-          maxlength="5000"
-          placeholder={f.messagePh}
-          aria-describedby="e-message"></textarea>
-        <p class="field-error" id="e-message" hidden></p>
+          <p><button type="submit" class="btn" id="f-send">{f.send}</button></p>
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
       </div>
-      {
-        sitekey ? (
-          <div class="cf-turnstile" data-sitekey={sitekey} data-language={lang} data-theme="auto" />
-        ) : (
-          <p class="turnstile-dev">{f.turnstileDev}</p>
-        )
-      }
-      <p><button type="submit" class="btn" id="f-send">{f.send}</button></p>
-      <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-    </form>
+    </div>
   </div>
 </section>
 {sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
 
 <style>
+  .grid2 {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gutter) clamp(32px, 5vw, 96px);
+    margin-top: clamp(28px, 4vw, 56px);
+    align-items: start;
+  }
   .contact-mail {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(1.5rem, 5vw, 2.4rem);
-    word-break: break-all;
-    margin: 1rem 0;
+    font-size: clamp(1.5rem, 1rem + 1.8vw, 2.5rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
   }
   .contact-mail a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+  }
+  .relay {
+    margin-top: 1.25rem;
+    color: var(--ink-2);
+    max-width: 36ch;
+  }
+  .picked {
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink-2);
+  }
+  .picked[hidden] {
+    display: none;
+  }
+  .picked :global(b) {
     color: var(--ink);
-    text-decoration-color: var(--accent);
+    font-weight: 500;
   }
   form.contact-form {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1.25rem;
-    margin-top: 1rem;
-    max-width: 70ch;
-  }
-  @media (min-width: 960px) {
-    .block-body form.contact-form {
-      max-width: none;
-    }
-  }
-  .field {
-    margin-bottom: 1rem;
+    display: grid;
+    gap: 1.25rem;
   }
   .field label {
     display: block;
-    font-weight: 700;
-    margin-bottom: 0.35rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
   }
   .field input,
   .field textarea {
     font: inherit;
     width: 100%;
-    border: 2px solid var(--line);
-    border-radius: 9px;
-    padding: 0.7rem 0.9rem;
-    background: var(--surface);
+    border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
     color: var(--ink);
     min-height: 48px;
   }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: color-mix(in srgb, var(--ink) 50%, transparent);
+  }
   .field textarea {
-    min-height: 140px;
+    min-height: 150px;
     resize: vertical;
   }
   .field input:focus,
   .field textarea:focus {
     border-color: var(--accent);
-    outline: 3px solid var(--accent);
+    outline: 2px solid var(--accent);
     outline-offset: 1px;
   }
   .field input[aria-invalid="true"],
@@ -178,42 +205,41 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
   .field .hint {
     font-size: 0.95rem;
     color: var(--ink-2);
-    margin-top: 0.25rem;
+    margin-top: 0.35rem;
   }
   .field-error {
     margin: 0.35rem 0 0;
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--amber-ink);
   }
   .field-error[hidden] {
     display: none;
   }
   .chips-l {
-    margin: 0 0 0.4rem;
-    font-weight: 700;
+    margin: 0 0 0.5rem;
+    font-weight: 500;
   }
   .chips {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 1.1rem;
   }
   .chip {
     font: inherit;
-    font-size: 0.98rem;
+    font-size: 0.95rem;
     min-height: 44px;
-    padding: 0.45rem 0.9rem;
+    padding: 0.4rem 1rem;
     border-radius: 999px;
-    border: 2px solid var(--accent);
-    background: var(--surface);
-    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+    background: transparent;
+    color: var(--ink);
     cursor: pointer;
-    font-weight: 700;
   }
   .chip:hover {
-    background: var(--accent);
-    color: var(--on-accent);
+    border-color: var(--accent);
+    color: var(--accent);
   }
   .hp {
     position: absolute;
@@ -223,39 +249,40 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
     overflow: hidden;
   }
   .cf-turnstile {
-    margin-bottom: 1.25rem;
     min-height: 65px;
   }
   .turnstile-dev {
-    border: 2px dashed var(--line);
-    border-radius: 9px;
+    border: 1.5px dashed var(--line);
+    border-radius: 8px;
     padding: 0.8rem 1rem;
-    margin-bottom: 1.25rem;
     color: var(--ink-2);
     font-size: 1rem;
   }
   .nojs {
     border: 2px solid var(--amber-ink);
-    border-radius: 9px;
+    border-radius: 8px;
     padding: 0.9rem 1.1rem;
     color: var(--amber-ink);
-    font-weight: 700;
+    font-weight: 600;
+    margin-bottom: 1rem;
   }
   .nojs-status {
     display: none;
-    border-radius: 9px;
+    border-radius: 8px;
     padding: 0.9rem 1.1rem;
-    font-weight: 700;
+    font-weight: 600;
     margin: 0 0 1rem;
   }
   .nojs-status:target {
     display: block;
   }
-  .nojs-status.is-ok {
+  .nojs-status.is-ok,
+  .form-status.is-ok {
     background: var(--accent);
     color: var(--on-accent);
   }
-  .nojs-status.is-err {
+  .nojs-status.is-err,
+  .form-status.is-err {
     background: var(--amber-bg);
     color: var(--amber-ink);
   }
@@ -263,27 +290,38 @@ const messages = { ...f.status, fields: f.fieldErrors, send: f.send, sending: f.
     display: none;
   }
   .form-status {
-    border-radius: 9px;
+    border-radius: 8px;
     padding: 0.9rem 1.1rem;
-    font-weight: 700;
-  }
-  .form-status.is-ok {
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-  .form-status.is-err {
-    background: var(--amber-bg);
-    color: var(--amber-ink);
+    font-weight: 600;
   }
   .btn[disabled] {
     opacity: 0.7;
     cursor: progress;
+  }
+  @media (max-width: 860px) {
+    .grid2 {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 
 <script>
   type Messages = Record<string, string> & { fields: Record<string, string> };
   type Turnstile = { reset: (el?: string | HTMLElement) => void };
+
+  const picked = document.getElementById("picked");
+  if (picked) {
+    const labels: Record<string, string> = JSON.parse(picked.dataset.cases ?? "{}");
+    document.addEventListener("pd:case", (e) => {
+      const key = (e as CustomEvent<string | null>).detail;
+      picked.hidden = !key || !labels[key];
+      if (key && labels[key]) {
+        const b = document.createElement("b");
+        b.textContent = labels[key];
+        picked.replaceChildren(picked.dataset.label ?? "", b);
+      }
+    });
+  }
 
   const form = document.getElementById("contact-form") as HTMLFormElement | null;
   if (form) {

@@ -1,4 +1,5 @@
-/* Design tokens and shared styles. Component-specific rules live in the components. */
+/* Design tokens and shared styles. Component-specific rules live in the components.
+   Layout and type follow the M1 direction (design/proposals/m1-service-prix.html). */
 
 /* Palette "Signal": black and white, orange accent (chosen 2026-12-09; alternatives in palettes.ts). */
 :root {
@@ -38,10 +39,21 @@
   --d3: var(--t3);
   --d4: var(--on-dark-2);
   --d5: var(--on-dark-2);
-  --radius: 14px;
-  --max: 1120px;
-  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  /* The set-in dark panels (steps, contact) */
+  --panel-bg: #111111;
+  --panel-ink: #f4f4f1;
+  --panel-ink-2: #bbbbbb;
+  --panel-accent: #ff7a2e;
+  --panel-on-accent: #111111;
+  --panel-line: #3a3a38;
+  --radius: 12px;
+  --container: 1520px;
+  --gut: clamp(20px, 5.5vw, 80px);
+  --gutter: clamp(12px, 1.7vw, 24px);
+  --section: clamp(80px, 10vw, 144px);
+  --nav-h: 72px;
+  --font-body: "Rethink Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
 }
 html[data-theme="dark"] {
   --bg: #121212;
@@ -66,6 +78,8 @@ html[data-theme="dark"] {
   --e4: #010101;
   --e5: #000000;
   --on-dark-2: #fff0e8;
+  --panel-bg: #1e1e1d;
+  --panel-line: #3a3a38;
   color-scheme: dark;
 }
 
@@ -74,6 +88,7 @@ html[data-theme="dark"] {
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -86,8 +101,9 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.125rem;
-  line-height: 1.6;
+  line-height: 1.55;
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 ::selection {
   background: var(--accent);
@@ -95,36 +111,29 @@ body {
 }
 h1,
 h2,
-h3,
-.layer-name,
-.wordmark {
+h3 {
   font-family: var(--font-display);
-  font-stretch: 112%;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  text-wrap: balance;
 }
 h2 {
-  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
-  margin: 3.5rem 0 0.75rem;
-  max-width: 22ch;
+  font-size: clamp(2.1rem, 1.2rem + 2.6vw, 3.5rem);
+  margin: 0;
 }
 h3 {
-  font-size: 1.15rem;
-  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
 p {
-  margin: 0 0 1rem;
-  max-width: 70ch;
-}
-.section-lede {
-  color: var(--ink-2);
-  font-size: 1.15rem;
-  max-width: 60ch;
+  margin: 0;
 }
 a {
   color: var(--accent);
-  text-underline-offset: 0.15em;
+  text-underline-offset: 0.18em;
 }
 a:hover {
   color: var(--accent-dark);
@@ -132,7 +141,6 @@ a:hover {
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 .skip {
   position: absolute;
@@ -141,7 +149,6 @@ a:hover {
   background: var(--ink);
   color: var(--bg);
   padding: 0.75rem 1.25rem;
-  border-radius: 8px;
   z-index: 50;
   min-height: 48px;
   display: flex;
@@ -160,185 +167,127 @@ a:hover {
   white-space: nowrap;
 }
 .wrap {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-@media (min-width: 900px) {
-  .wrap {
-    padding: 0 2rem;
-  }
+  width: min(100% - 2 * var(--gut), var(--container));
+  margin-inline: auto;
 }
 
-/* Hero section box (its content lives in Hero.astro) */
-.hero {
-  padding: 2.5rem 0 3rem;
+/* Sections: the heading on top, a lede, then the content */
+.section {
+  padding-block: calc(var(--section) / 2);
 }
-@media (min-width: 960px) {
-  .hero {
-    padding: 3.5rem 0 4rem;
-  }
+.section-head {
+  max-width: 52rem;
+}
+.section-head p {
+  margin-top: 1.1rem;
+  color: var(--ink-2);
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+  max-width: 52ch;
 }
 
-/* Buttons */
+/* The dark ground as set-in panels with the page ground between them */
+.panel-dark {
+  background: var(--panel-bg);
+  color: var(--panel-ink);
+  margin-inline: clamp(10px, 1.6vw, 28px);
+  border-radius: clamp(20px, 2.4vw, 36px);
+  padding-block: calc(var(--section) * 0.8);
+  --ink: var(--panel-ink);
+  --ink-2: var(--panel-ink-2);
+  --accent: var(--panel-accent);
+  --accent-dark: #ff9a5c;
+  --on-accent: var(--panel-on-accent);
+  --line: var(--panel-line);
+  --surface: #222221;
+  --amber-ink: #f2b35e;
+  --amber-bg: #3a2a14;
+}
+.panel-dark + .section,
+.section + .panel-dark {
+  margin-top: clamp(12px, 1.6vw, 28px);
+}
+
+/* Buttons: a solid block, and a quiet underlined second action */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   font: inherit;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 1.05rem;
   text-decoration: none;
   cursor: pointer;
   background: var(--accent);
   color: var(--on-accent);
-  border: 2px solid var(--accent);
-  border-radius: 12px;
-  padding: 0.85rem 1.5rem;
+  border: 0;
+  border-radius: 0;
+  padding: 0.85rem 1.4rem;
   min-height: 48px;
+  transition: background-color 0.2s;
 }
 .btn:hover {
   background: var(--accent-dark);
-  border-color: var(--accent-dark);
   color: var(--on-accent);
 }
 .btn-secondary {
-  background: var(--surface);
-  color: var(--accent);
-  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 .btn-secondary:hover {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--ink);
+  color: var(--bg);
 }
-
-/* Sections */
-section.block {
-  padding: 0.5rem 0;
-}
-@media (min-width: 960px) {
-  .block-head,
-  .block-body {
-    min-width: 0;
-  }
-  section.block:not(.hero) {
-    padding-top: clamp(4rem, 7vw, 6.5rem);
-  }
-  .block-body > :first-child {
-    margin-top: 0;
-  }
-  .block.hero {
-    padding-top: clamp(4rem, 8vh, 6rem);
-  }
-}
-.block-head h2 {
-  font-size: clamp(1.9rem, 3.8vw, 2.8rem);
-  max-width: 24ch;
-  margin: 0 0 0.5rem;
-}
-.block-head .section-lede {
-  margin-bottom: 0;
-}
-
-/* Cards */
-.cards {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.75rem;
-}
-@media (min-width: 760px) {
-  .cards.c2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cards.c3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.card h3 {
-  margin: 0;
-  font-size: 1.2rem;
-}
-.card p {
-  margin: 0;
-  color: var(--ink-2);
-}
-.card .price {
-  margin-top: auto;
-  padding-top: 0.6rem;
-  font-weight: 800;
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
   color: var(--ink);
-  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
-.tva {
-  color: var(--ink-2);
-  font-size: 1rem;
-  margin-top: 1rem;
+.btn-link:hover {
+  color: var(--accent);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
 }
 
-/* The line down the left edge (wide screens) */
-@media (min-width: 960px) {
-  .fil main > .wrap {
-    position: relative;
-  }
-  .fil main > .wrap::before,
-  .fil main > .wrap::after {
-    content: "";
-    position: absolute;
-    left: 0.7rem;
-    top: 6rem;
-    bottom: 2rem;
-    width: 1.5px;
-    background: var(--line);
-    pointer-events: none;
-  }
-  .fil main > .wrap::after {
-    background: var(--accent);
-    transform-origin: top;
-    transform: scaleY(1);
-  }
-  .fil .block-head h2,
-  .fil .hero h1 {
-    position: relative;
-  }
-  .fil .block-head h2::before,
-  .fil .hero h1::before {
-    content: "";
-    position: absolute;
-    left: calc(0.7rem - 2rem - 4.25px);
-    top: 0.45em;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--accent);
-    box-sizing: border-box;
-  }
+/* Rows: a name and its detail on the left, a value on the right */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
 }
-@supports (animation-timeline: scroll()) {
-  @media (min-width: 960px) {
-    .fil main > .wrap::after {
-      animation: fil linear both;
-      animation-timeline: scroll(root);
-    }
-  }
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
 }
-@keyframes fil {
-  from {
-    transform: scaleY(0.03);
-  }
-  to {
-    transform: scaleY(1);
-  }
+.rows .name {
+  font-weight: 500;
+}
+.rows .name small {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  margin-top: 0.2rem;
+}
+.rows .value {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

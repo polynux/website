@@ -8,11 +8,8 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/archivo':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/atkinson-hyperlegible':
-        specifier: ^5.3.1
+      '@fontsource-variable/rethink-sans':
+        specifier: 5.3.1
         version: 5.3.1
       astro:
         specifier: ^5.8.1
@@ -281,11 +278,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/archivo@5.3.1':
-    resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
-
-  '@fontsource/atkinson-hyperlegible@5.3.1':
-    resolution: {integrity: sha512-esxZKkqE3WrZbMCaOnuFD4wJQZAfB53M2q9KRgAKrE1lQl6ZOyLwfK7sl6Jw/ZWwRnCOF65SY4NksVCAhRXA9Q==}
+  '@fontsource-variable/rethink-sans@5.3.1':
+    resolution: {integrity: sha512-LpDiLUYVVZwPa7mz0YJBKTbMPngYUwIAzjSGLZKlWJcyGq6CRff1tBAGmOAgqt3hsk3zR3E7Lg3oW6y3U9PA7g==}
 
   '@img/sharp-darwin-arm64@0.33.5':
     resolution: {integrity: sha512-UT4p+iz/2H4twwAoLCqfA9UH5pI6DggwKEGuaPy7nCVQ8ZsiY5PIcrRvD1DzuY3qYL07NtIQcWnBSY/heikIFQ==}
@@ -2090,9 +2084,7 @@ snapshots:
   '@esbuild/win32-x64@0.25.5':
     optional: true
 
-  '@fontsource-variable/archivo@5.3.1': {}
-
-  '@fontsource/atkinson-hyperlegible@5.3.1': {}
+  '@fontsource-variable/rethink-sans@5.3.1': {}
 
   '@img/sharp-darwin-arm64@0.33.5':
     optionalDependencies:

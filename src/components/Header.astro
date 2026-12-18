@@ -4,114 +4,165 @@ import type { Dict } from "../i18n/fr";
 interface Props {
   lang: "fr" | "en";
   dict: Dict;
-  /** Where the wordmark and the FR/EN switch point (defaults: the homepage). */
+  /** Where the wordmark points (defaults: the top of the homepage). */
   homeHref?: string;
+  /** Prefix for the section links: "" on the homepage, the homepage's path elsewhere. */
+  sectionBase?: string;
   hrefFr?: string;
   hrefEn?: string;
 }
 
-const { lang, dict, homeHref = "#haut", hrefFr = "/", hrefEn = "/en/" } = Astro.props;
+const { lang, dict, homeHref = "#haut", sectionBase = "", hrefFr = "/", hrefEn = "/en/" } = Astro.props;
+const n = dict.nav;
+const links = [
+  { id: "realisations", label: n.work },
+  { id: "votre-site", label: n.layers },
+  { id: "tarifs", label: n.prices },
+  { id: "fiche", label: n.fiche },
+];
 ---
 
 <header class="site-header">
-  <div class="wrap">
-    <p class="wordmark"><a href={homeHref}>{dict.wordmark}</a></p>
-    <nav aria-label={dict.langLabel}>
-      <div class="lang-switch">
-        <a href={hrefFr} hreflang="fr" lang="fr" aria-current={lang === "fr" ? "page" : undefined}>FR</a>
-        <span class="lang-sep" aria-hidden="true">·</span>
-        <a href={hrefEn} hreflang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
-        <button type="button" class="theme" id="theme" aria-pressed="false" aria-label={dict.themeLabel}
-          ><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"
-            ><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" fill="currentColor"></path></svg
-          ></button
-        >
-      </div>
+  <div class="wrap bar">
+    <a class="wordmark" href={homeHref}><span class="mark" aria-hidden="true">P</span>{dict.wordmark}</a>
+    <nav class="links" aria-label={n.label}>
+      {links.map((l) => <a href={`${sectionBase}#${l.id}`}>{l.label}</a>)}
     </nav>
+    <div class="actions">
+      <div class="lang-switch" role="group" aria-label={dict.langLabel}>
+        <a href={hrefFr} hreflang="fr" lang="fr" aria-current={lang === "fr" ? "page" : undefined}>FR</a>
+        <a href={hrefEn} hreflang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
+      </div>
+      <button type="button" class="theme" id="theme" aria-pressed="false" aria-label={dict.themeLabel}
+        ><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"
+          ><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" fill="currentColor"></path></svg
+        ></button
+      >
+      <a class="btn write" href={`${sectionBase}#contact`}>{n.write}</a>
+    </div>
   </div>
 </header>
 
 <style>
   .site-header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 30;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
   }
-  .site-header .wrap {
+  .bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-height: 64px;
+    gap: 1.5rem;
+    min-height: var(--nav-h);
   }
   .wordmark {
-    font-size: 1.05rem;
-    margin: 0;
-  }
-  .wordmark a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     color: var(--ink);
     text-decoration: none;
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .mark {
+    display: inline-grid;
+    place-items: center;
+    width: 1.3em;
+    height: 1.3em;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.85em;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .links {
+    display: flex;
+    gap: 1.6rem;
+    margin-inline: auto;
+  }
+  .links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.98rem;
+    font-weight: 500;
+    padding-block: 0.5rem;
+  }
+  .links a:hover {
+    color: var(--accent);
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+  }
+  .links + .actions {
+    margin-left: 0;
   }
   .lang-switch {
     display: flex;
-    gap: 0.25rem;
-    align-items: center;
   }
   .lang-switch a,
-  .lang-switch button {
+  .theme {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.5rem;
     font: inherit;
-    font-size: 1rem;
-    min-height: 48px;
-    min-width: 48px;
-    padding: 0.5rem 0.8rem;
-    border: 2px solid transparent;
-    border-radius: 9px;
+    font-size: 0.95rem;
+    color: var(--ink-2);
     background: transparent;
-    color: var(--ink);
+    border: 0;
+    text-decoration: none;
     cursor: pointer;
   }
-  .lang-switch a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-  }
-  .lang-switch a:hover {
+  .lang-switch a[aria-current="page"] {
     color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
   }
-  .lang-switch a[aria-current="page"],
-  .lang-switch button[aria-pressed="true"] {
-    border-color: var(--accent);
+  .theme[aria-pressed="true"] {
     color: var(--accent);
-    font-weight: 700;
   }
-  .lang-sep {
-    color: var(--ink-2);
+  .write {
+    margin-left: 0.6rem;
+    min-height: 44px;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.98rem;
   }
-  .theme {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-left: 0.25rem;
+  @media (max-width: 1023px) {
+    .links {
+      display: none;
+    }
   }
-  /* Phones under 400px: the wordmark and the three 48px controls did not fit (27px too wide at 320px). */
-  @media (max-width: 400px) {
-    .site-header .wrap {
+  @media (max-width: 560px) {
+    .bar {
       gap: 0.5rem;
     }
-    .lang-switch {
-      gap: 0;
+    .write {
+      display: none;
+    }
+  }
+  @media (max-width: 420px) {
+    .wordmark {
+      font-size: 1rem;
+      line-height: 1.1;
+      white-space: normal;
+      max-width: 8.5em;
     }
     .lang-switch a,
-    .lang-switch button {
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0.4rem 0.5rem;
-    }
     .theme {
-      margin-left: 0;
+      min-width: 40px;
+      padding: 0 0.3rem;
     }
   }
 </style>
