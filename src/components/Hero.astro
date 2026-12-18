@@ -968,7 +968,7 @@ const icons: Record<string, string> = {
       k.setPointerCapture(e.pointerId);
       const b = w.getBoundingClientRect();
       const mv = (ev: PointerEvent) => set(((ev.clientX - b.left) / b.width) * 100);
-      // Released, cancelled by the system or capture lost: stop following, and say where the curtain stands.
+      // Released, cancelled by the system or capture lost: stop following the pointer.
       const end = () => {
         k.removeEventListener("pointermove", mv);
         k.removeEventListener("lostpointercapture", end);
